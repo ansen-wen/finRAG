@@ -34,15 +34,20 @@ from urllib.request import Request, urlopen
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from finrag.agent import answer  # noqa: E402
-from finrag.answer_eval import (  # noqa: E402
-    VERDICTS,
-    judge_answer,
-    numeric_match,
-    parse_verdict,
-    retrieved_pages,
-    review_prompt,
-    summarize_answers,
-    ungrounded_figures,
+from finrag.answer_eval import judge_answer, review_prompt, summarize_answers  # noqa: E402
+from finrag.answer_records import (  # noqa: E402
+    CONFIGS,
+    REVIEW_COLUMNS,
+    VERDICT_SCHEMA,
+    apply_human_verdicts,
+    count_human_verdicts,
+    new_run_data,
+    parse_agy_reply,
+    pending_questions,
+    record_quota_after,
+    rescore_record,
+    review_rows,
+    score_answer_result,
 )
 from finrag.config import (  # noqa: E402
     AGENT_MODEL,
@@ -54,7 +59,6 @@ from finrag.config import (  # noqa: E402
     provider_of,
     provider_settings,
 )
-from finrag.evaluation import evidence_pages  # noqa: E402
 from finrag.fileio import write_atomic  # noqa: E402
 from finrag.financebench import parse_jsonl  # noqa: E402
 from finrag.llm import make_client  # noqa: E402
@@ -64,16 +68,7 @@ MANIFEST = ROOT / "manifests" / "financebench_subset.json"
 QUESTIONS = ROOT / "data" / "financebench" / "data" / "financebench_open_source.jsonl"
 RESULTS = ROOT / "results" / "answers"
 REVIEW = ROOT / "data" / "review"
-CONFIGS = {
-    "both": ("get_fact", "search_filings"),
-    "pdf_only": ("search_filings",),
-    "facts_only": ("get_fact",),
-}
 QUOTA_HEADER = "x-ratelimit-used-user-daily-usd"
-LABEL_USE = (
-    "The agent receives only the question text. Gold answers and evidence pages are used "
-    "only for scoring (numeric_match, evidence_hit, judge)."
-)
 
 
 def subset_questions() -> list[dict[str, Any]]:
@@ -118,24 +113,6 @@ def used_today_usd() -> float | None:
     return float(value) if value is not None else None
 
 
-def tool_calls(evidence: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Summarize tool calls without storing filing text."""
-    calls = []
-    for call in evidence:
-        output = call["output"]
-        if "rows" in output:
-            result: Any = [
-                {k: str(r.get(k)) for k in ("filing_id", "concept", "value", "unit", "period_end")}
-                for r in output["rows"]
-            ]
-        elif "chunks" in output:
-            result = [[c["filing_id"], c["page"], c["chunk_id"]] for c in output["chunks"]]
-        else:
-            result = output
-        calls.append({"tool": call["tool"], "input": call["input"], "result": result})
-    return calls
-
-
 def evaluate_one(question: dict[str, Any], tools: tuple[str, ...], client: Any) -> dict[str, Any]:
     """Answer and score one question."""
     record: dict[str, Any] = {
@@ -148,21 +125,7 @@ def evaluate_one(question: dict[str, Any], tools: tuple[str, ...], client: Any) 
     except Exception as exc:  # record the failure and continue with the next question
         record["error"] = f"{type(exc).__name__}: {exc}"[:300]
         return record
-    pages = retrieved_pages(result.evidence)
-    gold_pages = evidence_pages(question)
-    record |= {
-        "answer": result.text,
-        "tool_calls": tool_calls(result.evidence),
-        "evidence_hit": any(p in gold_pages for p in pages),
-        "numeric_match": numeric_match(result.text, question["answer"]),
-        "ungrounded": ungrounded_figures(result.text, result.evidence),
-        "model_calls": result.model_calls,
-        "input_tokens": result.input_tokens,
-        "output_tokens": result.output_tokens,
-        "seconds": round(result.seconds, 1),
-        "rewrites": result.rewrites,
-        "foreign_script": result.foreign_script,
-    }
+    record |= score_answer_result(question, result)
     try:
         record["judge"] = judge_answer(
             client, AGENT_MODEL, question["question"], question["answer"], result.text
@@ -218,18 +181,6 @@ def judge_all(path: Path, judge_model: str | None = None, out: Path | None = Non
     print(json.dumps(data["summary"], indent=2))
 
 
-VERDICT_SCHEMA = json.dumps(
-    {
-        "type": "object",
-        "properties": {
-            "verdict": {"type": "string", "enum": list(VERDICTS)},
-            "reason": {"type": "string"},
-        },
-        "required": ["verdict", "reason"],
-    }
-)
-
-
 def agy_review(prompt: str, model: str, workdir: Path) -> dict[str, Any]:
     """Ask a model through the Antigravity CLI (agy) for a verdict, in an empty sandbox."""
     executable = shutil.which("agy")
@@ -258,14 +209,7 @@ def agy_review(prompt: str, model: str, workdir: Path) -> dict[str, Any]:
     )
     if completed.returncode != 0:
         raise RuntimeError(f"agy exit {completed.returncode}: {completed.stderr[-300:]}")
-    reply = json.loads(completed.stdout)
-    verdict = reply.get("structured_output") or parse_verdict(reply.get("response", ""))
-    usage = reply.get("usage", {})
-    return parse_verdict(json.dumps(verdict)) | {
-        "model": model,
-        "input_tokens": usage.get("input_tokens", 0),
-        "output_tokens": usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0),
-    }
+    return parse_agy_reply(completed.stdout, model)
 
 
 def second_judge(path: Path, model: str, include_reviewed: bool) -> None:
@@ -324,23 +268,12 @@ def rescore(path: Path) -> None:
         for r in data["records"]:
             if r.get("error"):
                 continue
-            q = questions[r["question_id"]]
-            evidence = []
-            for call in r["tool_calls"]:
-                if call["tool"] == "search_filings" and isinstance(call["result"], list):
-                    chunks = [{"text": t} for t in page_texts(conn, call)]
-                    evidence.append({"tool": "search_filings", "output": {"chunks": chunks}})
-                elif call["tool"] == "get_fact" and isinstance(call["result"], list):
-                    evidence.append({"tool": "get_fact", "output": {"rows": call["result"]}})
-            pages = [
-                (str(c[0]), int(c[1]))
+            search_texts = [
+                page_texts(conn, call)
                 for call in r["tool_calls"]
                 if call["tool"] == "search_filings" and isinstance(call["result"], list)
-                for c in call["result"]
             ]
-            r["evidence_hit"] = any(p in evidence_pages(q) for p in pages)
-            r["numeric_match"] = numeric_match(r["answer"], q["answer"])
-            r["ungrounded"] = ungrounded_figures(r["answer"], evidence)
+            rescore_record(r, questions[r["question_id"]], search_texts)
     data["run"]["rescored"] = datetime.now(UTC).isoformat(timespec="seconds")
     save(path, data)
     print(json.dumps(data["summary"], indent=2))
@@ -348,8 +281,8 @@ def rescore(path: Path) -> None:
 
 def save(path: Path, data: dict[str, Any]) -> None:
     """Recompute the summary and write the result file."""
-    run = data["run"]
-    data["summary"] = summarize_answers(data["records"], run["model"], run.get("judge_model"))
+    meta = data["run"]
+    data["summary"] = summarize_answers(data["records"], meta["model"], meta.get("judge_model"))
     write_atomic(path, (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
 
@@ -363,28 +296,10 @@ def run(config: str, limit: int | None, out: Path | None) -> Path:
         # A continued run records its own spending; the first run's figures are kept.
         data.setdefault("continued_runs", []).append({"before": used_today_usd()})
     else:
-        data = {
-            "run": {
-                "model": AGENT_MODEL,
-                "judge_model": AGENT_MODEL,
-                "config": config,
-                "tools": list(CONFIGS[config]),
-                "temperature": (
-                    {"agent": AMD_TEMPERATURE, "judge": AMD_TEMPERATURE}
-                    if provider_of(AGENT_MODEL) == "amd"
-                    else "provider default"
-                ),
-                "started": datetime.now(UTC).isoformat(timespec="seconds"),
-                "label_use": LABEL_USE,
-            },
-            "used_today_usd": {"before": used_today_usd()},
-            "records": [],
-        }
+        started = datetime.now(UTC).isoformat(timespec="seconds")
+        data = new_run_data(config, AGENT_MODEL, AMD_TEMPERATURE, started, used_today_usd())
     rejudge(data, client, path)
-    # Run again: failures, and empty answers (an incomplete reply before this was checked).
-    data["records"] = [r for r in data["records"] if not r.get("error") and r.get("answer")]
-    done = {r["question_id"] for r in data["records"]}
-    todo = [q for q in subset_questions() if q["financebench_id"] not in done][:limit]
+    todo = pending_questions(data, subset_questions(), limit)
     for n, question in enumerate(todo, start=1):
         start = time.perf_counter()
         record = evaluate_one(question, CONFIGS[config], client)
@@ -396,11 +311,7 @@ def run(config: str, limit: int | None, out: Path | None) -> Path:
             f"{time.perf_counter() - start:.0f}s",
             flush=True,
         )
-    used = data["continued_runs"][-1] if data.get("continued_runs") else data["used_today_usd"]
-    used["after"] = used_today_usd()
-    if used.get("before") is not None and used["after"] is not None:
-        # Valid only when the run did not cross the daily reset and nothing else ran.
-        used["run_cost_estimate"] = round(used["after"] - used["before"], 4)
+    record_quota_after(data, used_today_usd())
     save(path, data)
     print(json.dumps(data["summary"], indent=2))
     return path
@@ -414,42 +325,8 @@ def review(path: Path) -> Path:
     out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(
-            [
-                "question_id",
-                "question",
-                "gold_answer",
-                "agent_answer",
-                "numeric_match",
-                "ungrounded",
-                "judge_verdict",
-                "judge_reason",
-                "second_judge_verdict",
-                "second_judge_reason",
-                "human_verdict",
-                "human_note",
-            ]
-        )
-        for r in data["records"]:
-            q = questions[r["question_id"]]
-            judge = r.get("judge") or {}
-            second = r.get("second_judge") or {}
-            writer.writerow(
-                [
-                    r["question_id"],
-                    q["question"],
-                    q["answer"],
-                    r.get("answer", r.get("error", "")),
-                    r.get("numeric_match"),
-                    "; ".join(r.get("ungrounded", [])),
-                    judge.get("verdict", ""),
-                    judge.get("reason", judge.get("error", "")),
-                    second.get("verdict", ""),
-                    second.get("reason", second.get("error", "")),
-                    r.get("human_verdict", ""),
-                    r.get("human_note", ""),
-                ]
-            )
+        writer.writerow(REVIEW_COLUMNS)
+        writer.writerows(review_rows(data["records"], questions))
     return out
 
 
@@ -460,21 +337,17 @@ def report(path: Path) -> None:
     # utf-8-sig also reads sheets that Excel saved with a byte order mark.
     with sheet.open(newline="", encoding="utf-8-sig") as handle:
         human = {row["question_id"]: row for row in csv.DictReader(handle)}
-    filled = sum(1 for row in human.values() if (row.get("human_verdict") or "").strip())
+    filled = count_human_verdicts(human)
     if not filled:
         sys.exit(
             f"{sheet} has no human_verdict values. Fill in the column, save the file as CSV "
             "under the same name, and run report again."
         )
     print(f"{filled} of {len(human)} rows have a human verdict")
-    for r in data["records"]:
-        row = human.get(r["question_id"], {})
-        verdict = (row.get("human_verdict") or "").strip().lower()
-        if verdict and verdict not in VERDICTS:
-            sys.exit(f"{r['question_id']}: unknown verdict {verdict!r}; use one of {VERDICTS}")
-        if verdict:
-            r["human_verdict"] = verdict
-            r["human_note"] = (row.get("human_note") or "").strip()
+    try:
+        apply_human_verdicts(data["records"], human)
+    except ValueError as exc:
+        sys.exit(str(exc))
     save(path, data)
     print(json.dumps(data["summary"], indent=2))
 
