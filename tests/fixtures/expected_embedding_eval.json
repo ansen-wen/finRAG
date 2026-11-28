@@ -1,0 +1,611 @@
+{
+  "date_utc": "<env>",
+  "fastembed_version": "<env>",
+  "hardware": "<env>",
+  "questions": 2,
+  "chunks": 4,
+  "k": 20,
+  "pipeline_versions": [
+    "synthetic-v1"
+  ],
+  "page_rule": "FinanceBench evidence_page_num + 1 = chunks.page",
+  "chunk_input_rule": "chunks.context + '\\n' + chunks.text (matching finrag.ingest.ChunkRow)",
+  "scopes": {
+    "corpus": {
+      "uses_labels": false,
+      "description": "No filter. Uses only the question text; available at question time."
+    },
+    "parsed": {
+      "uses_labels": false,
+      "description": "Company and year read from the question text; available at question time."
+    },
+    "oracle": {
+      "uses_labels": true,
+      "description": "FinanceBench company and evidence-document year. Uses labels; NOT available at question time. Upper bound only; not a basis for design decisions."
+    }
+  },
+  "baseline_model": "BAAI/bge-small-en-v1.5",
+  "cpu_reference": null,
+  "baseline_validation": {
+    "passed": true,
+    "max_abs_diff": 0.0,
+    "tolerance": 0.03,
+    "metrics": {
+      "recall@1": {
+        "observed": 0.5,
+        "reference": 0.5,
+        "diff": 0.0
+      },
+      "recall@5": {
+        "observed": 1.0,
+        "reference": 1.0,
+        "diff": 0.0
+      },
+      "recall@20": {
+        "observed": 1.0,
+        "reference": 1.0,
+        "diff": 0.0
+      },
+      "mrr": {
+        "observed": 0.75,
+        "reference": 0.75,
+        "diff": 0.0
+      }
+    },
+    "reference_file": "<ref>"
+  },
+  "gpu_validation": null,
+  "skipped_models": [],
+  "models": [
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "is_baseline": true,
+      "embedded_on": "Synthetic Test",
+      "backend": "fake",
+      "model_revision": "0000000",
+      "dtype": "float32",
+      "batch_size": 4,
+      "cuda_version": null,
+      "library_versions": {
+        "fake": "1.0.0"
+      },
+      "query_prefix": "",
+      "passage_prefix": "",
+      "query_prompt_name": null,
+      "passage_prompt_name": null,
+      "load_time_seconds": 0.1,
+      "dimensions": 3,
+      "max_tokens": 512,
+      "embedding_time_seconds": 0.2,
+      "query_embedding_time_seconds": 0.01,
+      "chunks_per_second": 20.0,
+      "truncation": {
+        "max_tokens": 512,
+        "total_chunks": 4,
+        "truncated_chunks": 0,
+        "truncated_share": 0.0,
+        "max_chunk_tokens": 10,
+        "p99_chunk_tokens": 10
+      },
+      "storage": {
+        "chunks": 4,
+        "dims": 3,
+        "raw_vector_bytes": 48,
+        "estimated_index_bytes": 72,
+        "estimated_total_bytes": 120,
+        "raw_vector_mib": 0.0,
+        "estimated_index_mib": 0.0,
+        "estimated_total_mib": 0.0,
+        "index_overhead_factor": 1.5,
+        "formula": "raw = chunks * dims * 4 bytes; HNSW index estimate = 1.5x raw; total = raw + index"
+      },
+      "summary": {
+        "corpus": {
+          "pages": {
+            "all": {
+              "n": 2,
+              "recall@1": 0.5,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 0.75
+            },
+            "metrics-generated": {
+              "n": 1,
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 0.5
+            },
+            "novel-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            }
+          },
+          "documents": {
+            "n": 2,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "recall@20": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "oracle": {
+          "pages": {
+            "all": {
+              "n": 2,
+              "recall@1": 0.5,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 0.75
+            },
+            "metrics-generated": {
+              "n": 1,
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 0.5
+            },
+            "novel-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            }
+          },
+          "documents": {
+            "n": 2,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "recall@20": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "parsed": {
+          "pages": {
+            "all": {
+              "n": 2,
+              "recall@1": 0.5,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 0.75
+            },
+            "metrics-generated": {
+              "n": 1,
+              "recall@1": 0.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 0.5
+            },
+            "novel-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            }
+          },
+          "documents": {
+            "n": 2,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "recall@20": 1.0,
+            "mrr": 1.0
+          }
+        }
+      },
+      "records": [
+        {
+          "financebench_id": "fb_1",
+          "company": "BetaCorp",
+          "question_type": "novel-generated",
+          "scope": "corpus",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "BETACORP_2099_10K p1",
+            "SAMPLECO_2099_10K p1",
+            "SAMPLECO_2099_10K p2",
+            "SAMPLECO_2098_10K p2"
+          ]
+        },
+        {
+          "financebench_id": "fb_1",
+          "company": "BetaCorp",
+          "question_type": "novel-generated",
+          "scope": "parsed",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "BETACORP_2099_10K p1",
+            "SAMPLECO_2099_10K p1",
+            "SAMPLECO_2099_10K p2"
+          ]
+        },
+        {
+          "financebench_id": "fb_1",
+          "company": "BetaCorp",
+          "question_type": "novel-generated",
+          "scope": "oracle",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "BETACORP_2099_10K p1"
+          ]
+        },
+        {
+          "financebench_id": "fb_2",
+          "company": "SampleCo",
+          "question_type": "metrics-generated",
+          "scope": "corpus",
+          "mode": "vector",
+          "page_rank": 2,
+          "doc_rank": 1,
+          "top5": [
+            "SAMPLECO_2099_10K p1",
+            "SAMPLECO_2099_10K p2",
+            "SAMPLECO_2098_10K p2",
+            "BETACORP_2099_10K p1"
+          ]
+        },
+        {
+          "financebench_id": "fb_2",
+          "company": "SampleCo",
+          "question_type": "metrics-generated",
+          "scope": "parsed",
+          "mode": "vector",
+          "page_rank": 2,
+          "doc_rank": 1,
+          "top5": [
+            "SAMPLECO_2099_10K p1",
+            "SAMPLECO_2099_10K p2",
+            "BETACORP_2099_10K p1"
+          ]
+        },
+        {
+          "financebench_id": "fb_2",
+          "company": "SampleCo",
+          "question_type": "metrics-generated",
+          "scope": "oracle",
+          "mode": "vector",
+          "page_rank": 2,
+          "doc_rank": 1,
+          "top5": [
+            "SAMPLECO_2099_10K p1",
+            "SAMPLECO_2099_10K p2"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "BAAI/bge-base-en-v1.5",
+      "is_baseline": false,
+      "embedded_on": "Synthetic Test",
+      "backend": "fake",
+      "model_revision": "0000000",
+      "dtype": "float32",
+      "batch_size": 4,
+      "cuda_version": null,
+      "library_versions": {
+        "fake": "1.0.0"
+      },
+      "query_prefix": "",
+      "passage_prefix": "",
+      "query_prompt_name": null,
+      "passage_prompt_name": null,
+      "load_time_seconds": 0.1,
+      "dimensions": 3,
+      "max_tokens": 512,
+      "embedding_time_seconds": 0.2,
+      "query_embedding_time_seconds": 0.01,
+      "chunks_per_second": 20.0,
+      "truncation": {
+        "max_tokens": 512,
+        "total_chunks": 4,
+        "truncated_chunks": 0,
+        "truncated_share": 0.0,
+        "max_chunk_tokens": 10,
+        "p99_chunk_tokens": 10
+      },
+      "storage": {
+        "chunks": 4,
+        "dims": 3,
+        "raw_vector_bytes": 48,
+        "estimated_index_bytes": 72,
+        "estimated_total_bytes": 120,
+        "raw_vector_mib": 0.0,
+        "estimated_index_mib": 0.0,
+        "estimated_total_mib": 0.0,
+        "index_overhead_factor": 1.5,
+        "formula": "raw = chunks * dims * 4 bytes; HNSW index estimate = 1.5x raw; total = raw + index"
+      },
+      "summary": {
+        "corpus": {
+          "pages": {
+            "all": {
+              "n": 2,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            },
+            "metrics-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            },
+            "novel-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            }
+          },
+          "documents": {
+            "n": 2,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "recall@20": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "oracle": {
+          "pages": {
+            "all": {
+              "n": 2,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            },
+            "metrics-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            },
+            "novel-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            }
+          },
+          "documents": {
+            "n": 2,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "recall@20": 1.0,
+            "mrr": 1.0
+          }
+        },
+        "parsed": {
+          "pages": {
+            "all": {
+              "n": 2,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            },
+            "metrics-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            },
+            "novel-generated": {
+              "n": 1,
+              "recall@1": 1.0,
+              "recall@3": 1.0,
+              "recall@5": 1.0,
+              "recall@10": 1.0,
+              "recall@20": 1.0,
+              "mrr": 1.0
+            }
+          },
+          "documents": {
+            "n": 2,
+            "recall@1": 1.0,
+            "recall@3": 1.0,
+            "recall@5": 1.0,
+            "recall@10": 1.0,
+            "recall@20": 1.0,
+            "mrr": 1.0
+          }
+        }
+      },
+      "records": [
+        {
+          "financebench_id": "fb_1",
+          "company": "BetaCorp",
+          "question_type": "novel-generated",
+          "scope": "corpus",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "BETACORP_2099_10K p1",
+            "SAMPLECO_2099_10K p1",
+            "SAMPLECO_2099_10K p2",
+            "SAMPLECO_2098_10K p2"
+          ]
+        },
+        {
+          "financebench_id": "fb_1",
+          "company": "BetaCorp",
+          "question_type": "novel-generated",
+          "scope": "parsed",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "BETACORP_2099_10K p1",
+            "SAMPLECO_2099_10K p1",
+            "SAMPLECO_2099_10K p2"
+          ]
+        },
+        {
+          "financebench_id": "fb_1",
+          "company": "BetaCorp",
+          "question_type": "novel-generated",
+          "scope": "oracle",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "BETACORP_2099_10K p1"
+          ]
+        },
+        {
+          "financebench_id": "fb_2",
+          "company": "SampleCo",
+          "question_type": "metrics-generated",
+          "scope": "corpus",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "SAMPLECO_2099_10K p2",
+            "SAMPLECO_2098_10K p2",
+            "SAMPLECO_2099_10K p1",
+            "BETACORP_2099_10K p1"
+          ]
+        },
+        {
+          "financebench_id": "fb_2",
+          "company": "SampleCo",
+          "question_type": "metrics-generated",
+          "scope": "parsed",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "SAMPLECO_2099_10K p2",
+            "SAMPLECO_2099_10K p1",
+            "BETACORP_2099_10K p1"
+          ]
+        },
+        {
+          "financebench_id": "fb_2",
+          "company": "SampleCo",
+          "question_type": "metrics-generated",
+          "scope": "oracle",
+          "mode": "vector",
+          "page_rank": 1,
+          "doc_rank": 1,
+          "top5": [
+            "SAMPLECO_2099_10K p2",
+            "SAMPLECO_2099_10K p1"
+          ]
+        }
+      ],
+      "vs_baseline": {
+        "corpus": {
+          "wins_ties_losses": {
+            "wins": 1,
+            "ties": 1,
+            "losses": 0
+          },
+          "mrr_bootstrap": {
+            "baseline_mrr": 0.75,
+            "candidate_mrr": 1.0,
+            "diff": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.5,
+            "n_resamples": 10000,
+            "seed": 0
+          }
+        },
+        "oracle": {
+          "wins_ties_losses": {
+            "wins": 1,
+            "ties": 1,
+            "losses": 0
+          },
+          "mrr_bootstrap": {
+            "baseline_mrr": 0.75,
+            "candidate_mrr": 1.0,
+            "diff": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.5,
+            "n_resamples": 10000,
+            "seed": 0
+          }
+        },
+        "parsed": {
+          "wins_ties_losses": {
+            "wins": 1,
+            "ties": 1,
+            "losses": 0
+          },
+          "mrr_bootstrap": {
+            "baseline_mrr": 0.75,
+            "candidate_mrr": 1.0,
+            "diff": 0.25,
+            "ci_low": 0.0,
+            "ci_high": 0.5,
+            "n_resamples": 10000,
+            "seed": 0
+          }
+        }
+      }
+    }
+  ]
+}

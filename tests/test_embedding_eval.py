@@ -1,5 +1,9 @@
 """Tests for offline embedding evaluation logic. Synthetic data only, no network or DB."""
 
+import json
+import sys
+from pathlib import Path
+
 import numpy as np
 import pytest
 
@@ -389,3 +393,156 @@ def test_validate_gpu_vs_cpu_checks_tolerance_and_rank_diffs():
 
     bad = validate_gpu_vs_cpu(cpu_recs, gpu_recs, cpu_m, gpu_m | {"mrr": 0.65}, tolerance=0.01)
     assert bad["passed"] is False
+
+
+def test_end_to_end_cli_matches_golden_fixture(tmp_path: Path):
+    """Run scripts/evaluate_embeddings.py end-to-end on synthetic precomputed vectors."""
+    scripts_dir = Path(__file__).resolve().parents[1] / "scripts"
+    if str(scripts_dir) not in sys.path:
+        sys.path.insert(0, str(scripts_dir))
+    import evaluate_embeddings
+
+    chunks = _sample_chunks()
+    cache_path = tmp_path / "chunks_cache.json"
+    cache_path.write_text(
+        json.dumps(
+            {
+                "pipeline_versions": ["synthetic-v1"],
+                "chunks": [c.to_dict() for c in chunks],
+            }
+        ),
+        encoding="utf-8",
+    )
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(
+        json.dumps(
+            {
+                "documents": [
+                    {"doc_name": "SAMPLECO_2099_10K", "doc_period": "2099"},
+                    {"doc_name": "BETACORP_2099_10K", "doc_period": "2099"},
+                ],
+                "questions": [
+                    {"financebench_id": "fb_1"},
+                    {"financebench_id": "fb_2"},
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    data_dir = tmp_path / "fb"
+    q_file = data_dir / "data" / "financebench_open_source.jsonl"
+    q_file.parent.mkdir(parents=True)
+    questions = [
+        {
+            "financebench_id": "fb_1",
+            "company": "BetaCorp",
+            "doc_name": "BETACORP_2099_10K",
+            "question_type": "novel-generated",
+            "question": "What happened at BetaCorp in 2099?",
+            "evidence": [{"doc_name": "BETACORP_2099_10K", "evidence_page_num": 0}],
+        },
+        {
+            "financebench_id": "fb_2",
+            "company": "SampleCo",
+            "doc_name": "SAMPLECO_2099_10K",
+            "question_type": "metrics-generated",
+            "question": "What was revenue in FY2099?",
+            "evidence": [{"doc_name": "SAMPLECO_2099_10K", "evidence_page_num": 1}],
+        },
+    ]
+    q_file.write_text("\n".join(json.dumps(q) for q in questions) + "\n", encoding="utf-8")
+
+    vectors_dir = tmp_path / "vectors"
+    vectors_dir.mkdir()
+    p_base = np.array(
+        [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], dtype=np.float32
+    )
+    q_base = np.array([[0.0, 0.0, 1.0], [1.0, 0.0, 0.0]], dtype=np.float32)
+    q_cand = np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0]], dtype=np.float32)
+    for slug, q_arr, dims in (
+        ("BAAI__bge-small-en-v1.5", q_base, 3),
+        ("BAAI__bge-base-en-v1.5", q_cand, 3),
+    ):
+        np.save(vectors_dir / f"{slug}.passages.npy", p_base)
+        np.save(vectors_dir / f"{slug}.queries.npy", q_arr)
+        meta = {
+            "embedded_on": "Synthetic Test",
+            "backend": "fake",
+            "model_revision": "0000000",
+            "dtype": "float32",
+            "batch_size": 4,
+            "cuda_version": None,
+            "library_versions": {"fake": "1.0.0"},
+            "load_time_seconds": 0.1,
+            "max_tokens": 512,
+            "embedding_time_seconds": 0.2,
+            "query_embedding_time_seconds": 0.01,
+            "chunks_per_second": 20.0,
+            "truncation": {
+                "max_tokens": 512,
+                "total_chunks": 4,
+                "truncated_chunks": 0,
+                "truncated_share": 0.0,
+                "max_chunk_tokens": 10,
+                "p99_chunk_tokens": 10,
+            },
+            "dimensions": dims,
+        }
+        (vectors_dir / f"{slug}.meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+    baseline_ref = tmp_path / "ref.json"
+    baseline_ref.write_text(
+        json.dumps(
+            {
+                "summary": {
+                    "parsed": {
+                        "vector": {
+                            "pages": {
+                                "all": {
+                                    "recall@1": 0.5,
+                                    "recall@5": 1.0,
+                                    "recall@20": 1.0,
+                                    "mrr": 0.75,
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    out_dir = tmp_path / "out"
+    rc = evaluate_embeddings.main(
+        [
+            "--models",
+            "BAAI/bge-small-en-v1.5",
+            "BAAI/bge-base-en-v1.5",
+            "--manifest",
+            str(manifest_path),
+            "--data-dir",
+            str(data_dir),
+            "--cache",
+            str(cache_path),
+            "--run-cache-dir",
+            str(tmp_path / "no_cpu_cache"),
+            "--vectors-dir",
+            str(vectors_dir),
+            "--baseline-ref",
+            str(baseline_ref),
+            "--out-dir",
+            str(out_dir),
+        ]
+    )
+    assert rc == 0
+    json_files = list(out_dir.glob("*.json"))
+    assert len(json_files) == 1
+    actual = json.loads(json_files[0].read_text(encoding="utf-8"))
+    # Normalize environment-dependent metadata before comparing with golden fixture.
+    for key in ("date_utc", "fastembed_version", "hardware"):
+        actual[key] = "<env>"
+    actual["baseline_validation"]["reference_file"] = "<ref>"
+    fixture_path = Path(__file__).resolve().parent / "fixtures" / "expected_embedding_eval.json"
+    expected = json.loads(fixture_path.read_text(encoding="utf-8"))
+    assert actual == expected

@@ -94,7 +94,8 @@ def _method_notes() -> list[str]:
         "`search_document: `; `snowflake/snowflake-arctic-embed-m` and "
         "`mixedbread-ai/mxbai-embed-large-v1` use "
         "`Represent this sentence for searching relevant passages: ` on queries. BGE v1.5 models "
-        "(including the baseline) and `all-MiniLM-L6-v2` run without prefixes, matching ADR 0009.",
+        "(in the main table) and `all-MiniLM-L6-v2` run without a query prefix because the "
+        "production code (`finrag.embed.embed_query`, `fastembed==0.9.1`) adds none.",
         "- **Scopes**: `corpus` (no filters, uses no labels), `parsed` (`finrag.query_filters`, "
         "uses no labels), `oracle` (FinanceBench company + document year; **uses labels**, "
         "upper bound only and not a basis for design decisions).",
@@ -142,6 +143,10 @@ def _caveats() -> list[str]:
         "`BAAI/bge-small-en-v1.5`'s tokenizer, so long-context models (Nomic, Qwen3, "
         "EmbeddingGemma 2) do not benefit from larger chunks here, while 256-token models "
         "truncate chunks.",
+        "- **Asymmetric prefix comparison in main table**: `snowflake/snowflake-arctic-embed-m`, "
+        "`mixedbread-ai/mxbai-embed-large-v1`, and `nomic-ai/nomic-embed-text-v1.5` use their "
+        "recommended query prefixes, while the BGE v1.5 models in the main table do not use "
+        "BGE's recommended query instruction (because `finrag.embed.embed_query` adds none).",
         "- **Alias list**: `parsed` uses `finrag.query_filters` whose alias list includes "
         "`AMEX` and `JPM` added after reading the questions (ADR 0009).",
         "- **No production change**: this evaluation is offline; changing the production model "
