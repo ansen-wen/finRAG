@@ -32,6 +32,7 @@ from finrag.ingest import needs_load, stored_state  # noqa: E402
 from finrag.sec_facts import (  # noqa: E402
     COMPANIES,
     FACT_CHECKS,
+    FactCheck,
     build_manifest,
     company_by_name,
     filing_row,
@@ -142,39 +143,41 @@ def load(manifest_path: Path, dest: Path) -> int:
     return status
 
 
+def _check_case(case: FactCheck, answer_text: str) -> dict[str, Any]:
+    """Compare stored facts for one FactCheck case with its FinanceBench answer."""
+    expected = parse_answer(answer_text)
+    total = Decimal(0)
+    missing: list[str] = []
+    for concept, sign in case.terms:
+        rows = get_fact(case.company, concept, case.fiscal_year)["rows"]
+        if not rows:
+            missing.append(concept)
+            continue
+        total += sign * Decimal(rows[0]["value"])
+    computed = (total / case.scale).quantize(Decimal("0.01"))
+    ok = not missing and within_tolerance(computed, expected)
+    status = "ok  " if ok else "FAIL"
+    suffix = f", missing {missing}" if missing else ""
+    print(
+        f"{status} {case.question_id} {case.company} FY{case.fiscal_year}: "
+        f"computed {computed}, FinanceBench {expected}{suffix}"
+    )
+    return {
+        "question_id": case.question_id,
+        "company": case.company,
+        "fiscal_year": case.fiscal_year,
+        "terms": [list(t) for t in case.terms],
+        "computed": str(computed),
+        "expected": str(expected),
+        "missing": missing,
+        "ok": ok,
+    }
+
+
 def check(results_dir: Path) -> int:
     """Compare get_fact values with FinanceBench answers and write a result file."""
     answers = {q["financebench_id"]: q["answer"] for q in parse_jsonl(QUESTIONS.read_text())}
-    records: list[dict[str, Any]] = []
-    for case in FACT_CHECKS:
-        expected = parse_answer(answers[case.question_id])
-        total = Decimal(0)
-        missing = []
-        for concept, sign in case.terms:
-            rows = get_fact(case.company, concept, case.fiscal_year)["rows"]
-            if not rows:
-                missing.append(concept)
-                continue
-            total += sign * Decimal(rows[0]["value"])
-        computed = (total / case.scale).quantize(Decimal("0.01"))
-        ok = not missing and within_tolerance(computed, expected)
-        records.append(
-            {
-                "question_id": case.question_id,
-                "company": case.company,
-                "fiscal_year": case.fiscal_year,
-                "terms": [list(t) for t in case.terms],
-                "computed": str(computed),
-                "expected": str(expected),
-                "missing": missing,
-                "ok": ok,
-            }
-        )
-        print(
-            f"{'ok  ' if ok else 'FAIL'} {case.question_id} {case.company} FY{case.fiscal_year}: "
-            f"computed {computed}, FinanceBench {expected}"
-            + (f", missing {missing}" if missing else "")
-        )
+    records = [_check_case(case, answers[case.question_id]) for case in FACT_CHECKS]
     date = datetime.now(UTC).date().isoformat()
     result = {
         "label_use": "FinanceBench answers are used only to score loaded facts.",
@@ -183,7 +186,7 @@ def check(results_dir: Path) -> int:
     }
     out = results_dir / f"{date}.json"
     write_atomic(out, (json.dumps(result, indent=2) + "\n").encode("utf-8"))
-    passed = sum(r["ok"] for r in records)
+    passed = sum(1 for r in records if r["ok"])
     print(f"{passed} of {len(records)} checks passed -> {out}")
     return 0 if passed == len(records) else 1
 
