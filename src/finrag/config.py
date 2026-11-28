@@ -9,8 +9,47 @@ load_dotenv()
 
 EMBED_DIM = 384  # must match vector(384) in sql/schema.sql
 EMBED_BACKEND = os.environ.get("EMBED_BACKEND", "fastembed")  # "hash" is for offline tests only
-MODEL = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+# Model providers (ADR 0012). The model name carries the provider as a prefix:
+#   azure:<deployment>  OpenAI Responses API of an Azure OpenAI resource (default)
+#   amd:<model>         Anthropic Messages API at AMD Radeon Cloud (ADR 0008)
+# The prefix is kept in logs and results and removed before the API call.
+AGENT_MODEL = os.environ.get("AGENT_MODEL", "azure:gpt-6-luna")
+AMD_BASE_URL = os.environ.get("AMD_ANTHROPIC_BASE_URL", "https://developer.amd.com.cn/radeon/api")
+PROVIDERS = ("azure", "amd")
+MODEL_TIMEOUT_SECONDS = 120.0
+MODEL_MAX_RETRIES = 4  # the SDKs retry 429 and 5xx with backoff and honor Retry-After
+AMD_TEMPERATURE = 0.2  # AMD only; sent in the request body (the SDK has no argument)
 MAX_TOOL_ROUNDS = 8
+
+
+def provider_of(model: str) -> str:
+    """Return the provider prefix of a model name. Raise ValueError if it is unknown."""
+    provider, sep, _ = model.partition(":")
+    if not sep or provider not in PROVIDERS:
+        raise ValueError(f"Model {model!r} needs a provider prefix: one of {PROVIDERS}")
+    return provider
+
+
+def api_model_id(model: str) -> str:
+    """Return the model id sent to the API: the model name without its provider prefix."""
+    _, sep, rest = model.partition(":")
+    return rest if sep else model
+
+
+def _required(variable: str) -> str:
+    value = os.environ.get(variable)
+    if not value:
+        raise RuntimeError(f"{variable} is not set. Add it to .env to run the agent.")
+    return value
+
+
+def provider_settings(provider: str) -> tuple[str, str]:
+    """Return (base URL, API key) of a provider. Raise RuntimeError if one is missing."""
+    if provider == "azure":
+        return _required("AZURE_OPENAI_ENDPOINT"), _required("AZURE_OPENAI_API_KEY")
+    if provider == "amd":
+        return AMD_BASE_URL, _required("AMD_API_KEY")
+    raise ValueError(f"Unknown provider {provider!r}")
 
 
 def database_url() -> str:

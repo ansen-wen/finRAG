@@ -1,0 +1,6754 @@
+{
+  "run": {
+    "model": "azure:gpt-6-luna",
+    "judge_model": "azure:gpt-6-luna",
+    "config": "both",
+    "tools": [
+      "get_fact",
+      "search_filings"
+    ],
+    "temperature": "provider default",
+    "started": "2026-11-28T17:58:38+00:00",
+    "label_use": "The agent receives only the question text. Gold answers and evidence pages are used only for scoring (numeric_match, evidence_hit, judge).",
+    "judged": "2026-11-28T18:57:19+00:00",
+    "rescored": "2026-11-28T19:04:39+00:00"
+  },
+  "used_today_usd": {
+    "before": null,
+    "after": null
+  },
+  "records": [
+    {
+      "question_id": "financebench_id_00206",
+      "company": "JPMorgan",
+      "question_type": "domain-relevant",
+      "answer": "**Gross margin isn’t a relevant or comparable metric for JPMorgan.** A bank’s core income comes from interest earned on loans and other assets, less interest paid to fund them, alongside noninterest revenue. JPMorgan’s filing presents **net revenue**, **provision for credit losses**, and **noninterest expense**—not the sales-minus-cost-of-goods-sold structure used to calculate gross margin. *(JPMorgan 2022 Form 10-K, p. 65.)*\n\nA more relevant comparison is JPMorgan’s reported **net yield on average interest-earning assets—managed basis**. It was **1.98% in 2020, 1.64% in 2021, and 2.00% in 2022**. The largest year-to-year change was **0.36 percentage points**: 2022 minus 2021 (**2.00% − 1.64%**). The full-period range was also **0.36 percentage points** (**2.00% − 1.64%**). *(JPMorgan 2022 Form 10-K, p. 61.)*\n\nSo, **gross-margin consistency can’t be assessed meaningfully for JPMorgan**. But on that bank-relevant yield measure, the reported figures for those years stayed within roughly two percentage points of one another.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "gross margin gross profit income statement net interest income provision for credit losses total net revenue bank business model",
+            "company": "JPMorgan",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2023Q2_10Q",
+              193,
+              6065
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              25,
+              5540
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              30,
+              5559
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              46,
+              5604
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              163,
+              5963
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "gross margin gross profit income statement net interest income provision for credit losses total net revenue bank business model",
+            "company": "JPMorgan",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2022Q2_10Q",
+              34,
+              3701
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              65,
+              4412
+            ],
+            [
+              "JPMORGAN_2022Q2_10Q",
+              34,
+              3702
+            ],
+            [
+              "JPMORGAN_2022Q2_10Q",
+              177,
+              4131
+            ],
+            [
+              "JPMORGAN_2022Q2_10Q",
+              178,
+              4135
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "gross margin gross profit income statement net interest income provision for credit losses total net revenue bank business model",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              20,
+              3121
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              160,
+              3544
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              28,
+              3144
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              28,
+              3143
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              112,
+              3399
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated statements of income net interest income noninterest revenue total net revenue provision for credit losses gross profit",
+            "company": "JPMorgan",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2023Q2_10Q",
+              30,
+              5559
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              96,
+              5764
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              193,
+              6065
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              25,
+              5540
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              38,
+              5582
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "net interest margin defined net interest income average interest-earning assets revenue interest expense noninterest revenue operating expenses bank income statement",
+            "company": "JPMorgan",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2022Q2_10Q",
+              19,
+              3654
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              61,
+              4398
+            ],
+            [
+              "JPMORGAN_2022Q2_10Q",
+              34,
+              3702
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              303,
+              5170
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              61,
+              4399
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 4,
+      "input_tokens": 29172,
+      "output_tokens": 1540,
+      "seconds": 144.2,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that gross margin is not a relevant metric for JPMorgan as a financial institution and explains why.",
+        "input_tokens": 499,
+        "output_tokens": 89
+      }
+    },
+    {
+      "question_id": "financebench_id_00288",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "answer": "**Yes—for Best Buy.** Cash and cash equivalents fell from **$1,874 million** at FY2023 year-end (January 28, 2023) to **$1,093 million** at Q2 FY2024 (July 29, 2023), a decrease of **$781 million**: $1,874 million − $1,093 million = $781 million.\n\n**Source:** Best Buy’s Q2 FY2024 Form 10-Q, condensed consolidated balance sheets, page 3.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "cash and cash equivalents balance sheet second quarter Q2 fiscal 2024 cash and cash equivalents June 2024",
+            "company": "3M",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "cash and cash equivalents balance sheet second quarter Q2 fiscal 2024 cash and cash equivalents June 2024",
+            "company": "American Express",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "cash and cash equivalents balance sheet second quarter Q2 fiscal 2024 cash and cash equivalents June 2024",
+            "company": "Best Buy",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              21,
+              3040
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              6,
+              2995
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              8,
+              3001
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              3,
+              2990
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              5,
+              2993
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "cash and cash equivalents balance sheet second quarter Q2 fiscal 2024 cash and cash equivalents June 2024",
+            "company": "JPMorgan",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "cash and cash equivalents balance sheet second quarter Q2 fiscal 2024 cash and cash equivalents June 2024",
+            "company": "PepsiCo",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "cash and cash equivalents balance sheet Q2 FY2024 second quarter",
+            "company": "",
+            "fiscal_year": 2024,
+            "k": 20
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              6,
+              2995
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              21,
+              3040
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              3,
+              2990
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              6,
+              2994
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              8,
+              3001
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              20,
+              3039
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              22,
+              3043
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              7,
+              2996
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              5,
+              2993
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              24,
+              3051
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              25,
+              3057
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              22,
+              3045
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              8,
+              2999
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3032
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              14,
+              3016
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              11,
+              3009
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              20,
+              3038
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              20,
+              3036
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              24,
+              3052
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              10,
+              3005
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [
+        "$781 million",
+        "$781 million"
+      ],
+      "model_calls": 3,
+      "input_tokens": 13171,
+      "output_tokens": 1038,
+      "seconds": 16.1,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly reports a decline, and its figures imply a drop of about 42%, matching the reference.",
+        "input_tokens": 317,
+        "output_tokens": 91
+      }
+    },
+    {
+      "question_id": "financebench_id_00299",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "**Commercial Banking** had the lowest net revenue among JPMorgan’s business segments in the first quarter of 2021: **$2,393 million**. The segment-results table reports Consumer & Community Banking at **$12,517 million**, Corporate & Investment Bank at **$14,605 million**, and Asset & Wealth Management at **$4,077 million**. *(JPMorgan, fiscal year 2021 Form 10-Q, page 19; three months ended March 31, 2021.)*\n\nThe table also shows Corporate at **negative $473 million**, but Corporate is listed separately from the business segments. *(Same source and page.)*",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2021 first quarter segment net revenue business segments lowest net revenue",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              28,
+              3144
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              28,
+              3143
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              5,
+              3083
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              160,
+              3544
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              19,
+              3119
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              19,
+              3118
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              160,
+              3543
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              20,
+              3121
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              33,
+              3158
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              32,
+              3156
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 5215,
+      "output_tokens": 428,
+      "seconds": 7.3,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The reference identifies Corporate as the segment with the lowest net revenue at −$473 million, while the candidate incorrectly names Commercial Banking.",
+        "input_tokens": 328,
+        "output_tokens": 158
+      },
+      "human_verdict": "correct",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    },
+    {
+      "question_id": "financebench_id_00394",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "JPMorgan’s **Corporate & Investment Bank** had the highest net income in Q2 2022: **$3,725 million** for the three months ended June 30, 2022. The other segments reported $3,100 million for Consumer & Community Banking, $994 million for Commercial Banking (JPMorgan 2022 Q2 Form 10-Q, p. 21), and $1,004 million for Asset & Wealth Management (p. 37).",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "second quarter 2022 net income business segments Consumer & Community Banking Corporate & Investment Bank Commercial Banking Asset & Wealth Management",
+            "company": "JPMorgan",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2022Q2_10Q",
+              178,
+              4133
+            ],
+            [
+              "JPMORGAN_2022Q2_10Q",
+              7,
+              3622
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              291,
+              5128
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              75,
+              4442
+            ],
+            [
+              "JPMORGAN_2022Q2_10Q",
+              21,
+              3659
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Three months ended June 30 2022 Asset & Wealth Management Net income/(loss) 2022",
+            "company": "JPMorgan",
+            "fiscal_year": 2022,
+            "k": 3
+          },
+          "result": [
+            [
+              "JPMORGAN_2022Q2_10Q",
+              37,
+              3708
+            ],
+            [
+              "JPMORGAN_2022Q2_10Q",
+              21,
+              3661
+            ],
+            [
+              "JPMORGAN_2022Q2_10Q",
+              177,
+              4130
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 7325,
+      "output_tokens": 420,
+      "seconds": 14.1,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies Corporate & Investment Bank as having the highest Q2 2022 net income, at $3,725 million.",
+        "input_tokens": 296,
+        "output_tokens": 64
+      }
+    },
+    {
+      "question_id": "financebench_id_00460",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "answer": "Yes. **Best Buy-branded stores worldwide decreased by 22** from the end of Q2 FY2023 to the end of Q2 FY2024:\n\n- **Q2 FY2024:** 907 Domestic Best Buy stores + 128 Canadian Best Buy stores = **1,035**\n- **Q2 FY2023:** 930 Domestic Best Buy stores + 127 Canadian Best Buy stores = **1,057**\n- **Change:** 1,035 − 1,057 = **−22 stores**\n\nSource: Best Buy’s FY2024 Q2 Form 10-Q, pages 17 (Domestic stores) and 19 (International stores). The filing’s tables compare the second quarters of FY2024 and FY2023.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "number of stores at end of second quarter fiscal 2024 stores locations",
+            "company": "Best Buy",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              15,
+              3021
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              19,
+              3034
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3030
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3032
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3029
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "number of stores at end of second quarter fiscal 2023 stores locations",
+            "company": "Best Buy",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "BESTBUY_2023_10K",
+              26,
+              2846
+            ],
+            [
+              "BESTBUY_2023_10K",
+              19,
+              2822
+            ],
+            [
+              "BESTBUY_2023_10K",
+              52,
+              2924
+            ],
+            [
+              "BESTBUY_2023_10K",
+              27,
+              2849
+            ],
+            [
+              "BESTBUY_2023_10K",
+              61,
+              2952
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [
+        "1,035",
+        "1,057",
+        "1,035",
+        "1,057"
+      ],
+      "model_calls": 2,
+      "input_tokens": 5382,
+      "output_tokens": 580,
+      "seconds": 7.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly says the store count decreased, but its figures and reported decrease do not match the reference’s 982 to 969 stores (a decline of 13, or 1.32%).",
+        "input_tokens": 377,
+        "output_tokens": 221
+      },
+      "human_verdict": "partially_correct",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    },
+    {
+      "question_id": "financebench_id_00476",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "American Express had **no debt securities listed as registered to trade on a national securities exchange** in its 2022 Form 10-K. The filing’s Section 12(b) table lists only its common shares on the New York Stock Exchange. (American Express, fiscal 2022 Form 10-K, p. 1.)",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "debt securities registered to trade on a national securities exchange under American Express' name as of 2022 securities registered pursuant to Section 12(b)",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              162,
+              1942
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              259,
+              2186
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              260,
+              2188
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              1,
+              1514
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              260,
+              2189
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 2838,
+      "output_tokens": 227,
+      "seconds": 4.8,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that no debt securities were registered to trade on a national securities exchange under American Express’ name.",
+        "input_tokens": 258,
+        "output_tokens": 36
+      }
+    },
+    {
+      "question_id": "financebench_id_00499",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "**FY2022 data suggest that 3M was meaningfully, but not necessarily unusually, capital-intensive.** Its capital expenditures were **$1,749 million** (3M FY2022 Form 10-K, p. 39), against net sales of **$34,229 million** (p. 25):\n\n**Capital expenditures / net sales = $1,749 million ÷ $34,229 million = 5.1%.**\n\n3M also reported **$9,178 million of net PP&E** at year-end (FY2022 Form 10-K, p. 34). The filing says PP&E investment supports product demand and manufacturing efficiency (p. 34), consistent with a manufacturing business that requires substantial physical assets.\n\nSo, the figures support calling 3M **capital-intensive in an absolute operational sense**. Whether it is *unusually* capital-intensive would require comparison with a benchmark or peer group; the FY2022 figures alone don’t establish that.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "revenue",
+              "value": "34229000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "capex",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "capex",
+              "value": "1749000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "ppe_net",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "ppe_net",
+              "value": "9178000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "depreciation_amortization",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "depreciation_amortization",
+              "value": "1831000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 capital expenditures additions to property plant and equipment revenue net sales depreciation amortization",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              34,
+              586
+            ],
+            [
+              "3M_2022_10K",
+              39,
+              604
+            ],
+            [
+              "3M_2022_10K",
+              39,
+              603
+            ],
+            [
+              "3M_2022_10K",
+              64,
+              677
+            ],
+            [
+              "3M_2022_10K",
+              28,
+              571
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Net sales 2022 34,229 FY2022",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              123,
+              870
+            ],
+            [
+              "3M_2022_10K",
+              25,
+              562
+            ],
+            [
+              "3M_2022_10K",
+              124,
+              874
+            ],
+            [
+              "3M_2022_10K",
+              27,
+              568
+            ],
+            [
+              "3M_2022_10K",
+              25,
+              561
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [
+        "5.1%"
+      ],
+      "model_calls": 4,
+      "input_tokens": 10574,
+      "output_tokens": 927,
+      "seconds": 18.2,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate concludes that 3M was capital-intensive, contradicting the reference’s conclusion that it was not and was managing capital expenditures and fixed assets efficiently.",
+        "input_tokens": 434,
+        "output_tokens": 115
+      },
+      "human_verdict": "incorrect",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    },
+    {
+      "question_id": "financebench_id_00705",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "PepsiCo increased the facility by **$400 million**: the prior five-year agreement was **$3.8 billion**, and the new agreement was **$4.2 billion**. **Calculation:** $4.2 billion − $3.8 billion = $0.4 billion.\n\n**Source:** PepsiCo, fiscal year 2023, Form 8-K, page 2. The filing says PepsiCo terminated the prior agreement and entered into the new agreement on May 26, 2023.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "May 26, 2023 increased unsecured five-year revolving credit agreement amount",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              103,
+              8551
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              104,
+              8553
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              103,
+              8550
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              104,
+              8552
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8283
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "May 26 2023 unsecured five-year revolving credit agreement increased from to commitments",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              104,
+              8553
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              103,
+              8551
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              103,
+              8550
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8286
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              26,
+              8342
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              104,
+              8552
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              103,
+              8549
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8284
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8283
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8285
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [
+        "$400 million",
+        "$0.4 billion"
+      ],
+      "model_calls": 3,
+      "input_tokens": 9288,
+      "output_tokens": 394,
+      "seconds": 7.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the increase was $400 million, equivalent to $400,000,000.",
+        "input_tokens": 301,
+        "output_tokens": 33
+      }
+    },
+    {
+      "question_id": "financebench_id_00720",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "**Gross margin is not a useful conventional metric for American Express.** The FY2022 10-K does not present gross profit or gross margin; instead, it reports **total revenues net of interest expense**, **provisions for credit losses**, **expenses**, and **pretax income**. That reflects a card, payments, and lending business: important costs include credit losses, funding costs, card-member rewards, and partner payments, rather than a conventional cost of goods sold. The filing’s reported measures are more informative. *(American Express FY2022 Form 10-K, pp. 44, 47, 49.)*\n\nFor the comparable year-over-year picture, revenue growth was more than offset by higher credit-loss provisions and expenses:\n\n- **Total revenues net of interest expense** rose by **$10.482 billion**, from **$42.380 billion in FY2021** to **$52.862 billion in FY2022**. The filing attributes the increase mainly to higher discount revenue, associated with **23% growth in billed business**; net card fees rose with premium-card portfolio growth, and net interest income rose mainly with growth in Card Member loans. *(FY2022 10-K, pp. 45, 47.)*\n- **Provisions for credit losses** increased by **$3.601 billion**, from a **$1.419 billion release in FY2021** to a **$2.182 billion provision in FY2022**. The filing points to a reserve build in FY2022 versus a reserve release in FY2021. *(FY2022 10-K, pp. 44, 48.)*\n- **Expenses** increased by **$7.985 billion**, from **$33.110 billion** to **$41.095 billion**. Major increases included Card Member rewards (**+$2.995 billion**), business development (**+$1.181 billion**), and Card Member services (**+$0.966 billion**). The filing links these chiefly to higher billed business and related rewards and partner payments, plus greater use of travel benefits. *(FY2022 10-K, p. 49.)*\n\nThe net effect is consistent with pretax income falling by **$1.104 billion**, from **$10.689 billion** to **$9.585 billion**: **+$10.482 billion revenue − $3.601 billion provisions − $7.985 billion expenses = −$1.104 billion**. *(Inputs: American Express FY2022 10-K, p. 44; calculation shown.)* So, rather than a “gross-margin change,” the useful explanation is that revenue grew strongly, but the swing in credit-loss provisions and higher operating expenses more than absorbed that growth.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "gross margin gross profit revenue expenses 2022 net card fees discount revenue interest income provisions operating expenses reasons increase/decrease",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 8
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              57,
+              1683
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              57,
+              1682
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              155,
+              1930
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              54,
+              1677
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              47,
+              1660
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              60,
+              1691
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              47,
+              1659
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              60,
+              1689
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "TABLE 2 total revenues net of interest expense summary 2022 expenses provisions credit losses consolidated increase decrease reasons",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              44,
+              1650
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              155,
+              1930
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              57,
+              1682
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              48,
+              1662
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              97,
+              1788
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "expenses increased 2022 compared to 2021 salaries rewards marketing business development operating expenses explanation consolidated results",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 6
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              58,
+              1685
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              55,
+              1679
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              47,
+              1659
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              63,
+              1698
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              49,
+              1665
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              49,
+              1666
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Discount revenue increased 2022 billed business 23 percent net interest income increased reasons total revenues net of interest expense",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 4
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              60,
+              1691
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              60,
+              1690
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              47,
+              1660
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              54,
+              1677
+            ]
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "gross_profit",
+            "fiscal_year": 2022
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-23-000006",
+              "concept": "revenue",
+              "value": "34219000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "net interest income increased 28 percent higher average Card Member loan balances higher interest rates cost of funds",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 3
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              52,
+              1672
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              56,
+              1681
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              45,
+              1655
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 7,
+      "input_tokens": 48472,
+      "output_tokens": 1949,
+      "seconds": 35.3,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that American Express does not measure performance through conventional gross margin and explains why its reported measures are more relevant.",
+        "input_tokens": 772,
+        "output_tokens": 104
+      }
+    },
+    {
+      "question_id": "financebench_id_00723",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "**Not on a year-over-year basis.** A conventional operating margin is not the most useful measure for American Express (AMEX): its results include interest income and interest expense, and credit-loss provisions are a significant cost. A more relevant comparison is **pretax income ÷ total revenues net of interest expense**, which reflects credit provisions and other expenses.\n\nAMEX’s 2022 Form 10-K reports these consolidated figures (dollars in millions; **page 155**):\n\n| Fiscal year | Pretax income | Total revenues net of interest expense | Pretax margin proxy |\n|---|---:|---:|---:|\n| 2020 | $4,296 | $36,087 | 11.9% |\n| 2021 | $10,689 | $42,380 | 25.2% |\n| 2022 | $9,585 | $52,862 | 18.1% |\n\nCalculations: **2020:** $4,296 ÷ $36,087 = 11.9%; **2021:** $10,689 ÷ $42,380 = 25.2%; **2022:** $9,585 ÷ $52,862 = 18.1%. The figures are from AMEX’s 2022 10-K, page 155; the percentages are calculated from those reported figures.\n\nSo the margin proxy was substantially above 2020’s level in 2022, but it **fell from 2021 to 2022**. The credit-loss line helps explain why a margin comparison needs care: AMEX reported a **$1,419 million provision benefit in 2021** and a **$2,182 million provision expense in 2022** (American Express 2022 Form 10-K, page 96). Overall, the figures do not show a steadily improving margin profile through 2022.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-23-000006",
+              "concept": "revenue",
+              "value": "34219000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-22-000008",
+              "concept": "revenue",
+              "value": "27716000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "operating_income",
+            "fiscal_year": 2021
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-21-000013",
+              "concept": "revenue",
+              "value": "21974000000",
+              "unit": "USD",
+              "period_end": "2020-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "operating_income",
+            "fiscal_year": 2020
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "operating margin operating expenses total revenues net interest income provision for credit losses consolidated statements of income business model",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              99,
+              1792
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              57,
+              1682
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              155,
+              1930
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              93,
+              1780
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              115,
+              1832
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "CONSOLIDATED STATEMENTS OF INCOME total revenues net of interest expense provisions for credit losses total expenses pretax income 2022 2021 2020",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              97,
+              1788
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              96,
+              1786
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              99,
+              1792
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              95,
+              1785
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              155,
+              1930
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "total revenues net of interest expense after provisions for credit losses 2022 2021 2020 total expenses pretax income consolidated",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              97,
+              1788
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              96,
+              1786
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              155,
+              1930
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              57,
+              1682
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              99,
+              1792
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "We are a global payments company interest income interest expense provision for credit losses revenues definition total revenues net of interest expense",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              103,
+              1805
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              154,
+              1927
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              154,
+              1928
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              155,
+              1930
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              57,
+              1682
+            ]
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "net_income",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-23-000006",
+              "concept": "net_income",
+              "value": "7514000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "net_income",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-22-000008",
+              "concept": "net_income",
+              "value": "8060000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "net_income",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-21-000013",
+              "concept": "net_income",
+              "value": "3135000000",
+              "unit": "USD",
+              "period_end": "2020-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "CONSOLIDATED STATEMENTS OF INCOME Expenses Total expenses Pretax income 2022 2021 2020",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 4
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              97,
+              1788
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              95,
+              1785
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              146,
+              1908
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              47,
+              1659
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 4,
+      "input_tokens": 26855,
+      "output_tokens": 2193,
+      "seconds": 156.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate explains that conventional operating margin is not the most useful measure for AMEX and why, consistent with the reference.",
+        "input_tokens": 598,
+        "output_tokens": 160
+      }
+    },
+    {
+      "question_id": "financebench_id_00735",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "answer": "**In broad terms, yes:** PepsiCo reported ongoing litigation and legal proceedings in both fiscal years, but **the disclosures I found do not identify a particular lawsuit as a materially important “legal battle.”**\n\n- **FY2022:** PepsiCo said it and its subsidiaries were parties to a variety of proceedings, including matters involving advertising and commercial practices, product labels and ingredients, personal injury and property damage, intellectual property, privacy, employment, taxes, insurance, environmental and ESG issues, and compliance with law. It described these matters as inherently uncertain and said they could adversely affect the business. *(PepsiCo FY2022 Form 10-K, p. 25.)*\n- **FY2021:** PepsiCo likewise disclosed a variety of litigation and other proceedings across similar areas, and warned that responding to them could require significant expense and resources. Its financial-statement discussion also noted claims and contingencies relating to lawsuits, taxes and environmental matters. *(PepsiCo FY2021 Form 10-K, p. 25; p. 74.)*\n\n**Bottom line:** The filings flag continuing legal exposure, but the cited disclosures do not name an individual ongoing case as materially important or describe one as a major battle.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "materially important ongoing legal proceedings litigation legal battles ongoing",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              471,
+              8165
+            ],
+            [
+              "PEPSICO_2022_10K",
+              198,
+              7666
+            ],
+            [
+              "PEPSICO_2022_10K",
+              232,
+              7743
+            ],
+            [
+              "PEPSICO_2022_10K",
+              25,
+              7254
+            ],
+            [
+              "PEPSICO_2022_10K",
+              231,
+              7742
+            ],
+            [
+              "PEPSICO_2022_10K",
+              197,
+              7665
+            ],
+            [
+              "PEPSICO_2022_10K",
+              472,
+              8169
+            ],
+            [
+              "PEPSICO_2022_10K",
+              324,
+              7892
+            ],
+            [
+              "PEPSICO_2022_10K",
+              231,
+              7740
+            ],
+            [
+              "PEPSICO_2022_10K",
+              197,
+              7663
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "materially important ongoing legal proceedings litigation legal battles ongoing",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              25,
+              6210
+            ],
+            [
+              "PEPSICO_2021_10K",
+              134,
+              6477
+            ],
+            [
+              "PEPSICO_2021_10K",
+              422,
+              6966
+            ],
+            [
+              "PEPSICO_2021_10K",
+              189,
+              6597
+            ],
+            [
+              "PEPSICO_2021_10K",
+              262,
+              6716
+            ],
+            [
+              "PEPSICO_2021_10K",
+              421,
+              6964
+            ],
+            [
+              "PEPSICO_2021_10K",
+              261,
+              6714
+            ],
+            [
+              "PEPSICO_2021_10K",
+              185,
+              6588
+            ],
+            [
+              "PEPSICO_2021_10K",
+              260,
+              6712
+            ],
+            [
+              "PEPSICO_2021_10K",
+              420,
+              6963
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Note 9 Commitments and Contingencies legal proceedings material pending lawsuits reserve loss contingency",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              196,
+              7661
+            ],
+            [
+              "PEPSICO_2022_10K",
+              197,
+              7664
+            ],
+            [
+              "PEPSICO_2022_10K",
+              231,
+              7741
+            ],
+            [
+              "PEPSICO_2022_10K",
+              324,
+              7892
+            ],
+            [
+              "PEPSICO_2022_10K",
+              232,
+              7743
+            ],
+            [
+              "PEPSICO_2022_10K",
+              198,
+              7666
+            ],
+            [
+              "PEPSICO_2022_10K",
+              166,
+              7593
+            ],
+            [
+              "PEPSICO_2022_10K",
+              196,
+              7660
+            ],
+            [
+              "PEPSICO_2022_10K",
+              229,
+              7736
+            ],
+            [
+              "PEPSICO_2022_10K",
+              238,
+              7758
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Note 9 Commitments and Contingencies legal proceedings material pending lawsuits reserve loss contingency",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              422,
+              6966
+            ],
+            [
+              "PEPSICO_2021_10K",
+              184,
+              6585
+            ],
+            [
+              "PEPSICO_2021_10K",
+              262,
+              6716
+            ],
+            [
+              "PEPSICO_2021_10K",
+              74,
+              6334
+            ],
+            [
+              "PEPSICO_2021_10K",
+              156,
+              6525
+            ],
+            [
+              "PEPSICO_2021_10K",
+              184,
+              6586
+            ],
+            [
+              "PEPSICO_2021_10K",
+              184,
+              6584
+            ],
+            [
+              "PEPSICO_2021_10K",
+              259,
+              6710
+            ],
+            [
+              "PEPSICO_2021_10K",
+              185,
+              6587
+            ],
+            [
+              "PEPSICO_2021_10K",
+              419,
+              6960
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "legal proceedings litigation lawsuits environmental PFAS ongoing proceeding PepsiCo loss",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              12,
+              7214
+            ],
+            [
+              "PEPSICO_2022_10K",
+              25,
+              7254
+            ],
+            [
+              "PEPSICO_2022_10K",
+              492,
+              8210
+            ],
+            [
+              "PEPSICO_2022_10K",
+              482,
+              8189
+            ],
+            [
+              "PEPSICO_2022_10K",
+              435,
+              8072
+            ],
+            [
+              "PEPSICO_2022_10K",
+              64,
+              7355
+            ],
+            [
+              "PEPSICO_2022_10K",
+              24,
+              7252
+            ],
+            [
+              "PEPSICO_2022_10K",
+              499,
+              8225
+            ],
+            [
+              "PEPSICO_2022_10K",
+              443,
+              8091
+            ],
+            [
+              "PEPSICO_2022_10K",
+              324,
+              7892
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "legal proceedings litigation lawsuits environmental PFAS ongoing proceeding PepsiCo loss",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              25,
+              6210
+            ],
+            [
+              "PEPSICO_2021_10K",
+              532,
+              7147
+            ],
+            [
+              "PEPSICO_2021_10K",
+              51,
+              6280
+            ],
+            [
+              "PEPSICO_2021_10K",
+              530,
+              7142
+            ],
+            [
+              "PEPSICO_2021_10K",
+              12,
+              6169
+            ],
+            [
+              "PEPSICO_2021_10K",
+              528,
+              7138
+            ],
+            [
+              "PEPSICO_2021_10K",
+              545,
+              7172
+            ],
+            [
+              "PEPSICO_2021_10K",
+              19,
+              6193
+            ],
+            [
+              "PEPSICO_2021_10K",
+              15,
+              6180
+            ],
+            [
+              "PEPSICO_2021_10K",
+              89,
+              6368
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "ultimate resolution of these matters will not have a material adverse effect PepsiCo legal proceedings",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              25,
+              7254
+            ],
+            [
+              "PEPSICO_2022_10K",
+              443,
+              8091
+            ],
+            [
+              "PEPSICO_2022_10K",
+              267,
+              7796
+            ],
+            [
+              "PEPSICO_2022_10K",
+              203,
+              7676
+            ],
+            [
+              "PEPSICO_2022_10K",
+              237,
+              7753
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "ultimate resolution of these matters will not have a material adverse effect PepsiCo legal proceedings",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              25,
+              6210
+            ],
+            [
+              "PEPSICO_2021_10K",
+              25,
+              6211
+            ],
+            [
+              "PEPSICO_2021_10K",
+              24,
+              6208
+            ],
+            [
+              "PEPSICO_2021_10K",
+              51,
+              6280
+            ],
+            [
+              "PEPSICO_2021_10K",
+              163,
+              6538
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "probable reasonably possible loss litigation legal proceedings PepsiCo proceedings pending",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 8
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              25,
+              7254
+            ],
+            [
+              "PEPSICO_2022_10K",
+              197,
+              7664
+            ],
+            [
+              "PEPSICO_2022_10K",
+              15,
+              7224
+            ],
+            [
+              "PEPSICO_2022_10K",
+              443,
+              8091
+            ],
+            [
+              "PEPSICO_2022_10K",
+              231,
+              7741
+            ],
+            [
+              "PEPSICO_2022_10K",
+              24,
+              7252
+            ],
+            [
+              "PEPSICO_2022_10K",
+              470,
+              8164
+            ],
+            [
+              "PEPSICO_2022_10K",
+              267,
+              7796
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "probable reasonably possible loss litigation legal proceedings PepsiCo proceedings pending",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 8
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              25,
+              6210
+            ],
+            [
+              "PEPSICO_2021_10K",
+              51,
+              6280
+            ],
+            [
+              "PEPSICO_2021_10K",
+              15,
+              6181
+            ],
+            [
+              "PEPSICO_2021_10K",
+              532,
+              7147
+            ],
+            [
+              "PEPSICO_2021_10K",
+              262,
+              6716
+            ],
+            [
+              "PEPSICO_2021_10K",
+              24,
+              6208
+            ],
+            [
+              "PEPSICO_2021_10K",
+              264,
+              6719
+            ],
+            [
+              "PEPSICO_2021_10K",
+              134,
+              6477
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "We do not believe that the ultimate outcome of these matters will have a material adverse effect on our financial position results of operations cash flows",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              54,
+              7332
+            ],
+            [
+              "PEPSICO_2022_10K",
+              21,
+              7243
+            ],
+            [
+              "PEPSICO_2022_10K",
+              22,
+              7244
+            ],
+            [
+              "PEPSICO_2022_10K",
+              51,
+              7324
+            ],
+            [
+              "PEPSICO_2022_10K",
+              17,
+              7229
+            ],
+            [
+              "PEPSICO_2022_10K",
+              52,
+              7325
+            ],
+            [
+              "PEPSICO_2022_10K",
+              18,
+              7234
+            ],
+            [
+              "PEPSICO_2022_10K",
+              21,
+              7242
+            ],
+            [
+              "PEPSICO_2022_10K",
+              20,
+              7239
+            ],
+            [
+              "PEPSICO_2022_10K",
+              24,
+              7250
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "These matters are inherently uncertain and there is no guarantee we will be successful defending ourselves ultimate outcome",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 4
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              20,
+              7238
+            ],
+            [
+              "PEPSICO_2022_10K",
+              17,
+              7229
+            ],
+            [
+              "PEPSICO_2022_10K",
+              197,
+              7664
+            ],
+            [
+              "PEPSICO_2022_10K",
+              231,
+              7741
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "These matters are inherently uncertain and there is no guarantee we will be successful defending ourselves ultimate outcome",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 4
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              25,
+              6211
+            ],
+            [
+              "PEPSICO_2021_10K",
+              20,
+              6194
+            ],
+            [
+              "PEPSICO_2021_10K",
+              74,
+              6334
+            ],
+            [
+              "PEPSICO_2021_10K",
+              16,
+              6183
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "contingencies lawsuits certain taxes environmental matters loss probable estimable no material impact",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              25,
+              7254
+            ],
+            [
+              "PEPSICO_2022_10K",
+              52,
+              7325
+            ],
+            [
+              "PEPSICO_2022_10K",
+              21,
+              7242
+            ],
+            [
+              "PEPSICO_2022_10K",
+              34,
+              7277
+            ],
+            [
+              "PEPSICO_2022_10K",
+              20,
+              7238
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "contingencies lawsuits certain taxes environmental matters loss probable estimable no material impact",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              74,
+              6334
+            ],
+            [
+              "PEPSICO_2021_10K",
+              25,
+              6210
+            ],
+            [
+              "PEPSICO_2021_10K",
+              19,
+              6191
+            ],
+            [
+              "PEPSICO_2021_10K",
+              134,
+              6477
+            ],
+            [
+              "PEPSICO_2021_10K",
+              21,
+              6198
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 7,
+      "input_tokens": 150648,
+      "output_tokens": 1741,
+      "seconds": 38.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate concludes that the filings do not identify any ongoing legal matter as materially important, matching the reference answer.",
+        "input_tokens": 443,
+        "output_tokens": 127
+      }
+    },
+    {
+      "question_id": "financebench_id_00807",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "**The quick ratio is relevant, but it gives a mixed—and not especially strong—signal for 3M at the end of Q2 FY2023.**\n\nUsing the conventional definition, quick ratio = (cash + current marketable securities + accounts receivable) ÷ current liabilities. 3M reported those amounts of **$4,258 million**, **$56 million**, **$4,947 million**, and **$10,936 million**, respectively, on its June 30, 2023 balance sheet (3M Q2 FY2023 Form 10-Q, p. 5).\n\n**Calculation:** ($4,258 million + $56 million + $4,947 million) ÷ $10,936 million = **0.85**. The quick assets were **$1,675 million** below current liabilities ($10,936 million − $9,261 million), using the same figures and source.\n\nA ratio below **1.0** means those quick assets did not fully cover current liabilities at that balance-sheet date. So, **the ratio alone does not indicate robust near-term coverage**. But it is only a snapshot, not a complete verdict on liquidity: it excludes inventory because inventory may take time to sell, and it does not capture other liquidity sources or the timing of cash flows.\n\nFor broader context, 3M reported that its **$4.25 billion** revolving credit facility was undrawn at June 30, 2023 (Form 10-Q, p. 19), and described its balance sheet and liquidity as providing significant flexibility (p. 71). **Overall:** the quick ratio is useful but incomplete; on its own it points to a coverage shortfall, while the additional filing disclosures provide some support for the broader liquidity picture.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "second quarter 2023 condensed consolidated balance sheet current assets inventories current liabilities June 30 2023",
+            "company": "3M",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "3M_2023Q2_10Q",
+              5,
+              1228
+            ],
+            [
+              "3M_2023Q2_10Q",
+              6,
+              1230
+            ],
+            [
+              "3M_2023Q2_10Q",
+              5,
+              1229
+            ],
+            [
+              "3M_2023Q2_10Q",
+              2,
+              1224
+            ],
+            [
+              "3M_2023Q2_10Q",
+              3,
+              1225
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "quick ratio liquidity current assets inventory current liabilities cash equivalents marketable securities",
+            "company": "3M",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "3M_2023Q2_10Q",
+              71,
+              1449
+            ],
+            [
+              "3M_2023Q2_10Q",
+              71,
+              1450
+            ],
+            [
+              "3M_2023Q2_10Q",
+              27,
+              1280
+            ],
+            [
+              "3M_2023Q2_10Q",
+              73,
+              1455
+            ],
+            [
+              "3M_2023Q2_10Q",
+              5,
+              1228
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "liquidity credit facilities available borrowing capacity cash flow liquidity obligations June 30 2023",
+            "company": "3M",
+            "fiscal_year": 2023,
+            "k": 6
+          },
+          "result": [
+            [
+              "3M_2023Q2_10Q",
+              19,
+              1263
+            ],
+            [
+              "3M_2023Q2_10Q",
+              6,
+              1230
+            ],
+            [
+              "3M_2023Q2_10Q",
+              70,
+              1447
+            ],
+            [
+              "3M_2023Q2_10Q",
+              71,
+              1450
+            ],
+            [
+              "3M_2023Q2_10Q",
+              19,
+              1262
+            ],
+            [
+              "3M_2023Q2_10Q",
+              74,
+              1459
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 13361,
+      "output_tokens": 1544,
+      "seconds": 19.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly concludes that the quick ratio is below 1 and does not indicate strong coverage, but its reported ratio of 0.85 materially differs from the reference value of 0.96.",
+        "input_tokens": 603,
+        "output_tokens": 183
+      }
+    },
+    {
+      "question_id": "financebench_id_00882",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "As of **May 26, 2023**, PepsiCo could borrow up to **$8.4 billion** under its two unsecured revolving credit agreements:\n\n- **$4.2 billion** under the 364-day agreement, plus **$4.2 billion** under the five-year agreement = **$8.4 billion**.  \n  **Source:** PepsiCo, fiscal year 2023, Form 8-K, page 2.\n\nThe agreements also allowed PepsiCo, subject to lender agreement, to increase each commitment to **$4.95 billion**. If both increases were agreed to, the combined amount could rise to **$9.9 billion** ($4.95 billion + $4.95 billion). **Source:** same filing and page.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "May 26, 2023 total amount may borrow unsecured revolving credit agreements",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8283
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              163,
+              8714
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              103,
+              8550
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8286
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8284
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Effective May 26, 2023 terminated five year unsecured revolving credit agreement new five year credit agreement enables borrow up to",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8283
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8285
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8286
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              2,
+              8284
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              160,
+              8708
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [
+        "$8.4 billion",
+        "$8.4 billion",
+        "$9.9 billion"
+      ],
+      "model_calls": 3,
+      "input_tokens": 7313,
+      "output_tokens": 500,
+      "seconds": 8.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives the same $8.4 billion total as the reference; the additional note describes conditional increases requiring lender agreement.",
+        "input_tokens": 370,
+        "output_tokens": 162
+      }
+    },
+    {
+      "question_id": "financebench_id_00941",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "As of Q2 2023, 3M Company listed these debt securities as registered to trade on the New York Stock Exchange:\n\n- **1.750% Notes due 2030** — ticker **MMM30**\n- **1.500% Notes due 2031** — ticker **MMM31**\n\nSource: 3M’s Q2 2023 Form 10-Q, page 1.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "debt securities registered to trade on a national securities exchange under 3M's name as of Q2 2023 securities registered pursuant to Section 12(b)",
+            "company": "3M",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "3M_2023Q2_10Q",
+              91,
+              1511
+            ],
+            [
+              "3M_2023Q2_10Q",
+              71,
+              1449
+            ],
+            [
+              "3M_2023Q2_10Q",
+              87,
+              1503
+            ],
+            [
+              "3M_2023Q2_10Q",
+              90,
+              1510
+            ],
+            [
+              "3M_2023Q2_10Q",
+              71,
+              1450
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Securities registered pursuant to Section 12(b) title of each class trading symbol name of each exchange debt securities",
+            "company": "3M",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "3M_2023Q2_10Q",
+              1,
+              1222
+            ],
+            [
+              "3M_2023Q2_10Q",
+              87,
+              1503
+            ],
+            [
+              "3M_2023Q2_10Q",
+              6,
+              1231
+            ],
+            [
+              "3M_2023Q2_10Q",
+              1,
+              1223
+            ],
+            [
+              "3M_2023Q2_10Q",
+              89,
+              1507
+            ],
+            [
+              "3M_2023Q2_10Q",
+              91,
+              1511
+            ],
+            [
+              "3M_2023Q2_10Q",
+              27,
+              1281
+            ],
+            [
+              "3M_2023Q2_10Q",
+              88,
+              1504
+            ],
+            [
+              "3M_2023Q2_10Q",
+              90,
+              1510
+            ],
+            [
+              "3M_2023Q2_10Q",
+              24,
+              1273
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 8238,
+      "output_tokens": 231,
+      "seconds": 6.8,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly lists two securities but omits the 1.500% Notes due 2026 (MMM26).",
+        "input_tokens": 346,
+        "output_tokens": 58
+      },
+      "human_verdict": "partially_correct",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    },
+    {
+      "question_id": "financebench_id_01009",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "answer": "In FY2022, PepsiCo described its operations through **seven reportable geographic divisions**:\n\n- **North America** — Frito-Lay, Quaker Foods and beverage businesses in the United States and Canada.\n- **Latin America** — beverage and convenient-food businesses in Latin America.\n- **Europe** — beverage and convenient-food businesses in Europe.\n- **Africa, Middle East and South Asia (AMESA)** — beverage and convenient-food businesses in those regions.\n- **Asia Pacific, Australia and New Zealand, and China region (APAC)** — beverage and convenient-food businesses in those areas.\n\nPepsiCo also said it served customers and consumers in **more than 200 countries and territories**, with its largest operations in the United States, Mexico, Russia, Canada, China, the United Kingdom and South Africa.\n\n**Source:** PepsiCo FY2022 Form 10-K, “Our Divisions,” p. 69.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "geographies primarily operates in geographic markets segments as of fiscal year 2022",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              74,
+              7378
+            ],
+            [
+              "PEPSICO_2022_10K",
+              68,
+              7365
+            ],
+            [
+              "PEPSICO_2022_10K",
+              34,
+              7278
+            ],
+            [
+              "PEPSICO_2022_10K",
+              96,
+              7437
+            ],
+            [
+              "PEPSICO_2022_10K",
+              96,
+              7436
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "PepsiCo primarily operates in the following geographic areas countries markets operates",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              482,
+              8189
+            ],
+            [
+              "PEPSICO_2022_10K",
+              10,
+              7209
+            ],
+            [
+              "PEPSICO_2022_10K",
+              4,
+              7191
+            ],
+            [
+              "PEPSICO_2022_10K",
+              491,
+              8207
+            ],
+            [
+              "PEPSICO_2022_10K",
+              489,
+              8204
+            ],
+            [
+              "PEPSICO_2022_10K",
+              489,
+              8203
+            ],
+            [
+              "PEPSICO_2022_10K",
+              29,
+              7264
+            ],
+            [
+              "PEPSICO_2022_10K",
+              486,
+              8197
+            ],
+            [
+              "PEPSICO_2022_10K",
+              493,
+              8212
+            ],
+            [
+              "PEPSICO_2022_10K",
+              484,
+              8193
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Our Operations organized into seven reportable segments Europe AMESA APAC definition Asia Pacific",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 3
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              69,
+              7367
+            ],
+            [
+              "PEPSICO_2022_10K",
+              4,
+              7191
+            ],
+            [
+              "PEPSICO_2022_10K",
+              45,
+              7308
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 4,
+      "input_tokens": 16020,
+      "output_tokens": 393,
+      "seconds": 9.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate includes all the geographies in the reference, grouping Africa, the Middle East and South Asia, and Asia Pacific, Australia, New Zealand and China into regional divisions.",
+        "input_tokens": 413,
+        "output_tokens": 261
+      }
+    },
+    {
+      "question_id": "financebench_id_01028",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "American Express primarily reports its geographic operations in **four regions: the United States, EMEA (Europe, Middle East and Africa), APAC (Asia-Pacific), and LACC (Latin America, Canada and the Caribbean)**. It also reports **Other Unallocated** as a separate category in its geographic results table.\n\n**Source:** American Express 2022 Form 10-K, Note 24, “Geographic Operations,” page 155. The filing presents 2022 revenue and pretax income by these categories; it does not expressly label them “primary operating geographies.”",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "geographies primarily operates operates primarily in geographic areas",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              25,
+              1580
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              153,
+              1924
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              155,
+              1930
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              43,
+              1647
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              4,
+              1522
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 2664,
+      "output_tokens": 163,
+      "seconds": 3.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate identifies the same four geographies as the reference: United States, EMEA, APAC, and LACC.",
+        "input_tokens": 310,
+        "output_tokens": 75
+      }
+    },
+    {
+      "question_id": "financebench_id_01077",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "answer": "Best Buy’s **FY2023 10-K** identifies two major acquisitions, both made in **FY2022**:\n\n- **Current Health Ltd.** — a care-at-home technology platform. Best Buy acquired all outstanding shares on November 2, 2021, for **$389 million** in net cash consideration. *(Best Buy FY2023 10-K, p. 51.)*\n- **Yardbird Furniture (Two Peaks, LLC)** — a direct-to-consumer outdoor furniture company. Best Buy acquired all outstanding shares on November 4, 2021, for **$79 million** in net cash consideration. *(Best Buy FY2023 10-K, p. 51.)*\n\nTogether, the stated consideration was **$468 million**: $389 million + $79 million. *(Inputs: Best Buy FY2023 10-K, p. 51; calculation shown.)* The filing’s cash-flow statement also reports **$468 million** in acquisitions, net of cash acquired, for FY2022. *(Best Buy FY2023 10-K, p. 42.)*\n\nThe FY2023 10-K does not identify major acquisitions for **FY2023** or **FY2021**; its cash-flow statement shows “—” for acquisition cash flows in those years. *(Best Buy FY2023 10-K, p. 42.)*",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "acquisitions acquired acquisition business FY2023 significant major acquisition",
+            "company": "Best Buy",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "BESTBUY_2023_10K",
+              42,
+              2892
+            ],
+            [
+              "BESTBUY_2023_10K",
+              44,
+              2898
+            ],
+            [
+              "BESTBUY_2023_10K",
+              51,
+              2923
+            ],
+            [
+              "BESTBUY_2023_10K",
+              28,
+              2854
+            ],
+            [
+              "BESTBUY_2023_10K",
+              29,
+              2857
+            ],
+            [
+              "BESTBUY_2023_10K",
+              28,
+              2853
+            ],
+            [
+              "BESTBUY_2023_10K",
+              39,
+              2888
+            ],
+            [
+              "BESTBUY_2023_10K",
+              27,
+              2851
+            ],
+            [
+              "BESTBUY_2023_10K",
+              25,
+              2843
+            ],
+            [
+              "BESTBUY_2023_10K",
+              1,
+              2758
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "acquisitions acquired acquisition business FY2022 significant major acquisition",
+            "company": "Best Buy",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "acquisitions acquired acquisition business FY2021 significant major acquisition",
+            "company": "Best Buy",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Note 2 Acquisitions Current Health Yardbird acquisition purchase price date",
+            "company": "Best Buy",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "BESTBUY_2023_10K",
+              51,
+              2922
+            ],
+            [
+              "BESTBUY_2023_10K",
+              23,
+              2837
+            ],
+            [
+              "BESTBUY_2023_10K",
+              44,
+              2897
+            ],
+            [
+              "BESTBUY_2023_10K",
+              4,
+              2766
+            ],
+            [
+              "BESTBUY_2023_10K",
+              56,
+              2936
+            ],
+            [
+              "BESTBUY_2023_10K",
+              23,
+              2836
+            ],
+            [
+              "BESTBUY_2023_10K",
+              51,
+              2923
+            ],
+            [
+              "BESTBUY_2023_10K",
+              31,
+              2863
+            ],
+            [
+              "BESTBUY_2023_10K",
+              56,
+              2935
+            ],
+            [
+              "BESTBUY_2023_10K",
+              59,
+              2947
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "acquisitions completed acquired fiscal year 2022 Current Health Yardbird",
+            "company": "Best Buy",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "acquisitions acquired fiscal year 2021 acquisition no acquisitions business combination",
+            "company": "Best Buy",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "acquisitions business combinations Current Health Yardbird purchase acquired",
+            "company": "Best Buy",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Two Peaks Yardbird acquired all outstanding shares November 4 2021 net cash consideration $79 million acquisition expands assortment outdoor living",
+            "company": "Best Buy",
+            "fiscal_year": 2023,
+            "k": 4
+          },
+          "result": [
+            [
+              "BESTBUY_2023_10K",
+              51,
+              2922
+            ],
+            [
+              "BESTBUY_2023_10K",
+              4,
+              2766
+            ],
+            [
+              "BESTBUY_2023_10K",
+              44,
+              2897
+            ],
+            [
+              "BESTBUY_2023_10K",
+              51,
+              2923
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 5,
+      "input_tokens": 33944,
+      "output_tokens": 1707,
+      "seconds": 26.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "It identifies Current Health and Yardbird as the FY2022 acquisitions and notes no major acquisitions in FY2023 or FY2021.",
+        "input_tokens": 527,
+        "output_tokens": 213
+      }
+    },
+    {
+      "question_id": "financebench_id_01226",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "**3M’s reported operating margin fell from 20.8% in FY2021 to 19.1% in FY2022, a decrease of 1.7 percentage points.** The company’s FY2022 10-K reports those margins and the expense breakdown below (p. 27).\n\n| Change in expense as a share of sales, FY2022 vs. FY2021 | Effect on margin |\n|---|---:|\n| Cost of sales | −3.0 percentage points |\n| SG&A | −6.1 percentage points |\n| Goodwill impairment expense | −0.8 percentage points |\n| Lower R&D share of sales | +0.2 percentage points |\n| Gain on business divestitures | +8.0 percentage points |\n| **Net reported margin change** | **−1.7 percentage points** |\n\nThe components are the filing’s rounded figures; **−3.0 − 6.1 − 0.8 + 0.2 + 8.0 = −1.7 percentage points** (3M FY2022 10-K, p. 27).\n\nThe main pressures were higher raw-material and logistics costs, manufacturing-productivity headwinds, and costs associated with shutdowns and restarting operations in Belgium. 3M said selling-price increases partly offset those cost pressures (FY2022 10-K, p. 27). SG&A also rose as a share of sales, reflecting litigation-related special-item costs—including an approximately **$1.2 billion** second-quarter charge related primarily to Combat Arms Earplugs litigation—PFAS-related impairment costs, Russia-exit costs, restructuring charges, and investment in growth initiatives. Restructuring benefits and cost management partly offset those increases (FY2022 10-K, p. 27).\n\nA major offset was the **$2.7 billion** pre-tax gain from the Food Safety business split-off and combination, which the filing records as a business-divestiture gain (FY2022 10-K, p. 27). The filing also describes a fourth-quarter **$0.8 billion** pre-tax PFAS-manufacturing-exit charge related to impairments; it affected business-segment margins (FY2022 10-K, p. 31). Thus, the reported margin reflects both operating cost pressure and significant special items—not just underlying trading performance.\n\n**Operating margin is useful for 3M** as a measure of operating income relative to sales, but it needs context here: one-time litigation and impairment charges lowered it, while the Food Safety gain raised it. For reference, the filing reports operating income of **$6.539 billion** on sales of **$34.229 billion** in FY2022, versus **$7.369 billion** on sales of **$35.355 billion** in FY2021 (3M FY2022 10",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "revenue",
+              "value": "34229000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "operating_income",
+              "value": "6539000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "revenue",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-22-000010",
+              "concept": "revenue",
+              "value": "35355000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "operating_income",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-22-000010",
+              "concept": "operating_income",
+              "value": "7369000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "operating margin change 2022 versus 2021 operating income net sales drivers pricing volume foreign currency raw material costs restructuring legal charges",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              31,
+              580
+            ],
+            [
+              "3M_2022_10K",
+              27,
+              568
+            ],
+            [
+              "3M_2022_10K",
+              21,
+              552
+            ],
+            [
+              "3M_2022_10K",
+              25,
+              561
+            ],
+            [
+              "3M_2022_10K",
+              123,
+              870
+            ],
+            [
+              "3M_2022_10K",
+              39,
+              603
+            ],
+            [
+              "3M_2022_10K",
+              21,
+              551
+            ],
+            [
+              "3M_2022_10K",
+              65,
+              681
+            ],
+            [
+              "3M_2022_10K",
+              67,
+              683
+            ],
+            [
+              "3M_2022_10K",
+              64,
+              678
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 SG&A expenses increased percent sales reasons litigation charge Combat Arms Earplugs PFAS operating income margin gain on business divestitures",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 6
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              27,
+              569
+            ],
+            [
+              "3M_2022_10K",
+              31,
+              580
+            ],
+            [
+              "3M_2022_10K",
+              39,
+              603
+            ],
+            [
+              "3M_2022_10K",
+              27,
+              568
+            ],
+            [
+              "3M_2022_10K",
+              30,
+              576
+            ],
+            [
+              "3M_2022_10K",
+              22,
+              555
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 total company operating income decrease 830 million drivers operating income change 2022 versus 2021",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 6
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              25,
+              561
+            ],
+            [
+              "3M_2022_10K",
+              123,
+              870
+            ],
+            [
+              "3M_2022_10K",
+              39,
+              603
+            ],
+            [
+              "3M_2022_10K",
+              28,
+              571
+            ],
+            [
+              "3M_2022_10K",
+              73,
+              696
+            ],
+            [
+              "3M_2022_10K",
+              21,
+              552
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "goodwill impairment expense 2022 operating income 3M margin PFAS manufacturing exit charge",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 4
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              27,
+              570
+            ],
+            [
+              "3M_2022_10K",
+              94,
+              757
+            ],
+            [
+              "3M_2022_10K",
+              63,
+              675
+            ],
+            [
+              "3M_2022_10K",
+              35,
+              590
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 17625,
+      "output_tokens": 1983,
+      "seconds": 28.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The answer correctly identifies the 1.7-percentage-point decline and explains it with lower gross margin and special-item costs, including litigation, PFAS-related impairment, Russia-exit, and restructuring costs.",
+        "input_tokens": 855,
+        "output_tokens": 393
+      }
+    },
+    {
+      "question_id": "financebench_id_01275",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "answer": "**Operating activities** brought in the most cash for Best Buy in FY2023: **$1,824 million**. Investing activities used **$962 million**, and financing activities used **$1,806 million**. Thus, operating cash flow was the highest and the only one of the three that provided cash.\n\nSource: Best Buy FY2023 Form 10-K, “Cash Flows” table, page 29 (amounts in millions).",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "operating_cash_flow",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-23-000006",
+              "concept": "operating_cash_flow",
+              "value": "1824000000",
+              "unit": "USD",
+              "period_end": "2023-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "cash flows from operating activities investing activities financing activities net cash fiscal 2023",
+            "company": "Best Buy",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "BESTBUY_2023_10K",
+              29,
+              2857
+            ],
+            [
+              "BESTBUY_2023_10K",
+              42,
+              2892
+            ],
+            [
+              "BESTBUY_2023_10K",
+              61,
+              2952
+            ],
+            [
+              "BESTBUY_2023_10K",
+              29,
+              2856
+            ],
+            [
+              "BESTBUY_2023_10K",
+              42,
+              2893
+            ],
+            [
+              "BESTBUY_2023_10K",
+              54,
+              2931
+            ],
+            [
+              "BESTBUY_2023_10K",
+              61,
+              2953
+            ],
+            [
+              "BESTBUY_2023_10K",
+              30,
+              2860
+            ],
+            [
+              "BESTBUY_2023_10K",
+              60,
+              2949
+            ],
+            [
+              "BESTBUY_2023_10K",
+              41,
+              2891
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 5397,
+      "output_tokens": 178,
+      "seconds": 5.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies operating activities as the largest source of cash flow, consistent with the reference’s approximately $1.8 billion figure.",
+        "input_tokens": 307,
+        "output_tokens": 58
+      }
+    },
+    {
+      "question_id": "financebench_id_01328",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "answer": "**0.** PepsiCo’s FY2022 consolidated income statement does not list restructuring costs as a separate line item (PepsiCo FY2022 Form 10-K, consolidated statement of income, p. 62).",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "FY2022 consolidated statement of income restructuring costs restructuring and impairment charges line item",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              48,
+              7317
+            ],
+            [
+              "PEPSICO_2022_10K",
+              79,
+              7392
+            ],
+            [
+              "PEPSICO_2022_10K",
+              79,
+              7393
+            ],
+            [
+              "PEPSICO_2022_10K",
+              46,
+              7311
+            ],
+            [
+              "PEPSICO_2022_10K",
+              55,
+              7333
+            ],
+            [
+              "PEPSICO_2022_10K",
+              42,
+              7299
+            ],
+            [
+              "PEPSICO_2022_10K",
+              42,
+              7300
+            ],
+            [
+              "PEPSICO_2022_10K",
+              93,
+              7426
+            ],
+            [
+              "PEPSICO_2022_10K",
+              64,
+              7355
+            ],
+            [
+              "PEPSICO_2022_10K",
+              55,
+              7334
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Income net revenue cost of sales selling general administrative restructuring expense",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              105,
+              7460
+            ],
+            [
+              "PEPSICO_2022_10K",
+              71,
+              7373
+            ],
+            [
+              "PEPSICO_2022_10K",
+              49,
+              7318
+            ],
+            [
+              "PEPSICO_2022_10K",
+              92,
+              7425
+            ],
+            [
+              "PEPSICO_2022_10K",
+              93,
+              7427
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Income PepsiCo 2022 Net revenue Cost of sales Selling general administrative expenses operating profit net income",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              62,
+              7352
+            ],
+            [
+              "PEPSICO_2022_10K",
+              63,
+              7354
+            ],
+            [
+              "PEPSICO_2022_10K",
+              64,
+              7355
+            ],
+            [
+              "PEPSICO_2022_10K",
+              49,
+              7318
+            ],
+            [
+              "PEPSICO_2022_10K",
+              103,
+              7457
+            ],
+            [
+              "PEPSICO_2022_10K",
+              40,
+              7294
+            ],
+            [
+              "PEPSICO_2022_10K",
+              31,
+              7270
+            ],
+            [
+              "PEPSICO_2022_10K",
+              71,
+              7372
+            ],
+            [
+              "PEPSICO_2022_10K",
+              66,
+              7359
+            ],
+            [
+              "PEPSICO_2022_10K",
+              73,
+              7376
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 4,
+      "input_tokens": 23883,
+      "output_tokens": 436,
+      "seconds": 10.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "PepsiCo’s FY2022 income statement explicitly reports restructuring and impairment charges of $411 million, not $0.",
+        "input_tokens": 258,
+        "output_tokens": 212
+      },
+      "human_verdict": "correct",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    },
+    {
+      "question_id": "financebench_id_01351",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "American Express’s effective tax rate **decreased by 3.0 percentage points** from FY2021 to FY2022: **21.6% − 24.6% = −3.0 percentage points**. Both rates are reported in American Express’s FY2022 10-K, page 46.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "effective tax rate income tax provision effective tax rate",
+            "company": "American Express",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "effective tax rate income tax provision effective tax rate",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              146,
+              1909
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              148,
+              1914
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              49,
+              1666
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              84,
+              1753
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              147,
+              1912
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 2493,
+      "output_tokens": 289,
+      "seconds": 6.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that the effective tax rate decreased by 3.0 percentage points, from 24.6% in FY2021 to 21.6% in FY2022.",
+        "input_tokens": 283,
+        "output_tokens": 82
+      }
+    },
+    {
+      "question_id": "financebench_id_01474",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "PepsiCo said it raised FY2023 guidance because of its **strong start to the year**, with categories and geographies remaining resilient. In Q1, it reported **14.3% organic revenue growth** and **18% core constant-currency EPS growth** (PepsiCo, FY2023 Q1 earnings release, p. 1). It raised its full-year organic revenue growth outlook to **8% from 6%**, and core constant-currency EPS growth to **9% from 8%** (same source, p. 3).\n\nThe revenue growth was driven mainly by pricing: the Q1 table shows **16 percentage points** from effective net pricing and **negative 2 percentage points** from organic volume, totaling **14%** organic growth (16 + (−2) = 14; PepsiCo, FY2023 Q1 earnings release, p. 11). Management’s stated explanation was the strong start and resilient markets; it did not attribute the guidance increase to a more specific single cause.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "why raised full-year 2023 guidance first quarter 2023 outlook guidance increase reasons",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              3,
+              8241
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              1,
+              8237
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              1,
+              8238
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              10,
+              8257
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              10,
+              8256
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              16,
+              8269
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              25,
+              8341
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              25,
+              8339
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              26,
+              8342
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              103,
+              8549
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "first quarter 2023 strong performance organic revenue growth pricing volume productivity inflation demand resilient raised guidance reason",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 8
+          },
+          "result": [
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              1,
+              8237
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              3,
+              8241
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              2,
+              8239
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              10,
+              8256
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              1,
+              8238
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              10,
+              8257
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              11,
+              8258
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              2,
+              8240
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 12614,
+      "output_tokens": 756,
+      "seconds": 12.5,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives the same explanation as the reference: PepsiCo raised guidance after a strong start to FY2023.",
+        "input_tokens": 408,
+        "output_tokens": 76
+      }
+    },
+    {
+      "question_id": "financebench_id_01476",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "PepsiCo raised its FY2023 full-year core constant currency EPS growth guidance by **1 percentage point**: from **8% to 9%**. Source: PepsiCo FY2023 Q1 earnings release, page 3. Calculation: **9% − 8% = 1 percentage point**.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "FY2023 Q1 raised full year guidance core constant currency EPS growth from to percentage points",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              3,
+              8241
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              9,
+              8253
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              1,
+              8237
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              1,
+              8238
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              10,
+              8257
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 2798,
+      "output_tokens": 122,
+      "seconds": 4.1,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives the same increase as the reference: 1 percentage point.",
+        "input_tokens": 280,
+        "output_tokens": 28
+      }
+    },
+    {
+      "question_id": "financebench_id_01482",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "The proposal was **defeated** at PepsiCo’s May 3, 2023 annual meeting. The final vote was **19,718,780 for**, **977,228,788 against**, **23,200,321 abstentions**, and **172,969,325 broker non-votes**.  \n**Source:** PepsiCo, 2023 Form 8-K reporting the meeting results, fiscal year 2023, page 4.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "May 3, 2023 AGM shareholder proposal congruency report net-zero emissions policies voting results votes for against abstentions",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              499,
+              8225
+            ],
+            [
+              "PEPSICO_2022_10K",
+              132,
+              7528
+            ],
+            [
+              "PEPSICO_2022_10K",
+              130,
+              7524
+            ],
+            [
+              "PEPSICO_2022_10K",
+              133,
+              7530
+            ],
+            [
+              "PEPSICO_2022_10K",
+              30,
+              7267
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "shareholder proposal congruency report net-zero emissions policies vote FOR AGAINST abstentions May 3 2023",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8275
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              4,
+              8278
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              47,
+              8406
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              127,
+              8624
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8277
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              129,
+              8629
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              47,
+              8407
+            ],
+            [
+              "PEPSICO_2023Q1_EARNINGS",
+              1,
+              8238
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8276
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              49,
+              8411
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 9171,
+      "output_tokens": 248,
+      "seconds": 6.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that the shareholder proposal was defeated.",
+        "input_tokens": 322,
+        "output_tokens": 24
+      }
+    },
+    {
+      "question_id": "financebench_id_01858",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "answer": "**No—not across the full period shown.** 3M’s cash dividends paid were fairly steady from fiscal years 2020 through 2023, then fell substantially in 2024.\n\n- **2020:** $3.388 billion — 3M fiscal-year 2020 10-K, SEC XBRL fact.\n- **2021:** $3.420 billion — 3M fiscal-year 2021 10-K, SEC XBRL fact.\n- **2022:** $3.369 billion — 3M fiscal-year 2022 10-K, SEC XBRL fact.\n- **2023:** $3.311 billion — 3M fiscal-year 2023 10-K, SEC XBRL fact.\n- **2024:** $1.982 billion — 3M fiscal-year 2024 10-K, SEC XBRL fact.\n\nFrom 2023 to 2024, dividends paid decreased by **$1.329 billion** ($3.311 billion − $1.982 billion), about **40.1%** ($1.329 billion ÷ $3.311 billion). The XBRL source returned for each figure does not provide a page number. These figures describe cash dividends paid; they do not by themselves establish the reason for the decrease or the per-share dividend trend.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2024
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-25-000006",
+              "concept": "dividends_paid",
+              "value": "1982000000",
+              "unit": "USD",
+              "period_end": "2024-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-24-000016",
+              "concept": "dividends_paid",
+              "value": "3311000000",
+              "unit": "USD",
+              "period_end": "2023-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "dividends_paid",
+              "value": "3369000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-22-000010",
+              "concept": "dividends_paid",
+              "value": "3420000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0001558370-21-000737",
+              "concept": "dividends_paid",
+              "value": "3388000000",
+              "unit": "USD",
+              "period_end": "2020-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "cash dividends paid in 2024 compared with 2023; quarterly dividend per share and dividend reduction or spin-off",
+            "company": "3M",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": []
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [
+        "$1.329 billion",
+        "40.1%",
+        "$1.329 billion"
+      ],
+      "model_calls": 3,
+      "input_tokens": 3458,
+      "output_tokens": 1201,
+      "seconds": 18.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate answers no based on total cash dividends paid, while the reference says 3M routinely distributes dividends and increased its per-share dividend for 65 consecutive years.",
+        "input_tokens": 483,
+        "output_tokens": 105
+      },
+      "human_verdict": "correct",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    },
+    {
+      "question_id": "financebench_id_01865",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "answer": "**Consumer** was the segment that dragged down 3M’s organic growth in 2022. In 3M’s fiscal-year 2022 sales-change table, Consumer organic sales declined **0.9%**, while the other segments recorded organic growth: Safety and Industrial **1.0%**, Transportation and Electronics **1.2%**, and Health Care **3.2%**. These figures exclude acquisitions and divestitures (and separately show currency translation).  \n**Source:** 3M 2022 Form 10-K, p. 25.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 segment sales growth excluding impact of acquisitions divestitures organic growth segment dragged down overall growth",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              32,
+              581
+            ],
+            [
+              "3M_2022_10K",
+              33,
+              583
+            ],
+            [
+              "3M_2022_10K",
+              30,
+              578
+            ],
+            [
+              "3M_2022_10K",
+              25,
+              562
+            ],
+            [
+              "3M_2022_10K",
+              30,
+              577
+            ],
+            [
+              "3M_2022_10K",
+              26,
+              564
+            ],
+            [
+              "3M_2022_10K",
+              21,
+              550
+            ],
+            [
+              "3M_2022_10K",
+              31,
+              579
+            ],
+            [
+              "3M_2022_10K",
+              31,
+              580
+            ],
+            [
+              "3M_2022_10K",
+              32,
+              582
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 4810,
+      "output_tokens": 333,
+      "seconds": 7.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies Consumer as the segment that dragged down growth, with a 0.9% organic decline.",
+        "input_tokens": 317,
+        "output_tokens": 67
+      }
+    },
+    {
+      "question_id": "financebench_id_01902",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "answer": "**Computing and Mobile Phones** performed best by top-line revenue in Best Buy’s domestic (U.S.) market in Q2 FY2024, with **$3,674 million** in revenue. Source: Best Buy FY2024 Q2 Form 10-Q, page 13, “Revenue by product category” (three months ended July 29, 2023).",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Q2 FY2024 domestic revenue merchandise category computing consumer electronics appliances entertainment top line United States",
+            "company": "Best Buy",
+            "fiscal_year": 2024,
+            "k": 10
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              19,
+              3034
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              13,
+              3015
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              13,
+              3014
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3028
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3031
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3029
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              16,
+              3023
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              15,
+              3021
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3030
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              16,
+              3025
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 5076,
+      "output_tokens": 347,
+      "seconds": 5.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The reference identifies entertainment as the best-performing category by growth at 9%, while the candidate names Computing and Mobile Phones based on revenue.",
+        "input_tokens": 292,
+        "output_tokens": 127
+      },
+      "human_verdict": "partially_correct",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    },
+    {
+      "question_id": "financebench_id_01964",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "answer": "**Customer deposits** were American Express’s largest balance-sheet liability in 2022: **$110,239 million** as of December 31. The consolidated balance sheet is in the 2022 Form 10-K (page 98 in the filing search result); Note 7 reports the customer-deposit total on page 123.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 consolidated balance sheet liabilities largest liability line item",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              95,
+              1785
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              98,
+              1789
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              47,
+              1659
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              142,
+              1900
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              127,
+              1857
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "CONSOLIDATED BALANCE SHEETS 2022 Liabilities customer deposits accounts payable debt",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 2
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              98,
+              1789
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              67,
+              1708
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Liabilities Customer deposits Accounts payable and accrued expenses 2022 110,",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 3
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              123,
+              1849
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              98,
+              1789
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              67,
+              1708
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "CONSOLIDATED BALANCE SHEETS Liabilities Customer deposits 110,239 Long-term debt",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              67,
+              1708
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              123,
+              1849
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              139,
+              1894
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              140,
+              1896
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              115,
+              1832
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 5,
+      "input_tokens": 19157,
+      "output_tokens": 621,
+      "seconds": 14.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies customer deposits as American Express’s largest liability in 2022.",
+        "input_tokens": 251,
+        "output_tokens": 56
+      }
+    },
+    {
+      "question_id": "financebench_id_01981",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "answer": "**The filing doesn’t disclose a direct Card Member retention rate**, so it can’t confirm how many existing members stayed. But it reports that American Express’s total cards-in-force rose from **121.7 million in 2021 to 133.3 million in 2022**, a reported **10% increase**. That indicates the card base grew, though it doesn’t distinguish retained members from newly acquired ones.\n\n*Source: American Express 2022 Form 10-K, page 50, Table 5.*",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "card member retention rate retained card members 2022",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              117,
+              1835
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              49,
+              1665
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              51,
+              1669
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              59,
+              1686
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              50,
+              1667
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "retention of Card Members card member retention attrition",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              29,
+              1597
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              27,
+              1587
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              117,
+              1835
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              81,
+              1745
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              61,
+              1692
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              103,
+              1806
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              81,
+              1744
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              29,
+              1598
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              108,
+              1816
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              94,
+              1782
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Card Member retention attrition during 2022 increased decreased retention rates",
+            "company": "American Express",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AMERICANEXPRESS_2022_10K",
+              117,
+              1835
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              116,
+              1833
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              49,
+              1665
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              51,
+              1669
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              61,
+              1692
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 4,
+      "input_tokens": 18587,
+      "output_tokens": 599,
+      "seconds": 12.8,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "It reports that the card base grew in 2022, consistent with the reference’s yes, but it does not affirm that American Express retained card members and notes that the growth does not establish retention.",
+        "input_tokens": 284,
+        "output_tokens": 329
+      },
+      "human_verdict": "incorrect",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    },
+    {
+      "question_id": "financebench_id_02049",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "Yes. JPMorgan’s fiscal Q2 2023 filing says **average total VaR decreased by $7 million** for the three months ended June 30, 2023, compared with the same period in 2022. So, by that VaR measure, the risk decreased year over year. *(JPMorgan, fiscal 2023 Q2 Form 10-Q, p. 85.)*",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Value-at-risk (VaR) second quarter 2023 second quarter 2022 average VaR",
+            "company": "JPMorgan",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "JPMORGAN_2023Q2_10Q",
+              85,
+              5730
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              85,
+              5728
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              205,
+              6108
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              86,
+              5732
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              114,
+              5820
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              112,
+              5814
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              131,
+              5869
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              135,
+              5882
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              114,
+              5819
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              118,
+              5832
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Total VaR Other VaR Total VaR average 2023 2022",
+            "company": "JPMorgan",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2023Q2_10Q",
+              36,
+              5576
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              115,
+              5823
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              85,
+              5730
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              118,
+              5832
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              115,
+              5821
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 11580,
+      "output_tokens": 433,
+      "seconds": 9.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that VaR—and therefore the risk by that measure—decreased compared with the same period in the prior year.",
+        "input_tokens": 284,
+        "output_tokens": 40
+      }
+    },
+    {
+      "question_id": "financebench_id_02608",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "answer": "Using net earnings attributable to Best Buy shareholders as net profit, the annual margins are:\n\n- FY2015: $1,233 million ÷ $40,339 million = **3.1%**\n- FY2016: $897 million ÷ $39,528 million = **2.3%**\n- FY2017: $1,228 million ÷ $39,403 million = **3.1%**\n\n**Three-year average:** \\([(1,233 ÷ 40,339) + (897 ÷ 39,528) + (1,228 ÷ 39,403)] ÷ 3 × 100 = \\mathbf{2.8\\%}\\).\n\nSource for all figures: Best Buy FY2017 Form 10-K, *Consolidated Performance Summary*, page 31.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "net_income",
+            "fiscal_year": 2015
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-15-000014",
+              "concept": "net_income",
+              "value": "1233000000",
+              "unit": "USD",
+              "period_end": "2015-01-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2015
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-15-000014",
+              "concept": "revenue",
+              "value": "40339000000",
+              "unit": "USD",
+              "period_end": "2015-01-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "net_income",
+            "fiscal_year": 2016
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-16-000064",
+              "concept": "net_income",
+              "value": "897000000",
+              "unit": "USD",
+              "period_end": "2016-01-30"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2016
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-16-000064",
+              "concept": "revenue",
+              "value": "39528000000",
+              "unit": "USD",
+              "period_end": "2016-01-30"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "net_income",
+            "fiscal_year": 2017
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-17-000008",
+              "concept": "net_income",
+              "value": "1228000000",
+              "unit": "USD",
+              "period_end": "2017-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2017
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-17-000008",
+              "concept": "revenue",
+              "value": "39403000000",
+              "unit": "USD",
+              "period_end": "2017-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "consolidated statements of earnings revenue net earnings fiscal 2015 income statement",
+            "company": "Best Buy",
+            "fiscal_year": 2015,
+            "k": 3
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "consolidated statements of earnings revenue net earnings fiscal 2016 income statement",
+            "company": "Best Buy",
+            "fiscal_year": 2016,
+            "k": 3
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "consolidated statements of earnings revenue net earnings fiscal 2017 income statement",
+            "company": "Best Buy",
+            "fiscal_year": 2017,
+            "k": 3
+          },
+          "result": [
+            [
+              "BESTBUY_2017_10K",
+              57,
+              2347
+            ],
+            [
+              "BESTBUY_2017_10K",
+              31,
+              2272
+            ],
+            [
+              "BESTBUY_2017_10K",
+              58,
+              2348
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": true,
+      "ungrounded": [
+        "3.1%",
+        "3.1%"
+      ],
+      "model_calls": 3,
+      "input_tokens": 5203,
+      "output_tokens": 1365,
+      "seconds": 21.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives the requested three-year average net profit margin of 2.8%.",
+        "input_tokens": 387,
+        "output_tokens": 67
+      }
+    },
+    {
+      "question_id": "financebench_id_03029",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "answer": "3M’s FY2018 capital expenditure was **$1,577 million**. The FY2018 Consolidated Statement of Cash Flows reports **purchases of property, plant and equipment (PP&E) of $(1,577) million**—shown in parentheses as a cash outflow. *(3M FY2018 Form 10-K, Consolidated Statement of Cash Flows, p. 60.)*",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "capex",
+            "fiscal_year": 2018
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0001558370-19-000470",
+              "concept": "capex",
+              "value": "1577000000",
+              "unit": "USD",
+              "period_end": "2018-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2018 consolidated statement of cash flows capital expenditures additions to property plant equipment",
+            "company": "3M",
+            "fiscal_year": 2018,
+            "k": 5
+          },
+          "result": [
+            [
+              "3M_2018_10K",
+              81,
+              255
+            ],
+            [
+              "3M_2018_10K",
+              3,
+              19
+            ],
+            [
+              "3M_2018_10K",
+              39,
+              123
+            ],
+            [
+              "3M_2018_10K",
+              60,
+              183
+            ],
+            [
+              "3M_2018_10K",
+              58,
+              178
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 4045,
+      "output_tokens": 242,
+      "seconds": 6.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives capital expenditures of $1,577 million, matching the cash flow statement amount in the reference.",
+        "input_tokens": 292,
+        "output_tokens": 35
+      }
+    },
+    {
+      "question_id": "financebench_id_03620",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "answer": "**PepsiCo FY2022 unadjusted EBITDA less capex: $9,068 million.**\n\nUsing the FY2022 income statement and statement of cash flows (USD millions):\n\n- Operating profit: **$11,512 million** — Consolidated Statement of Income, p. 60.\n- Depreciation and amortization: **$2,763 million** — Consolidated Statement of Cash Flows, p. 62.\n- Capital spending: **$5,207 million** — Consolidated Statement of Cash Flows, p. 62.\n\nCalculation: **$11,512 + $2,763 − $5,207 = $9,068 million.**",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "operating_income",
+              "value": "11512000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "depreciation_amortization",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "depreciation_amortization",
+              "value": "2763000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "capex",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "capex",
+              "value": "5207000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 consolidated statement of income operating income depreciation and amortization consolidated statement of cash flows capital spending capital expenditures",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              74,
+              7378
+            ],
+            [
+              "PEPSICO_2022_10K",
+              64,
+              7355
+            ],
+            [
+              "PEPSICO_2022_10K",
+              85,
+              7407
+            ],
+            [
+              "PEPSICO_2022_10K",
+              73,
+              7377
+            ],
+            [
+              "PEPSICO_2022_10K",
+              53,
+              7329
+            ],
+            [
+              "PEPSICO_2022_10K",
+              79,
+              7393
+            ],
+            [
+              "PEPSICO_2022_10K",
+              80,
+              7395
+            ],
+            [
+              "PEPSICO_2022_10K",
+              121,
+              7497
+            ],
+            [
+              "PEPSICO_2022_10K",
+              62,
+              7352
+            ],
+            [
+              "PEPSICO_2022_10K",
+              78,
+              7390
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Cash Flows capital spending additions to property plant equipment 2022",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              73,
+              7377
+            ],
+            [
+              "PEPSICO_2022_10K",
+              111,
+              7475
+            ],
+            [
+              "PEPSICO_2022_10K",
+              55,
+              7333
+            ],
+            [
+              "PEPSICO_2022_10K",
+              53,
+              7329
+            ],
+            [
+              "PEPSICO_2022_10K",
+              79,
+              7393
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Capital spending 2022 consolidated statement cash flows investing activities",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              53,
+              7329
+            ],
+            [
+              "PEPSICO_2022_10K",
+              53,
+              7328
+            ],
+            [
+              "PEPSICO_2022_10K",
+              73,
+              7377
+            ],
+            [
+              "PEPSICO_2022_10K",
+              65,
+              7357
+            ],
+            [
+              "PEPSICO_2022_10K",
+              111,
+              7475
+            ],
+            [
+              "PEPSICO_2022_10K",
+              78,
+              7390
+            ],
+            [
+              "PEPSICO_2022_10K",
+              39,
+              7291
+            ],
+            [
+              "PEPSICO_2022_10K",
+              64,
+              7355
+            ],
+            [
+              "PEPSICO_2022_10K",
+              121,
+              7497
+            ],
+            [
+              "PEPSICO_2022_10K",
+              52,
+              7327
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Cash Flows Investing Activities Capital spending payments 2022 2021 2020",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 20
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              53,
+              7329
+            ],
+            [
+              "PEPSICO_2022_10K",
+              73,
+              7377
+            ],
+            [
+              "PEPSICO_2022_10K",
+              79,
+              7393
+            ],
+            [
+              "PEPSICO_2022_10K",
+              53,
+              7328
+            ],
+            [
+              "PEPSICO_2022_10K",
+              64,
+              7355
+            ],
+            [
+              "PEPSICO_2022_10K",
+              111,
+              7475
+            ],
+            [
+              "PEPSICO_2022_10K",
+              65,
+              7357
+            ],
+            [
+              "PEPSICO_2022_10K",
+              121,
+              7497
+            ],
+            [
+              "PEPSICO_2022_10K",
+              74,
+              7378
+            ],
+            [
+              "PEPSICO_2022_10K",
+              34,
+              7279
+            ],
+            [
+              "PEPSICO_2022_10K",
+              79,
+              7392
+            ],
+            [
+              "PEPSICO_2022_10K",
+              85,
+              7407
+            ],
+            [
+              "PEPSICO_2022_10K",
+              90,
+              7417
+            ],
+            [
+              "PEPSICO_2022_10K",
+              96,
+              7437
+            ],
+            [
+              "PEPSICO_2022_10K",
+              78,
+              7390
+            ],
+            [
+              "PEPSICO_2022_10K",
+              104,
+              7459
+            ],
+            [
+              "PEPSICO_2022_10K",
+              102,
+              7455
+            ],
+            [
+              "PEPSICO_2022_10K",
+              110,
+              7474
+            ],
+            [
+              "PEPSICO_2022_10K",
+              131,
+              7527
+            ],
+            [
+              "PEPSICO_2022_10K",
+              96,
+              7435
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Capital spending (5,207)",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              73,
+              7377
+            ],
+            [
+              "PEPSICO_2022_10K",
+              53,
+              7329
+            ],
+            [
+              "PEPSICO_2022_10K",
+              74,
+              7378
+            ],
+            [
+              "PEPSICO_2022_10K",
+              92,
+              7424
+            ],
+            [
+              "PEPSICO_2022_10K",
+              64,
+              7356
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Income Operating Profit 11,512 fiscal years ended December 31 2022",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 2
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              62,
+              7352
+            ],
+            [
+              "PEPSICO_2022_10K",
+              63,
+              7354
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 7,
+      "input_tokens": 88998,
+      "output_tokens": 1669,
+      "seconds": 27.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate calculates $11,512 million of operating income plus $2,763 million of depreciation and amortization, less $5,207 million of capital spending, yielding the reference answer of $9,068 million.",
+        "input_tokens": 384,
+        "output_tokens": 124
+      }
+    },
+    {
+      "question_id": "financebench_id_04417",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "answer": "Best Buy reported **$5,409 million** of merchandise inventories at fiscal year-end, **February 2, 2019**. The Consolidated Balance Sheets list inventories in millions (FY2019 Form 10-K, p. 52).",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "inventory",
+            "fiscal_year": 2019
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-19-000009",
+              "concept": "inventory",
+              "value": "5409000000",
+              "unit": "USD",
+              "period_end": "2019-02-02"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "balance sheet inventories February 2, 2019 inventories",
+            "company": "Best Buy",
+            "fiscal_year": 2019,
+            "k": 5
+          },
+          "result": [
+            [
+              "BESTBUY_2019_10K",
+              41,
+              2589
+            ],
+            [
+              "BESTBUY_2019_10K",
+              59,
+              2637
+            ],
+            [
+              "BESTBUY_2019_10K",
+              44,
+              2600
+            ],
+            [
+              "BESTBUY_2019_10K",
+              70,
+              2670
+            ],
+            [
+              "BESTBUY_2019_10K",
+              43,
+              2597
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Balance Sheets February 2, 2019 Inventory $5,409",
+            "company": "Best Buy",
+            "fiscal_year": 2019,
+            "k": 3
+          },
+          "result": [
+            [
+              "BESTBUY_2019_10K",
+              53,
+              2623
+            ],
+            [
+              "BESTBUY_2019_10K",
+              55,
+              2626
+            ],
+            [
+              "BESTBUY_2019_10K",
+              52,
+              2621
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 4,
+      "input_tokens": 8183,
+      "output_tokens": 237,
+      "seconds": 8.3,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives FY2019 year-end inventories of $5,409 million, matching the reference answer.",
+        "input_tokens": 255,
+        "output_tokens": 54
+      }
+    },
+    {
+      "question_id": "financebench_id_04481",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "answer": "PepsiCo’s FY2022 **unadjusted EBITDA margin was 16.5%**.\n\nUsing the amounts reported in PepsiCo’s FY2022 statements, in millions:\n\n- **Operating profit:** $11,512 million (Consolidated Statement of Income, p. 62).\n- **Depreciation and amortization:** $2,763 million (Consolidated Statement of Cash Flows, p. 64).\n- **Net revenue:** $86,392 million (Consolidated Statement of Income, p. 62).\n\nCalculation: EBITDA = $11,512 million + $2,763 million = **$14,275 million**.  \nMargin = $14,275 million ÷ $86,392 million × 100 = **16.5%**.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "operating_income",
+              "value": "11512000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "depreciation_amortization",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "depreciation_amortization",
+              "value": "2763000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "revenue",
+              "value": "86392000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 consolidated statement of cash flows depreciation and amortization 2022 net revenue operating income",
+            "company": "PepsiCo",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2022_10K",
+              74,
+              7378
+            ],
+            [
+              "PEPSICO_2022_10K",
+              64,
+              7355
+            ],
+            [
+              "PEPSICO_2022_10K",
+              62,
+              7352
+            ],
+            [
+              "PEPSICO_2022_10K",
+              80,
+              7395
+            ],
+            [
+              "PEPSICO_2022_10K",
+              63,
+              7354
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": true,
+      "ungrounded": [
+        "16.5%",
+        "$14,275 million",
+        "$14,275 million",
+        "100",
+        "16.5%"
+      ],
+      "model_calls": 3,
+      "input_tokens": 4322,
+      "output_tokens": 457,
+      "seconds": 10.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate calculates unadjusted EBITDA from operating income plus cash-flow-statement D&A and reports the 16.5% margin.",
+        "input_tokens": 391,
+        "output_tokens": 62
+      }
+    },
+    {
+      "question_id": "financebench_id_04672",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "answer": "3M’s year-end FY2018 net property, plant and equipment (PP&E) was **$8.738 billion**. The consolidated balance sheet reports **$8,738 million** at December 31, 2018 (3M FY2018 Form 10-K, p. 58).",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "ppe_net",
+            "fiscal_year": 2018
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0001558370-19-000470",
+              "concept": "ppe_net",
+              "value": "8738000000",
+              "unit": "USD",
+              "period_end": "2018-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2018 balance sheet property plant and equipment net December 31 2018",
+            "company": "3M",
+            "fiscal_year": 2018,
+            "k": 5
+          },
+          "result": [
+            [
+              "3M_2018_10K",
+              81,
+              255
+            ],
+            [
+              "3M_2018_10K",
+              58,
+              178
+            ],
+            [
+              "3M_2018_10K",
+              39,
+              123
+            ],
+            [
+              "3M_2018_10K",
+              86,
+              270
+            ],
+            [
+              "3M_2018_10K",
+              3,
+              19
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 4080,
+      "output_tokens": 182,
+      "seconds": 7.1,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate reports $8.738 billion, which rounds to the reference value of $8.70 billion.",
+        "input_tokens": 279,
+        "output_tokens": 67
+      }
+    },
+    {
+      "question_id": "financebench_id_04980",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "answer": "PepsiCo’s FY2021 cash-flow reconciliation reports **capital spending of $(4,625) million**, a cash outflow (PepsiCo FY2021 Form 10-K, p. 53). Converted to USD billions: **$4,625 million ÷ 1,000 = $4.625 billion**—about **$4.6 billion**.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "capital expenditures purchases of property, plant and equipment statement of cash flows",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              75,
+              6337
+            ],
+            [
+              "PEPSICO_2021_10K",
+              54,
+              6287
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6281
+            ],
+            [
+              "PEPSICO_2021_10K",
+              103,
+              6404
+            ],
+            [
+              "PEPSICO_2021_10K",
+              71,
+              6325
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Cash Flows Capital spending 2021 capital expenditures purchases property plant equipment 4,625",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              71,
+              6325
+            ],
+            [
+              "PEPSICO_2021_10K",
+              54,
+              6287
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6281
+            ],
+            [
+              "PEPSICO_2021_10K",
+              109,
+              6417
+            ],
+            [
+              "PEPSICO_2021_10K",
+              63,
+              6305
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Cash Flows Investing Activities Capital spending",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 3
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              54,
+              6287
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6282
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6281
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Purchases of property, plant and equipment Capital spending 2021 consolidated statement cash flows",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 4
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              54,
+              6287
+            ],
+            [
+              "PEPSICO_2021_10K",
+              71,
+              6325
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6281
+            ],
+            [
+              "PEPSICO_2021_10K",
+              109,
+              6417
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Investing Activities Capital spending Proceeds from dispositions 2021 2020 2019 net cash used",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6282
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6283
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6281
+            ],
+            [
+              "PEPSICO_2021_10K",
+              71,
+              6325
+            ],
+            [
+              "PEPSICO_2021_10K",
+              98,
+              6394
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"Capital spending\" \"$\" 2021",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              71,
+              6325
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6283
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6281
+            ],
+            [
+              "PEPSICO_2021_10K",
+              71,
+              6326
+            ],
+            [
+              "PEPSICO_2021_10K",
+              102,
+              6403
+            ],
+            [
+              "PEPSICO_2021_10K",
+              54,
+              6287
+            ],
+            [
+              "PEPSICO_2021_10K",
+              38,
+              6245
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6282
+            ],
+            [
+              "PEPSICO_2021_10K",
+              94,
+              6383
+            ],
+            [
+              "PEPSICO_2021_10K",
+              98,
+              6394
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"Capital spending\" \"Net cash used for investing activities\" 2021 4,625",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 2
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6282
+            ],
+            [
+              "PEPSICO_2021_10K",
+              71,
+              6325
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Cash Flows \"Capital spending\" \"4,625\"",
+            "company": "PepsiCo",
+            "fiscal_year": 2021,
+            "k": 20
+          },
+          "result": [
+            [
+              "PEPSICO_2021_10K",
+              71,
+              6325
+            ],
+            [
+              "PEPSICO_2021_10K",
+              54,
+              6287
+            ],
+            [
+              "PEPSICO_2021_10K",
+              63,
+              6305
+            ],
+            [
+              "PEPSICO_2021_10K",
+              64,
+              6307
+            ],
+            [
+              "PEPSICO_2021_10K",
+              108,
+              6416
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6281
+            ],
+            [
+              "PEPSICO_2021_10K",
+              157,
+              6526
+            ],
+            [
+              "PEPSICO_2021_10K",
+              103,
+              6404
+            ],
+            [
+              "PEPSICO_2021_10K",
+              52,
+              6283
+            ],
+            [
+              "PEPSICO_2021_10K",
+              380,
+              6895
+            ],
+            [
+              "PEPSICO_2021_10K",
+              81,
+              6351
+            ],
+            [
+              "PEPSICO_2021_10K",
+              77,
+              6341
+            ],
+            [
+              "PEPSICO_2021_10K",
+              58,
+              6297
+            ],
+            [
+              "PEPSICO_2021_10K",
+              90,
+              6370
+            ],
+            [
+              "PEPSICO_2021_10K",
+              307,
+              6782
+            ],
+            [
+              "PEPSICO_2021_10K",
+              458,
+              7025
+            ],
+            [
+              "PEPSICO_2021_10K",
+              75,
+              6337
+            ],
+            [
+              "PEPSICO_2021_10K",
+              109,
+              6417
+            ],
+            [
+              "PEPSICO_2021_10K",
+              53,
+              6285
+            ],
+            [
+              "PEPSICO_2021_10K",
+              65,
+              6309
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 9,
+      "input_tokens": 86080,
+      "output_tokens": 1540,
+      "seconds": 28.8,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate reports FY2021 capital expenditure of $4.625 billion, which rounds to the reference amount of $4.60 billion.",
+        "input_tokens": 290,
+        "output_tokens": 86
+      }
+    },
+    {
+      "question_id": "financebench_id_00685",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "answer": "**Yes.** Gross margin is relevant for Best Buy: it is a retailer, and its filings report gross profit and gross profit as a percentage of revenue. Over fiscal years 2019–2024, Best Buy’s gross margin stayed within a fairly narrow range, and no year-to-year change exceeded roughly **2 percentage points**.\n\nI calculated gross margin as **gross profit ÷ revenue**. The annual change below is the difference from the prior fiscal year, in percentage points.\n\n| Fiscal year | Revenue ($ millions) | Gross profit ($ millions) | Gross margin | Change from prior year |\n|---|---:|---:|---:|---:|\n| 2019 | 42,879 | 9,961 | 23.22% | — |\n| 2020 | 43,638 | 10,048 | 23.03% | −0.19 pp |\n| 2021 | 47,262 | 10,573 | 22.37% | −0.66 pp |\n| 2022 | 51,761 | 11,640 | 22.49% | +0.12 pp |\n| 2023 | 46,298 | 9,912 | 21.41% | −1.08 pp |\n| 2024 | 43,452 | 9,603 | 22.10% | +0.69 pp |\n\n**Calculation examples:** FY2023 margin = $9,912 million ÷ $46,298 million = **21.41%**; change from FY2022 = 21.41% − 22.49% = **−1.08 percentage points**. Across the period, the largest annual movement was about **1.1 percentage points**.\n\n**Sources:** Best Buy SEC XBRL facts from the fiscal-year 10-K filings: FY2019 (filing 0000764478-19-000009), FY2020 (0000764478-20-000017), FY2021 (0000764478-21-000024), FY2022 (0000764478-22-000008), FY2023 (0000764478-23-000006), and FY2024 (0000764478-24-000010). The XBRL fact results do not specify page numbers; the source reports **page unavailable** for those figures. As a cross-check, Best Buy’s FY2023 10-K reports gross profit as a percentage of revenue for FY2021–FY2023 on **page 25**: 22.4%, 22.5%, and 21.4%, respectively.\n\nOne caveat: Best Buy notes that retailers differ in how they classify supply-chain costs between cost of sales and SG&A, so its gross profit rate may not be directly comparable with other retailers’ rates (FY2023 10-K, **page 25**). That affects cross-company comparisons, but gross margin remains a useful measure of Best Buy’s own year-to-year trend.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2024
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-24-000010",
+              "concept": "revenue",
+              "value": "43452000000",
+              "unit": "USD",
+              "period_end": "2024-02-03"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2024
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-24-000010",
+              "concept": "gross_profit",
+              "value": "9603000000",
+              "unit": "USD",
+              "period_end": "2024-02-03"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-23-000006",
+              "concept": "revenue",
+              "value": "46298000000",
+              "unit": "USD",
+              "period_end": "2023-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-23-000006",
+              "concept": "gross_profit",
+              "value": "9912000000",
+              "unit": "USD",
+              "period_end": "2023-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-22-000008",
+              "concept": "revenue",
+              "value": "51761000000",
+              "unit": "USD",
+              "period_end": "2022-01-29"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-22-000008",
+              "concept": "gross_profit",
+              "value": "11640000000",
+              "unit": "USD",
+              "period_end": "2022-01-29"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-21-000024",
+              "concept": "revenue",
+              "value": "47262000000",
+              "unit": "USD",
+              "period_end": "2021-01-30"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-21-000024",
+              "concept": "gross_profit",
+              "value": "10573000000",
+              "unit": "USD",
+              "period_end": "2021-01-30"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-20-000017",
+              "concept": "revenue",
+              "value": "43638000000",
+              "unit": "USD",
+              "period_end": "2020-02-01"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-20-000017",
+              "concept": "gross_profit",
+              "value": "10048000000",
+              "unit": "USD",
+              "period_end": "2020-02-01"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2019
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-19-000009",
+              "concept": "revenue",
+              "value": "42879000000",
+              "unit": "USD",
+              "period_end": "2019-02-02"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2019
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-19-000009",
+              "concept": "gross_profit",
+              "value": "9961000000",
+              "unit": "USD",
+              "period_end": "2019-02-02"
+            }
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "net sales gross profit gross profit rate fiscal 2024 2023 2022 consolidated statements of earnings",
+            "company": "Best Buy",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              5,
+              2993
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3032
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              4,
+              2992
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              16,
+              3025
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              20,
+              3036
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statements of Earnings Revenue Cost of sales Gross profit fiscal year ended February 3 2024",
+            "company": "Best Buy",
+            "fiscal_year": 2024,
+            "k": 10
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              4,
+              2992
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              5,
+              2993
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3032
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              16,
+              3025
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              13,
+              3015
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              10,
+              3004
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3033
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              13,
+              3014
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              12,
+              3011
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              6,
+              2994
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statements of Earnings Revenue Cost of sales Gross profit fiscal 2023 fiscal 2022",
+            "company": "Best Buy",
+            "fiscal_year": 2023,
+            "k": 5
+          },
+          "result": [
+            [
+              "BESTBUY_2023_10K",
+              25,
+              2843
+            ],
+            [
+              "BESTBUY_2023_10K",
+              40,
+              2890
+            ],
+            [
+              "BESTBUY_2023_10K",
+              41,
+              2891
+            ],
+            [
+              "BESTBUY_2023_10K",
+              25,
+              2844
+            ],
+            [
+              "BESTBUY_2023_10K",
+              28,
+              2852
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "gross profit revenue annual fiscal year consolidated statements of earnings 2022 2021",
+            "company": "Best Buy",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "gross profit revenue annual consolidated statements of earnings fiscal 2021 2020",
+            "company": "Best Buy",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Performance Summary Revenue Gross profit as a % of revenue fiscal 2021 2020 2019",
+            "company": "Best Buy",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statements of Earnings Revenue Cost of sales Gross profit Fiscal Years Ended 2021 2020 2019",
+            "company": "Best Buy",
+            "fiscal_year": 2020,
+            "k": 5
+          },
+          "result": []
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "gross profit as a percentage of revenue 2024 2023 2022 annual performance summary",
+            "company": "Best Buy",
+            "fiscal_year": 2024,
+            "k": 5
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3032
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              12,
+              3011
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3033
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              13,
+              3015
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              4,
+              2992
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [
+        "0.19",
+        "0.12"
+      ],
+      "model_calls": 6,
+      "input_tokens": 42226,
+      "output_tokens": 3729,
+      "seconds": 51.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly says gross margin is relevant and has been historically consistent, with the FY2022–FY2023 decline of about 1.1 percentage points matching the reference.",
+        "input_tokens": 869,
+        "output_tokens": 156
+      }
+    },
+    {
+      "question_id": "financebench_id_02119",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "Using JPMorgan Chase & Co.’s **March 31, 2021** balance sheet, a rough book-value estimate is **about $82.31 per common share**—assuming the assets could be sold for their recorded values, liabilities were paid at their recorded values, and preferred stock was paid ahead of common stock.\n\n**Calculation** (JPMorgan, fiscal 2021 Q1 Form 10-Q, p. 81; amounts in millions except shares):\n\n- Common equity: **$3,689,336 million assets − $3,408,622 million liabilities − $31,563 million preferred stock = $249,151 million**.\n- Common shares outstanding: **4,104,933,895 issued − 1,077,805,783 held in treasury = 3,027,128,112 shares**.\n- Per share: **$249,151 million ÷ 3,027.128112 million shares = approximately $82.31**.\n\nThis is a balance-sheet-based hypothetical, not a guaranteed liquidation payout; actual sale proceeds and liquidation costs could change the amount.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "March 31, 2021 total assets total liabilities shareholders equity common shares outstanding balance sheet JPMorgan Chase",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              2,
+              3071
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              12,
+              3103
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              81,
+              3305
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              79,
+              3302
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              81,
+              3307
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "JPMorgan Chase & Co. 2021 first quarter shares outstanding common stock March 31 2021",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              147,
+              3494
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              40,
+              3178
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              173,
+              3587
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              148,
+              3499
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              2,
+              3071
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "March 31 2021 assets liabilities shareholders equity page Consolidated balance sheet",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              12,
+              3103
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              2,
+              3071
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              94,
+              3348
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              38,
+              3169
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              174,
+              3590
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 7973,
+      "output_tokens": 1044,
+      "seconds": 12.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate estimates $82.31 per share, not the reference amount of $66.56 per share.",
+        "input_tokens": 433,
+        "output_tokens": 263
+      },
+      "human_verdict": "incorrect",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+    }
+  ],
+  "summary": {
+    "questions": 39,
+    "errors": 0,
+    "no_verdict": 0,
+    "accuracy": 0.821,
+    "correct_or_partial": 0.923,
+    "refusal_rate": 0.0,
+    "numeric_match": 1.0,
+    "numeric_questions": 7,
+    "all_figures_found": 0.769,
+    "figures_found_share": 0.911,
+    "evidence_hit": 0.744,
+    "rewritten": 0,
+    "foreign_script": 0,
+    "human_reviewed": 9,
+    "judge_agreement": 0.444,
+    "model_calls": 140,
+    "input_tokens": 778239,
+    "output_tokens": 33986,
+    "median_seconds": 10.9,
+    "judge_input_tokens": 15396,
+    "judge_output_tokens": 4661,
+    "agent_cost_usd": 0.0948,
+    "judge_cost_usd": 0.0039
+  },
+  "continued_runs": [
+    {
+      "before": null,
+      "after": null
+    },
+    {
+      "before": null,
+      "after": null
+    }
+  ]
+}

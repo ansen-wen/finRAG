@@ -27,7 +27,8 @@ reply had `stop_reason` `tool_use` and one `tool_use` block, in the Anthropic fo
 ## Decision
 - **No agent framework.** The agent keeps its own loop. Retrieval and tools stay fixed,
   parameterized SQL, so they can be tested and audited without a framework in between.
-- **One interface: the Anthropic Messages API.** The agent keeps the Anthropic Client SDK.
+- **One interface: the Anthropic Messages API.** (Superseded by ADR 0012: the default
+  model is now `azure:gpt-6-luna` through the OpenAI Responses API; AMD remains available.) The agent keeps the Anthropic Client SDK.
   Its base URL, API key and model come from settings. The default is AMD's
   Anthropic-compatible endpoint (SDK base URL `https://developer.amd.com.cn/radeon/api`,
   key `AMD_API_KEY`) with the model `amd:DeepSeek-V4.1-Flash`. The `amd:` prefix is kept in
