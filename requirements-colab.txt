@@ -1,0 +1,11 @@
+# Exact package versions used on the Colab Tesla T4 GPU VM for scripts/colab_embed.py.
+# Kept separate from requirements.txt so the application does not depend on torch/CUDA.
+# Preinstalled on the Colab CUDA 13.0 runtime:
+torch==2.14.1+cu130
+transformers==5.22.1
+huggingface-hub==1.33.0
+numpy==2.4.6
+einops==0.8.2
+accelerate==1.15.0
+# Installed via `colab install` (required for google/embeddinggemma-2):
+sentence-transformers==6.1.0

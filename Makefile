@@ -6,6 +6,7 @@ check: lint typecheck test
 lint:
 	ruff check .
 	ruff format --check .
+	python scripts/check_code_size.py
 
 typecheck:
 	mypy

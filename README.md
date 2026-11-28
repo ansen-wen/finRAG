@@ -25,6 +25,7 @@ written to an audit table.
 | Retrieval evaluation (`scripts/evaluate_retrieval.py`) | Baseline on 39 questions (2026-11-28); agent uses `vector` ([ADR 0009](docs/adr/0009-agent-retrieval-mode.md)) |
 | XBRL facts (`scripts/sec_facts.py`) | 84 10-K filings and 1,213 current-period facts loaded into `development` (2026-11-28); 5 of 5 checks against FinanceBench answers pass; a second load skips all filings |
 | Answer evaluation (`scripts/evaluate_answers.py`) | 39 questions in three configurations on `azure:gpt-6-luna` (2026-11-28); agent setting: accuracy 0.821 after human review of 11 doubtful verdicts; a second model judge agrees on 28 of 30 ([ADR 0011](docs/adr/0011-answer-evaluation.md), [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)) |
+| Embedding comparison (`scripts/evaluate_embeddings.py`) | Offline comparison of 9 embedding models on the 39-question subset (2026-11-28); best `parsed` MRR Qwen3-Embedding-0.6B 0.408 vs bge-small 0.276 (n = 39); production model unchanged |
 
 ## Setup
 
