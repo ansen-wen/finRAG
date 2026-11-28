@@ -23,12 +23,20 @@ max-complexity = 10
 
 [tool.mypy]
 python_version = "3.12"
-mypy_path = "src"
-packages = ["finrag"]
+mypy_path = ["src", "scripts"]
+files = ["src/finrag", "scripts"]
 strict = true
 
 [[tool.mypy.overrides]]
-module = ["pgvector.*", "fastembed.*", "pypdfium2.*"]
+module = [
+  "pgvector.*",
+  "fastembed.*",
+  "pypdfium2.*",
+  "torch.*",
+  "sentence_transformers.*",
+  "huggingface_hub.*",
+  "transformers.*",
+]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

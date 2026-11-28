@@ -59,9 +59,15 @@ A change is done only when `make check` passes.
   alias list or a threshold), because it makes results optimistic.
 
 ## Code standards
-ruff (including complexity <= 10 and docstrings), `mypy --strict` and coverage are enforced
-by `make check`. These rules are not checked by tools:
-- One responsibility per module (about 400 lines at most) and per function (about 40 lines).
+Enforced by `make check`:
+- `ruff` (lint, format, complexity <= 10, docstrings on public classes/methods/functions)
+- `scripts/check_code_size.py` (in `make lint`): <= 400 lines per module and <= 40 lines per
+  function in `src/` and `scripts/` (with an explicit allowlist for untouched legacy files)
+- `mypy --strict` across both `src/finrag/` and `scripts/`
+- `pytest --cov`
+
+Not checked by tools:
+- One responsibility per module and per function.
 - Keep pure logic apart from database, file, network and model calls, so it can be tested.
 - Fail loudly: validate inputs at module boundaries, raise specific errors, never swallow an
   exception. Missing data is reported as missing, never treated as success.
