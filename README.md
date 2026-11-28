@@ -24,6 +24,7 @@ written to an audit table.
 | PDF ingestion (`scripts/ingest.py`) | 17 filings loaded into `development` (2026-11-27): 8,717 chunks; all 39 evidence pages of the subset have chunks; a second run skips all 17 |
 | Retrieval evaluation (`scripts/evaluate_retrieval.py`) | Baseline on 39 questions (2026-11-28); agent uses `vector` ([ADR 0009](docs/adr/0009-agent-retrieval-mode.md)) |
 | XBRL facts (`scripts/sec_facts.py`) | 84 10-K filings and 1,213 current-period facts loaded into `development` (2026-11-28); 5 of 5 checks against FinanceBench answers pass; a second load skips all filings |
+| Answer evaluation (`scripts/evaluate_answers.py`) | 39 questions in three configurations on `azure:gpt-6-luna` (2026-11-28); human review of the 9 doubtful verdicts of the agent setting: accuracy 0.821 ([ADR 0011](docs/adr/0011-answer-evaluation.md), [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)) |
 
 ## Setup
 
@@ -43,7 +44,8 @@ ships with the macOS Command Line Tools is 3.9 and does not work. Node.js is nee
 
    The free plan has 1 GB of storage per project, and compute stops after 5 minutes without use.
    Never commit `.env` or paste the connection string into a chat.
-   Add `ANTHROPIC_API_KEY` to `.env` by hand if you want to run the agent.
+   Add `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_API_KEY` to `.env` by hand if you want to run
+   the agent (see [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)).
 
    Then point `.env` at the development and test branches
    (see [ADR 0005](docs/adr/0005-neon-environments.md)):
@@ -76,7 +78,7 @@ ships with the macOS Command Line Tools is 3.9 and does not work. Node.js is nee
    runs both tools, and removes the rows. The first run downloads the embedding model
    (BAAI/bge-small-en-v1.5, 384 dimensions), so it can take a few minutes.
 
-To ask a question with the agent, set `ANTHROPIC_API_KEY` in `.env`, then run:
+To ask a question with the agent, set the Azure OpenAI settings in `.env`, then run:
 
 ```
 PYTHONPATH=src python -m finrag.agent "What was SampleCo revenue in 2099?"
@@ -162,6 +164,30 @@ the loader rather than coverage on new questions.
 | 04417 | Best Buy FY2019 | inventory | 5,409.00 million | 5,409.00 |
 | 04980 | PepsiCo FY2021 | capex | 4.62 billion | 4.60 |
 | 03620 | PepsiCo FY2022 | operating_income + depreciation_amortization - capex | 9,068.00 million | 9,068.00 |
+
+Answer evaluation (`results/answers/2026-11-28-azure-gpt-6-luna-*.json`, model
+`azure:gpt-6-luna`, [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)). The agent
+receives only the question text; gold answers are used only for scoring. Verdicts come
+from a model judge; for the agent setting, a person reviewed the 9 answers the judge did
+not grade as correct and changed 5 of them.
+
+| Configuration | Accuracy | Correct or partial | Refused | Numeric match | Evidence hit | Median time | Cost (USD) |
+|---|---|---|---|---|---|---|---|
+| Both tools (agent setting) | 0.744 (0.821 after human review) | 0.846 (0.923) | 0.000 | 7 of 7 | 0.744 | 11 s | 0.099 |
+| PDF search only | 0.846 | 0.897 | 0.000 | 7 of 7 | 0.795 | 11 s | 0.070 |
+| Facts only | 0.282 | 0.333 | 0.564 | 7 of 7 | 0.000 | 5 s | 0.017 |
+
+The gap between the first two rows comes mostly from run-to-run variation (in five of the
+six differing questions `get_fact` was not called). With facts only, the agent refuses
+rather than guesses. A first run with `amd:DeepSeek-V4.1-Flash` was rejected: a third of
+its answers held unrelated Chinese words inside numbers. See
+[ADR 0011](docs/adr/0011-answer-evaluation.md) for the method, the disclosed settings and the limits. Reproduce or review with:
+
+```
+python scripts/evaluate_answers.py run --config both      # also pdf_only, facts_only
+python scripts/evaluate_answers.py review results/answers/<file>.json   # sheet in data/review/
+python scripts/evaluate_answers.py report results/answers/<file>.json   # store human verdicts
+```
 
 ## Development
 

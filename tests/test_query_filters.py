@@ -36,3 +36,18 @@ def test_alias_must_be_a_whole_word():
 def test_years_are_distinct_and_sorted():
     assert parse_years("FY2023, FY2022 and FY2021; also 2022") == [2021, 2022, 2023]
     assert parse_years("Order 120225 shipped") == []
+
+
+@pytest.mark.parametrize(
+    "name, expected",
+    [
+        ("JPMorgan Chase", "JPMorgan"),
+        ("JPMorgan Chase & Co.", "JPMorgan"),
+        ("3M Company", "3M"),
+        ("  SampleCo ", "SampleCo"),
+    ],
+)
+def test_canonical_company(name, expected):
+    from finrag.tools import canonical_company
+
+    assert canonical_company(name) == expected

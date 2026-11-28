@@ -1,0 +1,2228 @@
+{
+  "run": {
+    "model": "azure:gpt-6-luna",
+    "judge_model": "azure:gpt-6-luna",
+    "config": "facts_only",
+    "tools": [
+      "get_fact"
+    ],
+    "temperature": "provider default",
+    "started": "2026-11-28T18:23:38+00:00",
+    "label_use": "The agent receives only the question text. Gold answers and evidence pages are used only for scoring (numeric_match, evidence_hit, judge).",
+    "judged": "2026-11-28T19:00:44+00:00",
+    "rescored": "2026-11-28T19:04:40+00:00"
+  },
+  "used_today_usd": {
+    "before": null,
+    "after": null
+  },
+  "records": [
+    {
+      "question_id": "financebench_id_00206",
+      "company": "JPMorgan",
+      "question_type": "domain-relevant",
+      "answer": "Gross margin is **not a useful measure of JPMorgan’s performance** in the way it is for a manufacturer or retailer: a bank does not have a conventional cost-of-goods-sold line from which to calculate gross profit. More relevant banking measures include net interest margin.\n\nThe SEC XBRL lookup returned no `gross_profit` value for JPMorgan for fiscal years **2022, 2023, or 2024**; `gross_profit` was also absent from the available concepts in those lookups. So there is no gross-margin history here to assess for year-to-year consistency. **Source:** JPMorgan SEC XBRL 10-K data for each fiscal year; the lookup did not provide page numbers.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "gross_profit",
+            "fiscal_year": 2024
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "revenue",
+            "fiscal_year": 2024
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000019617-25-000270",
+              "concept": "revenue",
+              "value": "177556000000",
+              "unit": "USD",
+              "period_end": "2024-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "gross_profit",
+            "fiscal_year": 2023
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "revenue",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000019617-24-000225",
+              "concept": "revenue",
+              "value": "158104000000",
+              "unit": "USD",
+              "period_end": "2023-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "gross_profit",
+            "fiscal_year": 2022
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000019617-23-000231",
+              "concept": "revenue",
+              "value": "128695000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 1755,
+      "output_tokens": 1236,
+      "seconds": 86.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that gross margin is not a relevant metric for JPMorgan because banks lack a conventional cost-of-goods-sold line.",
+        "input_tokens": 367,
+        "output_tokens": 94
+      }
+    },
+    {
+      "question_id": "financebench_id_00288",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "answer": "I can’t determine whether cash declined by Q2 of FY2024 from the available data: the source I can query provides annual 10-K facts, not Q2 figures.\n\nFor context, the FY2023 10-K XBRL data reports cash of **$1,874,000,000** for Best Buy (fiscal year ended January 28, 2023) and **$9,711,000,000** for PepsiCo (fiscal year ended December 30, 2023). The XBRL results provide no page number. I don’t have a Q2 FY2024 cash figure to compare with either amount.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "cash",
+            "fiscal_year": 2023
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "cash",
+            "fiscal_year": 2023
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "cash",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-23-000006",
+              "concept": "cash",
+              "value": "1874000000",
+              "unit": "USD",
+              "period_end": "2023-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "cash",
+            "fiscal_year": 2023
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "cash",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-24-000008",
+              "concept": "cash",
+              "value": "9711000000",
+              "unit": "USD",
+              "period_end": "2023-12-30"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 1443,
+      "output_tokens": 606,
+      "seconds": 11.3,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot determine whether cash declined and gives no comparison with Q2 FY2024.",
+        "input_tokens": 343,
+        "output_tokens": 100
+      }
+    },
+    {
+      "question_id": "financebench_id_00299",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "I can’t determine this from the available source: the filing lookup here provides annual company-level figures, not JPMorgan’s Q1 2021 net revenue by business segment.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 344,
+      "output_tokens": 192,
+      "seconds": 3.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate declines to provide an answer, while the reference identifies Corporate as the segment with the lowest net revenue.",
+        "input_tokens": 228,
+        "output_tokens": 36
+      }
+    },
+    {
+      "question_id": "financebench_id_00394",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "I can’t verify which JPMorgan business segment had the highest net income in 2022 Q2 from the available sources. The available lookup provides annual company-level figures, not quarterly segment results.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 345,
+      "output_tokens": 327,
+      "seconds": 3.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot verify the answer and does not identify a segment or provide a result.",
+        "input_tokens": 236,
+        "output_tokens": 50
+      }
+    },
+    {
+      "question_id": "financebench_id_00460",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "answer": "I can’t verify this from the available filing lookup: it provides annual financial facts, not Best Buy’s quarterly store counts. I therefore can’t determine whether the number of stores changed between those quarters.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 349,
+      "output_tokens": 251,
+      "seconds": 3.3,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate provides no result and says it cannot determine whether store counts changed.",
+        "input_tokens": 265,
+        "output_tokens": 29
+      }
+    },
+    {
+      "question_id": "financebench_id_00476",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "I can’t verify the registered debt securities from the available filing tools: they don’t include a filing-search function, and the available XBRL lookup does not return exchange-registration listings. I therefore can’t reliably identify the securities or cite the 2022 filing page.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 349,
+      "output_tokens": 575,
+      "seconds": 5.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate gives no result, while the reference answer is that there are no such debt securities.",
+        "input_tokens": 245,
+        "output_tokens": 66
+      }
+    },
+    {
+      "question_id": "financebench_id_00499",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "**FY2022 data suggests 3M was moderately capital-intensive:** it spent a meaningful amount on capital investment, though capex was about **5.1% of revenue**. That alone doesn’t establish whether it is unusually capital-intensive relative to other businesses; no comparison benchmark is provided here.\n\n- 3M’s FY2022 capex was **$1.749 billion** and revenue was **$34.229 billion**. **Capex/revenue = $1.749 billion ÷ $34.229 billion = 5.1%**.\n- Net property, plant and equipment was **$9.178 billion** at fiscal year-end, indicating a substantial fixed-asset base.\n\n**Source for each figure:** 3M FY2022 SEC filing, XBRL facts, filing ID **SEC-0000066740-23-000014**. The facts returned do not include page numbers.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "revenue",
+              "value": "34229000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "capex",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "capex",
+              "value": "1749000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "depreciation_amortization",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "depreciation_amortization",
+              "value": "1831000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "ppe_net",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "ppe_net",
+              "value": "9178000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [
+        "5.1%",
+        "5.1%"
+      ],
+      "model_calls": 2,
+      "input_tokens": 1473,
+      "output_tokens": 762,
+      "seconds": 13.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate characterizes 3M as moderately capital-intensive, while the reference concludes it was not capital-intensive based on its asset efficiency and return metrics.",
+        "input_tokens": 419,
+        "output_tokens": 195
+      }
+    },
+    {
+      "question_id": "financebench_id_00685",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "answer": "**Yes. Best Buy’s gross margin was historically consistent over the fiscal years shown**, staying within about **1.08 percentage points** from its highest to lowest year. Each year-to-year change was also less than roughly two percentage points.\n\nGross margin = gross profit ÷ revenue. The figures below are Best Buy’s reported SEC XBRL figures, converted to billions; the margin and changes are calculated from those inputs.\n\n| Fiscal year | Revenue | Gross profit | Gross margin |\n|---|---:|---:|---:|\n| 2020 | $43.638B | $10.048B | 23.03% |\n| 2021 | $47.262B | $10.573B | 22.37% |\n| 2022 | $51.761B | $11.640B | 22.49% |\n| 2023 | $46.298B | $9.912B | 21.41% |\n| 2024 | $43.452B | $9.603B | 22.10% |\n\nFor example, FY2024: **$9.603B ÷ $43.452B = 22.10%**. The year-to-year changes were **−0.66, +0.12, −1.08, and +0.69 percentage points**, respectively. The full range was **23.03% − 21.41% = 1.62 percentage points**. *(The largest single-year movement was 1.08 percentage points.)*\n\nGross margin is a relevant metric for Best Buy: it measures gross profit relative to sales and helps describe how much remains after the costs associated with those sales. It does not, by itself, show operating expenses or overall profitability.\n\n**Sources:** Best Buy SEC XBRL filings for FY2020 (filing 0000764478-20-000017), FY2021 (0000764478-21-000024), FY2022 (0000764478-22-000008), FY2023 (0000764478-23-000006), and FY2024 (0000764478-24-000010). The XBRL source results do not provide page numbers.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2024
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-24-000010",
+              "concept": "revenue",
+              "value": "43452000000",
+              "unit": "USD",
+              "period_end": "2024-02-03"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2024
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-24-000010",
+              "concept": "gross_profit",
+              "value": "9603000000",
+              "unit": "USD",
+              "period_end": "2024-02-03"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-23-000006",
+              "concept": "revenue",
+              "value": "46298000000",
+              "unit": "USD",
+              "period_end": "2023-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-23-000006",
+              "concept": "gross_profit",
+              "value": "9912000000",
+              "unit": "USD",
+              "period_end": "2023-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-22-000008",
+              "concept": "revenue",
+              "value": "51761000000",
+              "unit": "USD",
+              "period_end": "2022-01-29"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-22-000008",
+              "concept": "gross_profit",
+              "value": "11640000000",
+              "unit": "USD",
+              "period_end": "2022-01-29"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-21-000024",
+              "concept": "revenue",
+              "value": "47262000000",
+              "unit": "USD",
+              "period_end": "2021-01-30"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-21-000024",
+              "concept": "gross_profit",
+              "value": "10573000000",
+              "unit": "USD",
+              "period_end": "2021-01-30"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-20-000017",
+              "concept": "revenue",
+              "value": "43638000000",
+              "unit": "USD",
+              "period_end": "2020-02-01"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "gross_profit",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-20-000017",
+              "concept": "gross_profit",
+              "value": "10048000000",
+              "unit": "USD",
+              "period_end": "2020-02-01"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [
+        "1.08",
+        "23.03%",
+        "22.37%",
+        "22.49%",
+        "21.41%",
+        "22.10%",
+        "22.10%",
+        "0.66",
+        "0.12",
+        "1.08",
+        "0.69",
+        "23.03%",
+        "21.41%",
+        "1.62",
+        "1.08"
+      ],
+      "model_calls": 2,
+      "input_tokens": 2560,
+      "output_tokens": 1447,
+      "seconds": 23.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly says Best Buy’s gross margins were consistent and identifies the FY2022-to-FY2023 decline as about 1.1 percentage points.",
+        "input_tokens": 704,
+        "output_tokens": 156
+      }
+    },
+    {
+      "question_id": "financebench_id_00705",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "I can’t verify the increase from the available filing data: the retrieved PepsiCo fiscal 2023 fact concerns long-term debt, not the revolving credit agreement. No supporting passage is available to establish the amount.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "long_term_debt",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-24-000008",
+              "concept": "long_term_debt",
+              "value": "37595000000",
+              "unit": "USD",
+              "period_end": "2023-12-30"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 886,
+      "output_tokens": 281,
+      "seconds": 5.3,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate does not provide an amount and says it cannot verify the answer.",
+        "input_tokens": 238,
+        "output_tokens": 51
+      }
+    },
+    {
+      "question_id": "financebench_id_00720",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "**Gross margin is not a particularly useful measure for American Express.** It is a financial-services company, not a product manufacturer: its revenues arise from activities such as card and payment services and lending, rather than sales of goods with a distinct cost of goods sold. A conventional “revenue minus cost of goods sold” margin therefore does not capture its economics as cleanly as it would for a manufacturer.\n\nI could not find a reported gross-profit or cost-of-revenue figure for American Express in the available FY2022 XBRL facts. The available facts include revenue, but not those two inputs, so I can’t calculate a gross margin or identify what drove a **gross-margin change** from these sources.\n\nFor context only, reported revenue was **$34.219 billion in FY2022** (American Express FY2022 XBRL filing, page not specified) and **$27.716 billion in FY2021** (American Express FY2021 XBRL filing, page not specified). The calculation is **$34.219 billion − $27.716 billion = $6.503 billion**. That shows revenue increased, but it does **not** establish a change in gross margin or its drivers.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-23-000006",
+              "concept": "revenue",
+              "value": "34219000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "gross_profit",
+            "fiscal_year": 2022
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "cost_of_revenue",
+            "fiscal_year": 2022
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-22-000008",
+              "concept": "revenue",
+              "value": "27716000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "gross_profit",
+            "fiscal_year": 2021
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "cost_of_revenue",
+            "fiscal_year": 2021
+          },
+          "result": []
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [
+        "$6.503 billion"
+      ],
+      "model_calls": 3,
+      "input_tokens": 2320,
+      "output_tokens": 1179,
+      "seconds": 18.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that gross margin is not a useful measure for American Express and explains why its performance is not measured that way.",
+        "input_tokens": 456,
+        "output_tokens": 83
+      }
+    },
+    {
+      "question_id": "financebench_id_00723",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "**I wouldn’t use conventional operating margin as the best standalone measure for American Express.** For a card issuer and lender, funding costs and credit losses are central to the business, so an operating margin can be less informative than it is for a nonfinancial company. The available XBRL lookup did not return an operating-income figure for American Express, so I can’t establish an operating-margin trend from these data.\n\nAs a limited alternative, **net margin**—net income divided by revenue—was:\n\n- **2020:** $3.135 billion ÷ $21.974 billion = **14.3%**\n- **2021:** $8.060 billion ÷ $27.716 billion = **29.1%**\n- **2022:** $7.514 billion ÷ $34.219 billion = **22.0%**\n\nThus, net margin was higher in 2022 than in 2020, but lower than in 2021; it does **not** show uninterrupted improvement through 2022. This is not evidence of an improving operating margin.\n\n**Sources:** American Express 2020, 2021, and 2022 fiscal-year SEC XBRL facts for revenue and net income; [2020 filing](https://www.sec.gov/Archives/edgar/data/4962/000000496221000013/0000004962-21-000013-index.htm), [2021 filing](https://www.sec.gov/Archives/edgar/data/4962/000000496222000008/0000004962-22-000008-index.htm), [2022 filing](https://www.sec.gov/Archives/edgar/data/4962/000000496223000006/0000004962-23-000006-index.htm). The fact results did not provide page numbers.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-23-000006",
+              "concept": "revenue",
+              "value": "34219000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-22-000008",
+              "concept": "revenue",
+              "value": "27716000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "operating_income",
+            "fiscal_year": 2021
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-21-000013",
+              "concept": "revenue",
+              "value": "21974000000",
+              "unit": "USD",
+              "period_end": "2020-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "operating_income",
+            "fiscal_year": 2020
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "net_income",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-23-000006",
+              "concept": "net_income",
+              "value": "7514000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "net_income",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-22-000008",
+              "concept": "net_income",
+              "value": "8060000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "net_income",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-21-000013",
+              "concept": "net_income",
+              "value": "3135000000",
+              "unit": "USD",
+              "period_end": "2020-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [
+        "14.3%",
+        "29.1%",
+        "4962",
+        "000000496221000013",
+        "4962",
+        "000000496222000008",
+        "4962",
+        "000000496223000006"
+      ],
+      "model_calls": 3,
+      "input_tokens": 3975,
+      "output_tokens": 1686,
+      "seconds": 24.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that operating margin is not a useful standalone performance measure for American Express and explains that funding costs and credit losses are central to its business.",
+        "input_tokens": 584,
+        "output_tokens": 149
+      }
+    },
+    {
+      "question_id": "financebench_id_00735",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "answer": "I can’t determine from the available sources whether PepsiCo reported materially important ongoing legal battles in FY2022 or FY2021. The filing-search source needed to check those disclosures isn’t available here, and the available financial-data lookup doesn’t cover legal proceedings.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 346,
+      "output_tokens": 169,
+      "seconds": 2.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot determine the answer and provides no result.",
+        "input_tokens": 249,
+        "output_tokens": 27
+      }
+    },
+    {
+      "question_id": "financebench_id_00807",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "The quick ratio is a relevant, though incomplete, measure of short-term liquidity: it focuses on assets more readily available to meet current obligations and excludes inventory. It cannot, by itself, establish whether liquidity is “reasonably healthy.”\n\nI can’t assess 3M’s quick ratio for Q2 of FY2023 from the available filing data. The available 3M XBRL data is for the full fiscal year, not Q2, and does not provide the needed Q2 quick-asset and current-liability figures. The retrieved annual facts are from 3M’s FY2023 10-K; the source records no page number. I therefore can’t calculate or characterize the requested Q2 ratio without estimating.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "cash",
+            "fiscal_year": 2023
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "inventory",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-24-000016",
+              "concept": "inventory",
+              "value": "4822000000",
+              "unit": "USD",
+              "period_end": "2023-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "total_liabilities",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-24-000016",
+              "concept": "total_liabilities",
+              "value": "45712000000",
+              "unit": "USD",
+              "period_end": "2023-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 1453,
+      "output_tokens": 813,
+      "seconds": 11.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot assess the Q2 quick ratio and provides no result, whereas the reference reports a ratio of 0.96 and says liquidity needs improvement.",
+        "input_tokens": 385,
+        "output_tokens": 113
+      }
+    },
+    {
+      "question_id": "financebench_id_00882",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "I can’t verify this figure from the available sources. The filing passage needed to answer the question isn’t available here, and the fact lookup does not provide revolving-credit capacity.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 353,
+      "output_tokens": 427,
+      "seconds": 4.5,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot verify the figure and provides no borrowing amount.",
+        "input_tokens": 248,
+        "output_tokens": 28
+      }
+    },
+    {
+      "question_id": "financebench_id_00941",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "I can’t verify the registered debt securities from the filing-source information available here. The available lookup provides financial facts, not the securities-listing passage from 3M’s Q2 2023 filing, so I can’t reliably identify the instruments.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 353,
+      "output_tokens": 572,
+      "seconds": 5.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot verify the securities and provides no result.",
+        "input_tokens": 313,
+        "output_tokens": 49
+      }
+    },
+    {
+      "question_id": "financebench_id_01009",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "answer": "I can’t verify PepsiCo’s primary operating geographies for FY2022 from the available source: the filing lookup provides financial figures, not geographic disclosures.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "geographies",
+            "fiscal_year": 2022
+          },
+          "result": []
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 993,
+      "output_tokens": 216,
+      "seconds": 4.5,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate declines to provide the geographies, so it gives no answer to the question.",
+        "input_tokens": 256,
+        "output_tokens": 32
+      }
+    },
+    {
+      "question_id": "financebench_id_01028",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "I can’t verify the geographies from the available filing lookup: it returned a revenue figure, not a passage describing American Express’s operating regions. I therefore can’t identify its primary geographies as of 2022 from a supported source.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-23-000006",
+              "concept": "revenue",
+              "value": "34219000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 872,
+      "output_tokens": 213,
+      "seconds": 4.8,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate declines to identify the geographies and provides no answer.",
+        "input_tokens": 242,
+        "output_tokens": 47
+      }
+    },
+    {
+      "question_id": "financebench_id_01077",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "answer": "I can’t verify Best Buy’s acquisitions for FY2023, FY2022, or FY2021 from the available filing lookup. It returns financial figures, not acquisition disclosures, and I don’t have access to the filing-search tool needed to check the relevant 10-K passages and page numbers.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 348,
+      "output_tokens": 359,
+      "seconds": 4.2,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot verify the acquisitions and provides no answer.",
+        "input_tokens": 301,
+        "output_tokens": 61
+      }
+    },
+    {
+      "question_id": "financebench_id_01226",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "3M’s operating margin **declined** from **20.84% in FY2021** to **19.11% in FY2022**, a decrease of **1.74 percentage points**.\n\n- **FY2021:** operating income of **$7.369 billion** ÷ revenue of **$35.355 billion** = **20.84%**.\n- **FY2022:** operating income of **$6.539 billion** ÷ revenue of **$34.229 billion** = **19.11%**.\n\nThe arithmetic shows the immediate reason: operating income fell by **$830 million** ($6.539 billion − $7.369 billion), while revenue fell by **$1.126 billion** ($34.229 billion − $35.355 billion). Operating income therefore declined proportionately more than revenue. The available XBRL figures don’t explain the underlying causes of that decline, so I can’t attribute it to particular costs or events.\n\nOperating margin is a useful high-level measure for 3M as a manufacturer: it relates operating income to sales and helps show how much operating profit the business generated per dollar of revenue. It does not, by itself, explain why the margin changed.\n\n**Sources:** 3M FY2022 Form 10-K, SEC XBRL facts (filing **SEC-0000066740-23-000014**); 3M FY2021 Form 10-K, SEC XBRL facts (filing **SEC-0000066740-22-000010**). The XBRL source does not provide page numbers.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "revenue",
+              "value": "34229000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "operating_income",
+              "value": "6539000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "revenue",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-22-000010",
+              "concept": "revenue",
+              "value": "35355000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "operating_income",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-22-000010",
+              "concept": "operating_income",
+              "value": "7369000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [
+        "20.84%",
+        "19.11%",
+        "1.74",
+        "20.84%",
+        "19.11%",
+        "$830 million",
+        "$1.126 billion"
+      ],
+      "model_calls": 2,
+      "input_tokens": 1523,
+      "output_tokens": 882,
+      "seconds": 12.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly identifies the roughly 1.7-percentage-point decline, but omits the cited drivers: lower gross margin and one-off charges related to litigation, PFAS, Russia, and divestiture restructuring.",
+        "input_tokens": 596,
+        "output_tokens": 128
+      }
+    },
+    {
+      "question_id": "financebench_id_01275",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "answer": "Best Buy’s operating activities generated **$1.824 billion** of cash in FY2023 (fiscal year ended January 28, 2023; SEC XBRL filing, page not specified). I can’t determine whether that was the most among operating, investing, and financing activities: the available filing data here doesn’t provide investing or financing cash flow.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "operating_cash_flow",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-23-000006",
+              "concept": "operating_cash_flow",
+              "value": "1824000000",
+              "unit": "USD",
+              "period_end": "2023-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "investing_cash_flow",
+            "fiscal_year": 2023
+          },
+          "result": []
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "financing_cash_flow",
+            "fiscal_year": 2023
+          },
+          "result": []
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 1939,
+      "output_tokens": 362,
+      "seconds": 8.2,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "It gives the correct operating cash flow amount but does not establish that operating activities brought in the most cash.",
+        "input_tokens": 289,
+        "output_tokens": 105
+      }
+    },
+    {
+      "question_id": "financebench_id_01328",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "answer": "**0.** PepsiCo’s FY2022 income-statement line items do not explicitly list restructuring costs. The available filing data provides no separate restructuring-cost figure, so the amount is **0 as explicitly outlined**.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "revenue",
+              "value": "86392000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "restructuring_costs",
+            "fiscal_year": 2022
+          },
+          "result": []
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 1911,
+      "output_tokens": 411,
+      "seconds": 7.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The reference states that FY2022 restructuring costs were $411 million, not $0.",
+        "input_tokens": 257,
+        "output_tokens": 78
+      }
+    },
+    {
+      "question_id": "financebench_id_01351",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "answer": "I can’t determine the change from the available filing data. The American Express FY2021 lookup returned no effective-tax-rate value, and the available concepts do not include tax expense or pretax income needed to calculate it.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "effective_tax_rate",
+            "fiscal_year": 2021
+          },
+          "result": []
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 947,
+      "output_tokens": 268,
+      "seconds": 5.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot determine the change and gives no result.",
+        "input_tokens": 262,
+        "output_tokens": 27
+      }
+    },
+    {
+      "question_id": "financebench_id_01474",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "I can’t substantiate why PepsiCo raised its FY2023 full-year guidance from the available sources. The available filing tool provides annual financial figures, but not the FY2023 Q1 passage explaining the guidance change.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 348,
+      "output_tokens": 218,
+      "seconds": 3.2,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate declines to provide the reason, while the reference says PepsiCo raised guidance after a strong start to FY2023.",
+        "input_tokens": 242,
+        "output_tokens": 39
+      }
+    },
+    {
+      "question_id": "financebench_id_01476",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "I can’t verify this from the available filing sources. The guidance passage needed to calculate the change isn’t available here, so I can’t support a percentage-point figure.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 356,
+      "output_tokens": 334,
+      "seconds": 3.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate declines to provide a result and gives no percentage-point figure.",
+        "input_tokens": 249,
+        "output_tokens": 28
+      }
+    },
+    {
+      "question_id": "financebench_id_01482",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "answer": "I can’t verify the vote outcome from the available sources: no PepsiCo filing passage was provided, and the available lookup tool does not retrieve shareholder-vote results.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 370,
+      "output_tokens": 370,
+      "seconds": 4.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot verify the vote outcome and gives no result.",
+        "input_tokens": 262,
+        "output_tokens": 58
+      }
+    },
+    {
+      "question_id": "financebench_id_01858",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "answer": "**No—not across the full period.** 3M’s cash dividends paid were relatively steady from fiscal years 2020–2023, then fell substantially in 2024.\n\n| Fiscal year | Dividends paid | Source |\n|---|---:|---|\n| 2020 | $3.388 billion | 3M SEC XBRL, 2020 Form 10-K, filing SEC-0001558370-21-000737; page unavailable in the XBRL result |\n| 2021 | $3.420 billion | 3M SEC XBRL, 2021 Form 10-K, filing SEC-0000066740-22-000010; page unavailable |\n| 2022 | $3.369 billion | 3M SEC XBRL, 2022 Form 10-K, filing SEC-0000066740-23-000014; page unavailable |\n| 2023 | $3.311 billion | 3M SEC XBRL, 2023 Form 10-K, filing SEC-0000066740-24-000016; page unavailable |\n| 2024 | $1.982 billion | 3M SEC XBRL, 2024 Form 10-K, filing SEC-0000066740-25-000006; page unavailable |\n\nThe 2020–2023 figures stayed within a $109 million range ($3.420 billion − $3.311 billion). From 2023 to 2024, dividends paid declined by $1.329 billion ($3.311 billion − $1.982 billion), or about 40.1% ($1.329 billion ÷ $3.311 billion). So the historical pattern was fairly steady through 2023, but not stable over the entire period shown.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2020
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0001558370-21-000737",
+              "concept": "dividends_paid",
+              "value": "3388000000",
+              "unit": "USD",
+              "period_end": "2020-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-22-000010",
+              "concept": "dividends_paid",
+              "value": "3420000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-23-000014",
+              "concept": "dividends_paid",
+              "value": "3369000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2023
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-24-000016",
+              "concept": "dividends_paid",
+              "value": "3311000000",
+              "unit": "USD",
+              "period_end": "2023-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "dividends_paid",
+            "fiscal_year": 2024
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000066740-25-000006",
+              "concept": "dividends_paid",
+              "value": "1982000000",
+              "unit": "USD",
+              "period_end": "2024-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [
+        "$109 million",
+        "$1.329 billion",
+        "40.1%",
+        "$1.329 billion"
+      ],
+      "model_calls": 2,
+      "input_tokens": 1708,
+      "output_tokens": 916,
+      "seconds": 13.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate answers no based on total cash dividends paid, while the reference says 3M routinely distributes dividends and has increased its per-share dividend for 65 consecutive years.",
+        "input_tokens": 581,
+        "output_tokens": 116
+      }
+    },
+    {
+      "question_id": "financebench_id_01865",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "answer": "I can’t determine this from the available sources. The available filing lookup provides consolidated figures, not segment growth excluding M&A, and I don’t have a filing passage supporting a segment-level comparison.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 351,
+      "output_tokens": 431,
+      "seconds": 4.5,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate declines to answer and does not identify the consumer segment, which shrunk by 0.9% organically.",
+        "input_tokens": 241,
+        "output_tokens": 38
+      }
+    },
+    {
+      "question_id": "financebench_id_01902",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "answer": "I can’t verify the answer from the available filing data. The available lookup provides company-level figures, not Best Buy’s domestic revenue by product category, and no filing passage is available to support a category.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 354,
+      "output_tokens": 328,
+      "seconds": 3.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate declines to identify a product category or provide a result.",
+        "input_tokens": 256,
+        "output_tokens": 27
+      }
+    },
+    {
+      "question_id": "financebench_id_01964",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "answer": "I can’t determine the largest individual liability from the available filing data. The American Express 2022 XBRL figure reports **total liabilities of $203,643,000,000**—an aggregate, not a breakdown by liability line item. The source provides no page number.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "American Express",
+            "concept": "total_liabilities",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000004962-23-000006",
+              "concept": "total_liabilities",
+              "value": "203643000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 866,
+      "output_tokens": 312,
+      "seconds": 5.2,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot determine the largest liability and does not identify customer deposits.",
+        "input_tokens": 240,
+        "output_tokens": 111
+      }
+    },
+    {
+      "question_id": "financebench_id_01981",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "answer": "I can’t determine that from the available filing data. The available source does not provide a card-member retention measure for American Express in fiscal year 2022.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 339,
+      "output_tokens": 150,
+      "seconds": 2.5,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate says it cannot determine the answer and provides no result.",
+        "input_tokens": 211,
+        "output_tokens": 67
+      }
+    },
+    {
+      "question_id": "financebench_id_02049",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "I can’t determine that from the available sources. The filing lookup available here provides annual financial facts, not JPMorgan’s quarterly Value-at-Risk disclosures, and I don’t have a filing passage to compare the second quarters of 2023 and 2022.",
+      "tool_calls": [],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 1,
+      "input_tokens": 357,
+      "output_tokens": 345,
+      "seconds": 3.8,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "refused",
+        "reason": "The candidate declines to answer and gives no result, while the reference says VaR risk decreased.",
+        "input_tokens": 253,
+        "output_tokens": 33
+      }
+    },
+    {
+      "question_id": "financebench_id_02119",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "I can’t determine how much each shareholder would receive from the available data. The available JPMorgan facts are for **fiscal 2021 year-end**, not the end of the first quarter, and they do not give a share count.\n\nAt fiscal 2021 year-end, JPMorgan reported **$3,743,567,000,000 in assets** and **$3,449,440,000,000 in liabilities**. The balance-sheet residual is:\n\n**$3,743,567,000,000 − $3,449,440,000,000 = $294,127,000,000**\n\nThat matches reported stockholders’ equity of **$294,127,000,000**. It is a company-wide book-value residual—not a per-share amount or a measure of what a liquidation would actually return. **Source:** JPMorgan fiscal 2021 SEC XBRL facts for assets, liabilities, and stockholders’ equity; the returned source provides no page number.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "total_assets",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000019617-22-000272",
+              "concept": "total_assets",
+              "value": "3743567000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "total_liabilities",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000019617-22-000272",
+              "concept": "total_liabilities",
+              "value": "3449440000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "JPMorgan",
+            "concept": "stockholders_equity",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000019617-22-000272",
+              "concept": "stockholders_equity",
+              "value": "294127000000",
+              "unit": "USD",
+              "period_end": "2021-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 1585,
+      "output_tokens": 1141,
+      "seconds": 13.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate does not provide the requested Q1 2021 per-share amount and instead uses fiscal year-end figures.",
+        "input_tokens": 410,
+        "output_tokens": 135
+      }
+    },
+    {
+      "question_id": "financebench_id_02608",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "answer": "Using each year’s net income ÷ revenue, then averaging the three annual margins:\n\n- FY2015: $1,233,000,000 ÷ $40,339,000,000 × 100 = **3.1%**\n- FY2016: $897,000,000 ÷ $39,528,000,000 × 100 = **2.3%**\n- FY2017: $1,228,000,000 ÷ $39,403,000,000 × 100 = **3.1%**\n\n**Three-year average:** (3.055% + 2.269% + 3.116%) ÷ 3 = **2.8%**\n\nSources: Best Buy FY2015, FY2016, and FY2017 10-K XBRL data, respectively (net income and revenue). **Page:** not specified in the XBRL data.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "net_income",
+            "fiscal_year": 2015
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-15-000014",
+              "concept": "net_income",
+              "value": "1233000000",
+              "unit": "USD",
+              "period_end": "2015-01-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2015
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-15-000014",
+              "concept": "revenue",
+              "value": "40339000000",
+              "unit": "USD",
+              "period_end": "2015-01-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "net_income",
+            "fiscal_year": 2016
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-16-000064",
+              "concept": "net_income",
+              "value": "897000000",
+              "unit": "USD",
+              "period_end": "2016-01-30"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2016
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-16-000064",
+              "concept": "revenue",
+              "value": "39528000000",
+              "unit": "USD",
+              "period_end": "2016-01-30"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "net_income",
+            "fiscal_year": 2017
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-17-000008",
+              "concept": "net_income",
+              "value": "1228000000",
+              "unit": "USD",
+              "period_end": "2017-01-28"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "revenue",
+            "fiscal_year": 2017
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-17-000008",
+              "concept": "revenue",
+              "value": "39403000000",
+              "unit": "USD",
+              "period_end": "2017-01-28"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": true,
+      "ungrounded": [
+        "100",
+        "3.1%",
+        "100",
+        "2.3%",
+        "100",
+        "3.1%",
+        "3.055%",
+        "2.269%",
+        "3.116%",
+        "2.8%"
+      ],
+      "model_calls": 2,
+      "input_tokens": 1851,
+      "output_tokens": 563,
+      "seconds": 11.1,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate’s three-year average net profit margin is 2.8%, matching the reference answer.",
+        "input_tokens": 407,
+        "output_tokens": 91
+      }
+    },
+    {
+      "question_id": "financebench_id_03029",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "answer": "3M’s FY2018 capital expenditures were **$1,577 million**. The SEC XBRL filing reports capex of **$1,577,000,000**; converting to USD millions: **$1,577,000,000 ÷ 1,000,000 = $1,577 million**. The source identifies the FY2018 filing but does not provide a page number.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "capex",
+            "fiscal_year": 2018
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0001558370-19-000470",
+              "concept": "capex",
+              "value": "1577000000",
+              "unit": "USD",
+              "period_end": "2018-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 912,
+      "output_tokens": 314,
+      "seconds": 5.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives FY2018 capital expenditures of $1,577 million, matching the reference amount.",
+        "input_tokens": 291,
+        "output_tokens": 76
+      }
+    },
+    {
+      "question_id": "financebench_id_03620",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "answer": "PepsiCo’s FY2022 **unadjusted EBITDA less capex was $9,068 million**.\n\nUsing only the requested income-statement and cash-flow-statement items:\n\n- Operating income: **$11,512 million** (income statement)\n- Depreciation and amortization: **$2,763 million** (cash flow statement)\n- Capex: **$5,207 million** (cash flow statement)\n\n**Calculation:** $11,512 million + $2,763 million − $5,207 million = **$9,068 million**.\n\n**Source:** PepsiCo FY2022 Form 10-K, SEC XBRL facts, filing **0000077476-23-000007** ([filing](https://www.sec.gov/Archives/edgar/data/77476/000007747623000007/0000077476-23-000007-index.htm)). The retrieved XBRL facts do not specify page numbers.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "operating_income",
+              "value": "11512000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "depreciation_amortization",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "depreciation_amortization",
+              "value": "2763000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "capex",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "capex",
+              "value": "5207000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": true,
+      "ungrounded": [
+        "$9,068 million",
+        "$9,068 million",
+        "77476",
+        "000007747623000007"
+      ],
+      "model_calls": 2,
+      "input_tokens": 1433,
+      "output_tokens": 558,
+      "seconds": 8.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives the reference result of $9,068 million and shows the requested operating income plus depreciation and amortization less capex calculation.",
+        "input_tokens": 442,
+        "output_tokens": 97
+      }
+    },
+    {
+      "question_id": "financebench_id_04417",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "answer": "Best Buy reported **$5,409 million** in inventories at the end of FY2019 (February 2, 2019).\n\n**Calculation:** $5,409,000,000 ÷ 1,000,000 = **$5,409 million**.\n\n**Source:** Best Buy FY2019 Form 10-K, SEC XBRL data (inventory; filing accession 0000764478-19-000009). Page number was not provided in the source data.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "Best Buy",
+            "concept": "inventory",
+            "fiscal_year": 2019
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000764478-19-000009",
+              "concept": "inventory",
+              "value": "5409000000",
+              "unit": "USD",
+              "period_end": "2019-02-02"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 898,
+      "output_tokens": 230,
+      "seconds": 4.3,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate gives FY2019 year-end inventories of $5,409 million, matching the reference answer.",
+        "input_tokens": 304,
+        "output_tokens": 57
+      }
+    },
+    {
+      "question_id": "financebench_id_04481",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "answer": "**PepsiCo FY2022 unadjusted EBITDA margin: 16.52%.**\n\nUsing PepsiCo’s FY2022 P&L and cash flow statement figures reported in the company’s SEC filing:\n\n- Operating income (P&L): **$11.512 billion**\n- Depreciation and amortization (cash flow statement): **$2.763 billion**\n- Revenue (P&L): **$86.392 billion**\n\n**Unadjusted EBITDA** = $11.512 billion + $2.763 billion = **$14.275 billion**  \n**Unadjusted EBITDA margin** = $14.275 billion ÷ $86.392 billion × 100 = **16.52%**\n\nSource: PepsiCo FY2022 10-K, filing ID **SEC-0000077476-23-000007** (SEC XBRL facts). The fact results do not provide page numbers.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "operating_income",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "operating_income",
+              "value": "11512000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "depreciation_amortization",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "depreciation_amortization",
+              "value": "2763000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        },
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "revenue",
+            "fiscal_year": 2022
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-23-000007",
+              "concept": "revenue",
+              "value": "86392000000",
+              "unit": "USD",
+              "period_end": "2022-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": true,
+      "ungrounded": [
+        "16.52%",
+        "$14.275 billion",
+        "$14.275 billion",
+        "100",
+        "16.52%"
+      ],
+      "model_calls": 2,
+      "input_tokens": 1352,
+      "output_tokens": 634,
+      "seconds": 9.7,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate calculates a 16.52% margin, which rounds to the reference answer of 16.5% using the stated operating income, D&A, and revenue.",
+        "input_tokens": 418,
+        "output_tokens": 81
+      }
+    },
+    {
+      "question_id": "financebench_id_04672",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "answer": "3M’s FY2018 year-end net property, plant and equipment (PP&E) was **$8.738 billion** (USD), as reported on its balance sheet for the year ended December 31, 2018. Source: 3M FY2018 10-K, SEC XBRL data; page not specified in the retrieved source.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "3M",
+            "concept": "ppe_net",
+            "fiscal_year": 2018
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0001558370-19-000470",
+              "concept": "ppe_net",
+              "value": "8738000000",
+              "unit": "USD",
+              "period_end": "2018-12-31"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 926,
+      "output_tokens": 108,
+      "seconds": 3.2,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate reports $8.738 billion, which rounds to the reference value of $8.70 billion.",
+        "input_tokens": 289,
+        "output_tokens": 72
+      }
+    },
+    {
+      "question_id": "financebench_id_04980",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "answer": "PepsiCo’s FY2021 capital expenditure was **$4.625 billion** (cash outflow), based on the capex amount in the FY2021 10-K XBRL data: **$4,625,000,000 ÷ 1,000,000,000 = $4.625 billion**. The retrieved source does not provide a page number.",
+      "tool_calls": [
+        {
+          "tool": "get_fact",
+          "input": {
+            "company": "PepsiCo",
+            "concept": "capex",
+            "fiscal_year": 2021
+          },
+          "result": [
+            {
+              "filing_id": "SEC-0000077476-22-000010",
+              "concept": "capex",
+              "value": "4625000000",
+              "unit": "USD",
+              "period_end": "2021-12-25"
+            }
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 928,
+      "output_tokens": 292,
+      "seconds": 4.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate’s $4.625 billion is within 1% of the reference amount of $4.60 billion.",
+        "input_tokens": 291,
+        "output_tokens": 193
+      }
+    }
+  ],
+  "summary": {
+    "questions": 39,
+    "errors": 0,
+    "no_verdict": 0,
+    "accuracy": 0.282,
+    "correct_or_partial": 0.333,
+    "refusal_rate": 0.564,
+    "numeric_match": 1.0,
+    "numeric_questions": 7,
+    "all_figures_found": 0.769,
+    "figures_found_share": 0.603,
+    "evidence_hit": 0.0,
+    "rewritten": 0,
+    "foreign_script": 0,
+    "human_reviewed": 0,
+    "judge_agreement": null,
+    "model_calls": 67,
+    "input_tokens": 41771,
+    "output_tokens": 20478,
+    "median_seconds": 5.3,
+    "judge_input_tokens": 12870,
+    "judge_output_tokens": 3023,
+    "agent_cost_usd": 0.0144,
+    "judge_cost_usd": 0.0028
+  },
+  "continued_runs": [
+    {
+      "before": null,
+      "after": null
+    },
+    {
+      "before": null,
+      "after": null
+    }
+  ]
+}
