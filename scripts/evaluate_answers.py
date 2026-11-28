@@ -11,6 +11,7 @@ Usage:
 asks the judge model for a verdict. Results are saved after every question, so an
 interrupted run continues where it stopped. It reads the development branch.
 `judge` asks the judge again for every answer.
+`second-judge` grades answers with an independent model through the Antigravity CLI.
 `rescore` recomputes the automatic measures from stored answers (after a scoring change).
 `review` writes a CSV for human review to data/review/ (not committed: it holds question
 text and gold answers). Fill in the human_verdict column, then run `report`, which stores
@@ -20,7 +21,10 @@ the human verdicts in the result file and recomputes the summary.
 import argparse
 import csv
 import json
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 from datetime import UTC, datetime
 from pathlib import Path
@@ -34,7 +38,9 @@ from finrag.answer_eval import (  # noqa: E402
     VERDICTS,
     judge_answer,
     numeric_match,
+    parse_verdict,
     retrieved_pages,
+    review_prompt,
     summarize_answers,
     ungrounded_figures,
 )
@@ -212,6 +218,84 @@ def judge_all(path: Path, judge_model: str | None = None, out: Path | None = Non
     print(json.dumps(data["summary"], indent=2))
 
 
+VERDICT_SCHEMA = json.dumps(
+    {
+        "type": "object",
+        "properties": {
+            "verdict": {"type": "string", "enum": list(VERDICTS)},
+            "reason": {"type": "string"},
+        },
+        "required": ["verdict", "reason"],
+    }
+)
+
+
+def agy_review(prompt: str, model: str, workdir: Path) -> dict[str, Any]:
+    """Ask a model through the Antigravity CLI (agy) for a verdict, in an empty sandbox."""
+    executable = shutil.which("agy")
+    if executable is None:
+        raise RuntimeError("The Antigravity CLI (agy) is not installed.")
+    completed = subprocess.run(  # noqa: S603 (fixed executable and arguments)
+        [
+            executable,
+            "--print",
+            prompt,
+            "--model",
+            model,
+            "--output-format",
+            "json",
+            "--json-schema",
+            VERDICT_SCHEMA,
+            "--sandbox",
+            "--print-timeout",
+            "300s",
+        ],
+        cwd=workdir,
+        capture_output=True,
+        text=True,
+        timeout=360,
+        check=False,
+    )
+    if completed.returncode != 0:
+        raise RuntimeError(f"agy exit {completed.returncode}: {completed.stderr[-300:]}")
+    reply = json.loads(completed.stdout)
+    verdict = reply.get("structured_output") or parse_verdict(reply.get("response", ""))
+    usage = reply.get("usage", {})
+    return parse_verdict(json.dumps(verdict)) | {
+        "model": model,
+        "input_tokens": usage.get("input_tokens", 0),
+        "output_tokens": usage.get("output_tokens", 0) + usage.get("thinking_tokens", 0),
+    }
+
+
+def second_judge(path: Path, model: str, include_reviewed: bool) -> None:
+    """Grade answers with an independent model through agy; store it as second_judge.
+
+    By default only answers without a human verdict are graded. The reviewer also sees the
+    FinanceBench evidence passages (labels, used for scoring only).
+    """
+    data = json.loads(path.read_text(encoding="utf-8"))
+    questions = {q["financebench_id"]: q for q in subset_questions()}
+    with tempfile.TemporaryDirectory(prefix="finrag-review-") as workdir:
+        for n, r in enumerate(data["records"], start=1):
+            if r.get("error") or (r.get("human_verdict") and not include_reviewed):
+                continue
+            if (r.get("second_judge") or {}).get("model") == model:
+                continue  # already graded by this model
+            q = questions[r["question_id"]]
+            evidence = [e["evidence_text"] for e in q.get("evidence", [])]
+            prompt = review_prompt(q["question"], q["answer"], evidence, r["answer"])
+            try:
+                r["second_judge"] = agy_review(prompt, model, Path(workdir))
+            except (RuntimeError, ValueError, subprocess.TimeoutExpired) as exc:
+                r["second_judge"] = {"model": model, "error": f"{type(exc).__name__}: {exc}"}
+            save(path, data)
+            first = (r.get("judge") or {}).get("verdict")
+            second = r["second_judge"].get("verdict", "error")
+            print(f"[{n}] {r['question_id']}: judge {first}, {model} {second}", flush=True)
+    print(json.dumps(data["summary"], indent=2))
+
+
 def page_texts(conn: Any, call: dict[str, Any]) -> list[str]:
     """Return the chunk text a stored search_filings call returned.
 
@@ -340,6 +424,8 @@ def review(path: Path) -> Path:
                 "ungrounded",
                 "judge_verdict",
                 "judge_reason",
+                "second_judge_verdict",
+                "second_judge_reason",
                 "human_verdict",
                 "human_note",
             ]
@@ -347,6 +433,7 @@ def review(path: Path) -> Path:
         for r in data["records"]:
             q = questions[r["question_id"]]
             judge = r.get("judge") or {}
+            second = r.get("second_judge") or {}
             writer.writerow(
                 [
                     r["question_id"],
@@ -357,6 +444,8 @@ def review(path: Path) -> Path:
                     "; ".join(r.get("ungrounded", [])),
                     judge.get("verdict", ""),
                     judge.get("reason", judge.get("error", "")),
+                    second.get("verdict", ""),
+                    second.get("reason", second.get("error", "")),
                     r.get("human_verdict", ""),
                     r.get("human_note", ""),
                 ]
@@ -400,6 +489,10 @@ def main() -> int:
     go.add_argument("--out", type=Path, help="result file (default: dated name)")
     for name in ("review", "report", "rescore"):
         commands.add_parser(name).add_argument("results", type=Path)
+    second = commands.add_parser("second-judge", help="grade with another model through agy")
+    second.add_argument("results", type=Path)
+    second.add_argument("--model", default="gemini-4-carbon-medium")
+    second.add_argument("--include-reviewed", action="store_true")
     grade = commands.add_parser("judge", help="grade every answer again")
     grade.add_argument("results", type=Path)
     grade.add_argument("--judge-model", help="grade with another model; writes a copy")
@@ -407,6 +500,8 @@ def main() -> int:
     if args.command == "run":
         print(f"Target: development, {describe_database(database_url())}; model {AGENT_MODEL}")
         print(f"-> {run(args.config, args.limit, args.out)}")
+    elif args.command == "second-judge":
+        second_judge(args.results, args.model, args.include_reviewed)
     elif args.command == "judge":
         judge_all(args.results, args.judge_model)
     elif args.command == "rescore":

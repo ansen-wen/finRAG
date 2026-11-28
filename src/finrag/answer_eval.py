@@ -193,6 +193,24 @@ def judge_prompt(question: str, reference: str, candidate: str) -> str:
     )
 
 
+def review_prompt(question: str, reference: str, evidence: Sequence[str], candidate: str) -> str:
+    """Return the complete prompt for an independent reviewer model.
+
+    The reviewer also sees the evidence passages of the reference answer, so it can check
+    the candidate against the filing text, as a human reviewer does.
+    """
+    passages = "\n\n".join(f"[{n}] {text}" for n, text in enumerate(evidence, start=1))
+    return (
+        f"{JUDGE_SYSTEM}\n"
+        "5. Check the candidate against the evidence passages. If the reference answer is "
+        "inconsistent with the question or the passages, judge the candidate on the "
+        "question and the passages, and say so in the reason.\n"
+        "Do not use any tools or files; everything you need is below.\n\n"
+        f"{judge_prompt(question, reference, candidate)}\n\n"
+        f"Evidence passages from the filing:\n{passages or '(none)'}"
+    )
+
+
 def parse_verdict(text: str) -> dict[str, str]:
     """Parse the judge reply. Raise ValueError if it has no valid verdict."""
     fenced = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
@@ -295,6 +313,7 @@ def _summarize(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
     verdicts = [final_verdict(r) or "no_verdict" for r in records]
     numeric = [bool(r["numeric_match"]) for r in records if r.get("numeric_match") is not None]
     reviewed = [r for r in records if r.get("human_verdict") and r.get("judge")]
+    second = [r for r in records if (r.get("second_judge") or {}).get("verdict") and r.get("judge")]
     return {
         "questions": len(records),
         "errors": sum(1 for r in records if r.get("error")),
@@ -313,6 +332,10 @@ def _summarize(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
         ),
         "rewritten": sum(int(r.get("rewrites", 0)) for r in records),
         "foreign_script": sum(1 for r in records if r.get("foreign_script")),
+        "second_judged": len(second),
+        "second_judge_agreement": _share(
+            [r["second_judge"]["verdict"] == r["judge"].get("verdict") for r in second]
+        ),
         "human_reviewed": len(reviewed),
         "judge_agreement": _share([r["human_verdict"] == r["judge"]["verdict"] for r in reviewed]),
         "model_calls": sum(int(r.get("model_calls", 0)) for r in records),
