@@ -40,3 +40,6 @@ and that the vector dimension in the schema, the config, and an accepted ADR agr
 | [0007](0007-pdf-parsing-and-chunking.md) | PDF text with pypdfium2, page-bounded chunks, idempotent loading | accepted | 2026-11-27 |
 | [0008](0008-agent-runtime-and-llm-provider.md) | Own agent loop on the Anthropic SDK; AMD Radeon Cloud as the model provider | accepted | 2026-11-27 |
 | [0009](0009-agent-retrieval-mode.md) | Agent retrieval uses vector search; evaluation scopes without label leakage | accepted | 2026-11-27 |
+| [0010](0010-sec-xbrl-facts.md) | Structured facts from SEC XBRL company facts, current-period values only | accepted | 2026-11-28 |
+| [0011](0011-answer-evaluation.md) | End-to-end answer evaluation: automatic measures, model judge and human review | accepted | 2026-11-28 |
+| [0012](0012-azure-openai-agent-model.md) | Agent model on Azure OpenAI (gpt-6-luna, Responses API) beside the AMD backend | accepted | 2026-11-28 |

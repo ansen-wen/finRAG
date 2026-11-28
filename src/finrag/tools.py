@@ -10,6 +10,7 @@ import psycopg
 from psycopg.rows import DictRow
 
 from .db import connect
+from .query_filters import parse_company
 from .retrieval import search_chunks
 
 SEARCH_MODE = "vector"  # retrieval mode used by the agent (ADR 0009)
@@ -27,6 +28,11 @@ def _normalize_concept(conn: psycopg.Connection[DictRow], concept: str) -> str:
     return concept.strip().lower().replace(" ", "_")
 
 
+def canonical_company(name: str) -> str:
+    """Map a name the model used (for example "JPMorgan Chase") to the corpus name."""
+    return parse_company(name) or name.strip()
+
+
 def get_fact(company: str, concept: str, fiscal_year: int) -> dict[str, Any]:
     """Return stored values for one company, concept and fiscal year.
 
@@ -35,7 +41,8 @@ def get_fact(company: str, concept: str, fiscal_year: int) -> dict[str, Any]:
     """
     with connect() as conn:
         concept_name = _normalize_concept(conn, concept)
-        params = {"company": f"%{company}%", "concept": concept_name, "fy": fiscal_year}
+        name = canonical_company(company)
+        params = {"company": f"%{name}%", "concept": concept_name, "fy": fiscal_year}
         rows = conn.execute(
             """
             select f.company, f.fiscal_year, fa.concept, fa.value, fa.unit,
@@ -75,7 +82,8 @@ def search_filings(
     k: int = 5,
 ) -> dict[str, Any]:
     """Search document chunks (SEARCH_MODE). Returns the top k chunks with sources."""
-    rows = search_chunks(query, SEARCH_MODE, company=company, fiscal_year=fiscal_year, k=k)
+    name = canonical_company(company) if company else None
+    rows = search_chunks(query, SEARCH_MODE, company=name, fiscal_year=fiscal_year, k=k)
     for r in rows:
         r["text"] = r["text"][:TEXT_LIMIT]
         r["score"] = float(r["score"])
