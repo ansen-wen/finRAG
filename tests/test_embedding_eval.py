@@ -546,3 +546,108 @@ def test_end_to_end_cli_matches_golden_fixture(tmp_path: Path):
     fixture_path = Path(__file__).resolve().parent / "fixtures" / "expected_embedding_eval.json"
     expected = json.loads(fixture_path.read_text(encoding="utf-8"))
     assert actual == expected
+
+
+def test_score_query_variant_reuses_passages_and_marks_post_hoc(tmp_path: Path):
+    from finrag.embedding_eval import POST_HOC_NOTE
+    from finrag.embedding_io import score_precomputed_model, score_query_variant
+
+    chunks = _sample_chunks()
+    questions = [
+        {
+            "financebench_id": "fb_1",
+            "company": "BetaCorp",
+            "doc_name": "BETACORP_2099_10K",
+            "question_type": "novel-generated",
+            "question": "What happened at BetaCorp in 2099?",
+            "evidence": [{"doc_name": "BETACORP_2099_10K", "evidence_page_num": 0}],
+        },
+        {
+            "financebench_id": "fb_2",
+            "company": "SampleCo",
+            "doc_name": "SAMPLECO_2099_10K",
+            "question_type": "metrics-generated",
+            "question": "What was revenue in FY2099?",
+            "evidence": [{"doc_name": "SAMPLECO_2099_10K", "evidence_page_num": 1}],
+        },
+    ]
+    years = {"SAMPLECO_2099_10K": 2099, "BETACORP_2099_10K": 2099}
+    p_vecs = np.array(
+        [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]], dtype=np.float32
+    )
+    q_base = np.array([[0.0, 0.0, 1.0], [1.0, 0.0, 0.0]], dtype=np.float32)
+    q_inst = np.array([[0.0, 0.0, 1.0], [0.0, 1.0, 0.0]], dtype=np.float32)
+
+    np.save(tmp_path / "BAAI__bge-small-en-v1.5.passages.npy", p_vecs)
+    np.save(tmp_path / "BAAI__bge-small-en-v1.5.queries.npy", q_base)
+    base_meta = {
+        "embedded_on": "Synthetic",
+        "max_tokens": 512,
+        "embedding_time_seconds": 0.2,
+        "query_embedding_time_seconds": 0.01,
+        "chunks_per_second": 20.0,
+        "truncation": {"truncated_chunks": 0, "truncated_share": 0.0},
+    }
+    (tmp_path / "BAAI__bge-small-en-v1.5.meta.json").write_text(json.dumps(base_meta))
+    np.save(tmp_path / "BAAI__bge-small-en-v1.5__query_instruction.queries.npy", q_inst)
+    (tmp_path / "BAAI__bge-small-en-v1.5__query_instruction.meta.json").write_text(
+        json.dumps({"embedded_on": "Synthetic", "query_prefix": "Represent: "})
+    )
+
+    spec = ModelSpec("BAAI/bge-small-en-v1.5", is_baseline=True)
+    base_res = score_precomputed_model(spec, tmp_path, chunks, questions, years, ("parsed",))
+    var_res = score_query_variant(
+        "BAAI/bge-small-en-v1.5",
+        "BAAI/bge-small-en-v1.5 + query instruction",
+        "BAAI__bge-small-en-v1.5__query_instruction",
+        tmp_path,
+        chunks,
+        questions,
+        years,
+        ("parsed",),
+        base_res,
+    )
+    assert var_res["post_hoc"] is True
+    assert var_res["post_hoc_note"] == POST_HOC_NOTE
+    assert var_res["reused_passages_from"] == "BAAI/bge-small-en-v1.5"
+    assert var_res["vs_uninstructed"]["parsed"]["wins_ties_losses"] == {
+        "wins": 1,
+        "ties": 1,
+        "losses": 0,
+    }
+    assert var_res["vs_uninstructed"]["parsed"]["mrr_bootstrap"]["diff"] == 0.25
+
+    md = format_report_markdown(
+        {
+            "date_utc": "2099-01-01",
+            "questions": 2,
+            "chunks": 4,
+            "baseline_model": "BAAI/bge-small-en-v1.5",
+            "scopes": scope_metadata(("parsed",)),
+            "skipped_models": [],
+            "models": [base_res],
+            "post_hoc_variants": {"post_hoc": True, "note": POST_HOC_NOTE, "models": [var_res]},
+            "cpu_query_latency": {
+                "cpu_model": "FakeCPU",
+                "core_count": 4,
+                "platform": "Test",
+                "python_version": "3.12.0",
+                "library_versions": {"torch": "2.14.1"},
+                "warmup_queries": 3,
+                "measured_queries": 2,
+                "models": [
+                    {
+                        "model": "BAAI/bge-small-en-v1.5",
+                        "load_time_seconds": 0.1,
+                        "peak_rss_mib": 500.0,
+                        "median_ms": 5.0,
+                        "p95_ms": 6.0,
+                    }
+                ],
+            },
+        }
+    )
+    assert "Post-hoc warning" in md
+    assert "BAAI/bge-small-en-v1.5 + query instruction" in md
+    assert "Local Mac CPU query latency" in md
+    assert "FakeCPU" in md

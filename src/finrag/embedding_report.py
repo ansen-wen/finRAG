@@ -155,6 +155,62 @@ def _caveats() -> list[str]:
     ]
 
 
+def _variant_table(payload: dict[str, Any]) -> list[str]:
+    variants = payload.get("post_hoc_variants")
+    if not variants or "parsed" not in payload["scopes"]:
+        return []
+    lines = [
+        "## Post-hoc extra variants: BGE with query instruction (`parsed` scope, pages)",
+        "",
+        f"> **Post-hoc warning**: {variants['note']} Prefix "
+        "`Represent this sentence for searching relevant passages: ` applied to queries only; "
+        "passage vectors are reused unchanged. Paired comparison is against the same model "
+        "without the query instruction.",
+        "",
+        "| Variant | R@1 | R@5 | R@20 | MRR | W/T/L vs uninstructed "
+        "| MRR diff vs uninstructed (95% CI) |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for v in variants["models"]:
+        pages = v["summary"]["parsed"]["pages"]["all"]
+        comp = v["vs_uninstructed"]["parsed"]
+        w = comp["wins_ties_losses"]
+        b = comp["mrr_bootstrap"]
+        wtl = f"{w['wins']}/{w['ties']}/{w['losses']}"
+        ci = f"{b['diff']:+.3f} [{b['ci_low']:+.3f}, {b['ci_high']:+.3f}]"
+        lines.append(
+            f"| `{v['model']}` | {pages['recall@1']:.3f} | {pages['recall@5']:.3f} | "
+            f"{pages['recall@20']:.3f} | {pages['mrr']:.3f} | {wtl} | {ci} |"
+        )
+    lines.append("")
+    return lines
+
+
+def _latency_table(payload: dict[str, Any]) -> list[str]:
+    lat = payload.get("cpu_query_latency")
+    if not lat:
+        return []
+    libs = ", ".join(f"{k}=={v}" for k, v in sorted(lat["library_versions"].items()))
+    lines = [
+        "## Local Mac CPU query latency (single-query, sorted by model name)",
+        "",
+        f"Measured on `{lat['cpu_model']}` ({lat['core_count']} cores, `{lat['platform']}`, "
+        f"Python {lat['python_version']}), {lat['measured_queries']} single queries after "
+        f"{lat['warmup_queries']} warm-up queries, one isolated subprocess per model. "
+        f"Libraries: `{libs}`.",
+        "",
+        "| Model | Load (s) | Peak RSS (MiB) | Median (ms) | p95 (ms) |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for m in sorted(lat["models"], key=lambda item: str(item["model"])):
+        lines.append(
+            f"| `{m['model']}` | {m['load_time_seconds']:.2f} | {m['peak_rss_mib']:.1f} | "
+            f"{m['median_ms']:.2f} | {m['p95_ms']:.2f} |"
+        )
+    lines.append("")
+    return lines
+
+
 def format_report_markdown(payload: dict[str, Any]) -> str:
     """Render a concise Markdown summary report from an embedding evaluation payload."""
     lines = [
@@ -169,6 +225,7 @@ def format_report_markdown(payload: dict[str, Any]) -> str:
     lines.extend(_validation_section(payload))
     lines.extend(_scope_table(payload, "parsed", "Summary: `parsed` scope (leakage-free, primary)"))
     lines.extend(_by_type_table(payload, "parsed"))
+    lines.extend(_variant_table(payload))
     lines.extend(
         _scope_table(payload, "corpus", "Summary: `corpus` scope (leakage-free, unfiltered)")
     )
@@ -176,6 +233,7 @@ def format_report_markdown(payload: dict[str, Any]) -> str:
         _scope_table(payload, "oracle", "Summary: `oracle` scope (USES LABELS — upper bound only)")
     )
     lines.extend(_cost_table(payload))
+    lines.extend(_latency_table(payload))
     if payload["skipped_models"]:
         lines.extend(["## Skipped models", ""])
         for item in payload["skipped_models"]:

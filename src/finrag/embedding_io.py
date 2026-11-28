@@ -19,8 +19,10 @@ import numpy.typing as npt
 from .config import database_url, describe_database
 from .db import connect
 from .embedding_eval import (
+    POST_HOC_NOTE,
     Chunk,
     ModelSpec,
+    compare_to_baseline,
     estimate_storage,
     evaluate_embeddings,
     model_slug,
@@ -307,3 +309,45 @@ def run_local_model(
     if cache_path:
         write_atomic(cache_path, (json.dumps(res, indent=2) + "\n").encode("utf-8"))
     return res
+
+
+def score_query_variant(
+    base_model: str,
+    variant_name: str,
+    query_slug: str,
+    vectors_dir: Path,
+    chunks: Sequence[Chunk],
+    questions: Sequence[dict[str, Any]],
+    years: dict[str, int],
+    scopes: Sequence[str],
+    base_result: dict[str, Any],
+) -> dict[str, Any]:
+    """Score a queries-only variant reusing base_model passages and compare against base_model."""
+    p_path = vectors_dir / f"{model_slug(base_model)}.passages.npy"
+    q_path = vectors_dir / f"{query_slug}.queries.npy"
+    m_path = vectors_dir / f"{query_slug}.meta.json"
+    for path in (p_path, q_path, m_path):
+        if not path.exists():
+            raise FileNotFoundError(f"Missing variant vector file: {path}")
+    passage_vecs = np.load(p_path)
+    query_vecs = np.load(q_path)
+    meta: dict[str, Any] = json.loads(m_path.read_text(encoding="utf-8"))
+    records, summary = evaluate_embeddings(
+        chunks, passage_vecs, questions, query_vecs, years, scopes=scopes, k=MAX_K
+    )
+    vs_uninstructed = compare_to_baseline(base_result["records"], records, scopes=scopes)
+    return {
+        "model": variant_name,
+        "base_model": base_model,
+        "post_hoc": True,
+        "post_hoc_note": POST_HOC_NOTE,
+        "embedded_on": meta.get("embedded_on", "Colab GPU"),
+        "model_revision": meta.get("model_revision", base_result.get("model_revision")),
+        "query_prefix": meta.get("query_prefix", ""),
+        "passage_prefix": "",
+        "reused_passages_from": base_model,
+        "dimensions": int(passage_vecs.shape[1]),
+        "summary": summary,
+        "vs_uninstructed": vs_uninstructed,
+        "records": records,
+    }

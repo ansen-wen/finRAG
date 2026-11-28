@@ -39,6 +39,7 @@ from .retrieval import MAX_K
 
 __all__ = [
     "BASELINE_MODEL",
+    "BGE_QUERY_INSTRUCTION",
     "BOOTSTRAP_RESAMPLES",
     "BOOTSTRAP_SEED",
     "BYTES_PER_FLOAT32",
@@ -46,6 +47,8 @@ __all__ = [
     "EVALUATION_MODELS",
     "HNSW_INDEX_OVERHEAD",
     "ModelSpec",
+    "POST_HOC_BGE_VARIANTS",
+    "POST_HOC_NOTE",
     "QWEN_QUERY_INSTRUCTION",
     "SCOPE_USES_LABELS",
     "VALIDATION_METRICS",
@@ -68,8 +71,32 @@ __all__ = [
 ]
 
 BASELINE_MODEL = "BAAI/bge-small-en-v1.5"
+BGE_QUERY_INSTRUCTION = "Represent this sentence for searching relevant passages: "
 QWEN_QUERY_INSTRUCTION = (
     "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery:"
+)
+# Added AFTER the main 9-model evaluation results were seen; results on these variants are
+# optimistic and must not alone decide the production model.
+POST_HOC_NOTE = (
+    "Added AFTER the main evaluation results were seen; results are optimistic and must not "
+    "alone decide the production model."
+)
+POST_HOC_BGE_VARIANTS: tuple[tuple[str, str, str], ...] = (
+    (
+        "BAAI/bge-small-en-v1.5",
+        "BAAI/bge-small-en-v1.5 + query instruction",
+        "BAAI__bge-small-en-v1.5__query_instruction",
+    ),
+    (
+        "BAAI/bge-base-en-v1.5",
+        "BAAI/bge-base-en-v1.5 + query instruction",
+        "BAAI__bge-base-en-v1.5__query_instruction",
+    ),
+    (
+        "BAAI/bge-large-en-v1.5",
+        "BAAI/bge-large-en-v1.5 + query instruction",
+        "BAAI__bge-large-en-v1.5__query_instruction",
+    ),
 )
 SCOPE_USES_LABELS: dict[str, bool] = {"corpus": False, "parsed": False, "oracle": True}
 

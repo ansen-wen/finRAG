@@ -27,6 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from finrag.embedding_eval import (  # noqa: E402
     BASELINE_MODEL,
     EVALUATION_MODELS,
+    POST_HOC_BGE_VARIANTS,
+    POST_HOC_NOTE,
     Chunk,
     ModelSpec,
     compare_to_baseline,
@@ -42,6 +44,7 @@ from finrag.embedding_io import (  # noqa: E402
     prepare_colab_inputs,
     run_local_model,
     score_precomputed_model,
+    score_query_variant,
 )
 from finrag.embedding_report import format_report_markdown  # noqa: E402
 from finrag.evaluation import SCOPES  # noqa: E402
@@ -137,6 +140,7 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--no-run-cache", action="store_true")
     parser.add_argument("--refresh-cache", action="store_true")
     parser.add_argument("--vectors-dir", type=Path, default=None)
+    parser.add_argument("--latency-json", type=Path, default=None)
     parser.add_argument("--colab-dir", type=Path, default=DEFAULT_COLAB_DIR)
     parser.add_argument("--prepare-colab", action="store_true")
     parser.add_argument("--validate-gpu", action="store_true")
@@ -232,6 +236,40 @@ def _cpu_reference_summary(run_cache_dir: Path) -> dict[str, Any] | None:
     }
 
 
+def _score_post_hoc_variants(
+    args: argparse.Namespace,
+    results: Sequence[dict[str, Any]],
+    chunks: Sequence[Chunk],
+    questions: Sequence[dict[str, Any]],
+    years: dict[str, int],
+) -> dict[str, Any] | None:
+    if args.vectors_dir is None:
+        return None
+    by_name = {str(r["model"]): r for r in results}
+    scored: list[dict[str, Any]] = []
+    for base_model, variant_name, query_slug in POST_HOC_BGE_VARIANTS:
+        if base_model not in by_name:
+            continue
+        if not (args.vectors_dir / f"{query_slug}.queries.npy").exists():
+            continue
+        scored.append(
+            score_query_variant(
+                base_model,
+                variant_name,
+                query_slug,
+                args.vectors_dir,
+                chunks,
+                questions,
+                years,
+                args.scopes,
+                by_name[base_model],
+            )
+        )
+    if not scored:
+        return None
+    return {"post_hoc": True, "note": POST_HOC_NOTE, "models": scored}
+
+
 def _build_payload(
     date: str,
     args: argparse.Namespace,
@@ -242,8 +280,9 @@ def _build_payload(
     skipped: list[dict[str, str]],
     validation: dict[str, Any] | None,
     gpu_val: dict[str, Any] | None,
+    variants: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    return {
+    payload: dict[str, Any] = {
         "date_utc": date,
         "fastembed_version": importlib.metadata.version("fastembed"),
         "hardware": f"{platform.system()} {platform.machine()} ({platform.processor() or 'cpu'})",
@@ -263,6 +302,11 @@ def _build_payload(
         "skipped_models": skipped,
         "models": results,
     }
+    if variants is not None:
+        payload["post_hoc_variants"] = variants
+    if args.latency_json is not None:
+        payload["cpu_query_latency"] = json.loads(args.latency_json.read_text(encoding="utf-8"))
+    return payload
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -279,9 +323,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     if args.validate_only or args.validate_gpu:
         print("\nValidation run completed successfully.")
         return 0
+    variants = _score_post_hoc_variants(args, results, chunks, questions, years)
     date = datetime.now(UTC).date().isoformat()
     payload = _build_payload(
-        date, args, chunks, questions, versions, results, skipped, validation, gpu_val
+        date, args, chunks, questions, versions, results, skipped, validation, gpu_val, variants
     )
     json_path = args.out_dir / f"{date}.json"
     md_path = args.out_dir / f"{date}.md"
