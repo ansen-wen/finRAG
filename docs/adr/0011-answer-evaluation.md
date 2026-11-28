@@ -52,18 +52,35 @@ Cost includes the judge. No answer contained another script, so no rewrite was n
 Two answers of `both` were empty at first (the reply ended at the output limit); they
 were answered again after the limit was raised.
 
-**Human review of `both` (2026-11-28).** The reviewer checked the 9 answers that the judge
-did not grade as correct, against the filing text. The judge and the reviewer agree on
-4 of 9. The reviewer raised 3 answers to correct: 00299 (the company defines Corporate as
-separate from its business segments, and the answer gives both figures), 01328 (the income
-statement has no restructuring line, so "0" follows the question's own instruction; the
-gold answer comes from a note) and 01858 (the question gives no date, and the 2024 dividend
-cut in the facts is real). 01902 rose to partially correct (the question is ambiguous);
-01981 fell to incorrect (the filing states that retention remained high, but the answer
-says it is not disclosed). With these verdicts, `both` reaches accuracy 0.821 and correct
-or partial 0.923. The 30 answers graded correct by the judge were not reviewed, and the 9
-reviewed answers were chosen because they were in doubt, so the agreement rate describes
-doubtful cases, not the judge in general.
+**Human review of `both` (2026-11-28).** The judge did not grade 10 answers as correct;
+the reviewer checked 9 of them against the filing text (00807 was missed and is covered by
+the second judge below). The judge and the reviewer agree on 4 of 9. The reviewer raised 3
+answers to correct: 00299 (the company defines Corporate as separate from its business
+segments, and the answer gives both figures), 01328 (the income statement has no
+restructuring line, so "0" follows the question's own instruction; the gold answer comes
+from a note) and 01858 (the question gives no date, and the 2024 dividend cut in the facts
+is real). 01902 rose to partially correct (the question is ambiguous); 01981 fell to
+incorrect (the filing states that retention remained high, but the answer says it is not
+disclosed). With these verdicts, `both` reaches accuracy 0.821 and correct or partial
+0.923. The reviewed answers were chosen because they were in doubt, so the agreement rate
+describes doubtful cases, not the judge in general.
+
+**Second judge (2026-11-28).** The 30 answers without a human verdict were graded again by
+an independent model, `gemini-4-carbon-medium` through the Antigravity CLI
+(`second-judge`). Unlike the first judge, it also saw the FinanceBench evidence passages
+(labels, used for scoring only), and it ran without tools in an empty sandbox. It agrees
+with the first judge on 28 of 30 (0.933). The two disagreements go to the reviewer:
+00735 (PepsiCo legal proceedings: the answer opens "in broad terms, yes", while Item 3
+states that the proceedings are not material; the second judge grades it incorrect) and
+00807 (3M quick ratio: the answer computes 0.85 from cash, marketable securities and
+receivables; the second judge finds that the gold value 0.96 includes prepaids and grades
+the answer correct). The reviewer graded 00735 partially correct (the
+substance matches the gold answer, but the opening sentence says the opposite) and 00807
+correct (0.85 follows the usual definition and the conclusion matches). With 11 human
+verdicts in total, accuracy stays 0.821 and correct or partial 0.923; the first judge
+agrees with the reviewer on 4 of 11, the second judge on 1 of its 2 disagreements. A
+second judge that sees the evidence narrows, but does not replace, human review: both
+judges are models, and both accepted corrupted DeepSeek answers before.
 
 `both` and `pdf_only` differ on six questions. In five of them the agent did not call
 `get_fact` in either run, so the difference is run-to-run variation, not the tool. In one
