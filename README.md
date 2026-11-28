@@ -24,7 +24,7 @@ written to an audit table.
 | PDF ingestion (`scripts/ingest.py`) | 17 filings loaded into `development` (2026-11-27): 8,717 chunks; all 39 evidence pages of the subset have chunks; a second run skips all 17 |
 | Retrieval evaluation (`scripts/evaluate_retrieval.py`) | Baseline on 39 questions (2026-11-28); agent uses `vector` ([ADR 0009](docs/adr/0009-agent-retrieval-mode.md)) |
 | XBRL facts (`scripts/sec_facts.py`) | 84 10-K filings and 1,213 current-period facts loaded into `development` (2026-11-28); 5 of 5 checks against FinanceBench answers pass; a second load skips all filings |
-| Answer evaluation (`scripts/evaluate_answers.py`) | 39 questions in three configurations on `azure:gpt-6-luna` (2026-11-28); human review of the 9 doubtful verdicts of the agent setting: accuracy 0.821 ([ADR 0011](docs/adr/0011-answer-evaluation.md), [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)) |
+| Answer evaluation (`scripts/evaluate_answers.py`) | 39 questions in three configurations on `azure:gpt-6-luna` (2026-11-28); agent setting: accuracy 0.821 after human review of 11 doubtful verdicts; a second model judge agrees on 28 of 30 ([ADR 0011](docs/adr/0011-answer-evaluation.md), [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)) |
 | Embedding comparison (`scripts/evaluate_embeddings.py`) | Offline comparison of 9 embedding models on the 39-question subset (2026-11-28); best `parsed` MRR Qwen3-Embedding-0.6B 0.408 vs bge-small 0.276 (n = 39); production model unchanged |
 
 ## Setup
@@ -169,8 +169,10 @@ the loader rather than coverage on new questions.
 Answer evaluation (`results/answers/2026-11-28-azure-gpt-6-luna-*.json`, model
 `azure:gpt-6-luna`, [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)). The agent
 receives only the question text; gold answers are used only for scoring. Verdicts come
-from a model judge; for the agent setting, a person reviewed the 9 answers the judge did
-not grade as correct and changed 5 of them.
+from a model judge. For the agent setting, a second model (`gemini-4-carbon-medium`, with
+the evidence passages) graded the 30 answers that no person had reviewed and agreed with
+the first judge on 28; a person reviewed the 10 answers the first judge did not grade as
+correct and the 2 disagreements, 11 answers in all, and changed 7 verdicts.
 
 | Configuration | Accuracy | Correct or partial | Refused | Numeric match | Evidence hit | Median time | Cost (USD) |
 |---|---|---|---|---|---|---|---|

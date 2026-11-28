@@ -247,3 +247,23 @@ def test_cost_from_tokens():
     ]
     s = summarize_answers(records, "azure:gpt-6-luna")
     assert (s["agent_cost_usd"], s["judge_cost_usd"]) == (0.7, 0.1)
+
+
+def test_review_prompt_holds_rules_question_and_evidence():
+    from finrag.answer_eval import JUDGE_SYSTEM, review_prompt
+
+    prompt = review_prompt("Q?", "gold", ["page text one", "page text two"], "cand")
+    assert prompt.startswith(JUDGE_SYSTEM)
+    assert "[1] page text one" in prompt and "[2] page text two" in prompt
+    assert "Candidate answer:\ncand" in prompt
+    assert "(none)" in review_prompt("Q?", "gold", [], "cand")
+
+
+def test_second_judge_agreement():
+    records = [
+        {"judge": {"verdict": "correct"}, "second_judge": {"verdict": "correct"}},
+        {"judge": {"verdict": "correct"}, "second_judge": {"verdict": "incorrect"}},
+        {"judge": {"verdict": "correct"}, "second_judge": {"error": "x"}},
+    ]
+    s = summarize_answers(records)
+    assert (s["second_judged"], s["second_judge_agreement"]) == (2, 0.5)

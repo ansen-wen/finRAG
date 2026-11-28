@@ -219,6 +219,13 @@
         "reason": "The candidate correctly states that gross margin is not a relevant metric for JPMorgan as a financial institution and explains why.",
         "input_tokens": 499,
         "output_tokens": 89
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that gross margin is not a relevant metric for a financial institution like JPMorgan and accurately explains why based on how banks report interest and noninterest revenue rather than cost of goods sold.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 16752,
+        "output_tokens": 3083
       }
     },
     {
@@ -432,6 +439,13 @@
         "reason": "The candidate correctly reports a decline, and its figures imply a drop of about 42%, matching the reference.",
         "input_tokens": 317,
         "output_tokens": 91
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly answers yes and accurately quantifies the drop in cash and cash equivalents from $1,874 million in FY2023 to $1,093 million in Q2 FY2024 (a $781 million decrease, equivalent to the ~42% decline in the reference answer and matching the filing evidence).",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 3918,
+        "output_tokens": 4048
       }
     },
     {
@@ -603,6 +617,13 @@
         "reason": "The candidate correctly identifies Corporate & Investment Bank as having the highest Q2 2022 net income, at $3,725 million.",
         "input_tokens": 296,
         "output_tokens": 64
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies Corporate & Investment Bank as having the highest Q2 2022 net income at $3,725 million, matching both the reference answer and the filing evidence.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 17286,
+        "output_tokens": 3193
       }
     },
     {
@@ -764,6 +785,13 @@
         "reason": "The candidate correctly states that no debt securities were registered to trade on a national securities exchange under American Express’ name.",
         "input_tokens": 258,
         "output_tokens": 36
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that American Express had no debt securities registered to trade on a national securities exchange as of 2022, matching both the reference answer and the filing evidence.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 2491,
+        "output_tokens": 2373
       }
     },
     {
@@ -1054,6 +1082,13 @@
         "reason": "The candidate correctly states the increase was $400 million, equivalent to $400,000,000.",
         "input_tokens": 301,
         "output_tokens": 33
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate states the exact same $400 million ($400,000,000) increase as the reference answer and accurately supports it with the $3.8 billion prior agreement and $4.2 billion new agreement from the evidence passage.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 16893,
+        "output_tokens": 2853
       }
     },
     {
@@ -1297,6 +1332,13 @@
         "reason": "The candidate correctly states that American Express does not measure performance through conventional gross margin and explains why its reported measures are more relevant.",
         "input_tokens": 772,
         "output_tokens": 104
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that gross margin is not a useful metric for American Express and accurately explains why, supported by exact figures and line items from the FY2022 income statement.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 17786,
+        "output_tokens": 3269
       }
     },
     {
@@ -1624,6 +1666,13 @@
         "reason": "The candidate explains that conventional operating margin is not the most useful measure for AMEX and why, consistent with the reference.",
         "input_tokens": 598,
         "output_tokens": 160
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states and explains why conventional operating margin is not a useful metric for AMEX—fulfilling the prompt's request for an explanation that the brief reference omits—while accurately citing income statement figures to show that a relevant pretax margin proxy also declined from 2021 to 2022.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 3717,
+        "output_tokens": 3847
       }
     },
     {
@@ -2382,7 +2431,16 @@
         "reason": "The candidate concludes that the filings do not identify any ongoing legal matter as materially important, matching the reference answer.",
         "input_tokens": 443,
         "output_tokens": 127
-      }
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate answers \"In broad terms, yes\" based on general risk-factor disclosures and misses Item 3's explicit statement that ongoing legal proceedings will not have a material adverse effect, contradicting the correct answer of \"No\".",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 2691,
+        "output_tokens": 4784
+      },
+      "human_verdict": "partially_correct",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
     },
     {
       "question_id": "financebench_id_00807",
@@ -2518,7 +2576,16 @@
         "reason": "The candidate correctly concludes that the quick ratio is below 1 and does not indicate strong coverage, but its reported ratio of 0.85 materially differs from the reference value of 0.96.",
         "input_tokens": 603,
         "output_tokens": 183
-      }
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "Judged against the question and balance sheet passage, the candidate correctly concludes that 3M's quick ratio is below 1.0x (indicating weak near-term coverage) and accurately computes the standard quick ratio of 0.85 from cash, marketable securities, and accounts receivable, whereas the reference answer's 0.96 inconsistently includes prepaids and other current assets.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 19685,
+        "output_tokens": 4913
+      },
+      "human_verdict": "correct",
+      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
     },
     {
       "question_id": "financebench_id_00882",
@@ -2617,6 +2684,13 @@
         "reason": "The candidate gives the same $8.4 billion total as the reference; the additional note describes conditional increases requiring lender agreement.",
         "input_tokens": 370,
         "output_tokens": 162
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that PepsiCo could borrow up to $8.4 billion ($8,400,000,000) across its two $4.2 billion unsecured revolving credit agreements as of May 26, 2023, matching the reference answer and evidence passages.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 17601,
+        "output_tokens": 3141
       }
     },
     {
@@ -2885,6 +2959,13 @@
         "reason": "The candidate includes all the geographies in the reference, grouping Africa, the Middle East and South Asia, and Asia Pacific, Australia, New Zealand and China into regional divisions.",
         "input_tokens": 413,
         "output_tokens": 261
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate answer accurately identifies all the primary geographies listed in the reference answer and evidence passages (North America, Latin America, Europe, Africa, Middle East, South Asia, Asia Pacific, Australia and New Zealand, and China) as organized across PepsiCo's seven reportable divisions.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 19363,
+        "output_tokens": 1369
       }
     },
     {
@@ -2944,6 +3025,13 @@
         "reason": "The candidate identifies the same four geographies as the reference: United States, EMEA, APAC, and LACC.",
         "input_tokens": 310,
         "output_tokens": 75
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately identifies the same four operating regions as the reference answer (United States, EMEA, APAC, and LACC), consistent with the 2022 geographic operations table in the filing.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 16696,
+        "output_tokens": 3165
       }
     },
     {
@@ -3170,6 +3258,13 @@
         "reason": "It identifies Current Health and Yardbird as the FY2022 acquisitions and notes no major acquisitions in FY2023 or FY2021.",
         "input_tokens": 527,
         "output_tokens": 213
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately identifies the same two FY2022 acquisitions (Current Health Ltd. and Two Peaks, LLC d/b/a Yardbird Furniture) with accurate details from the evidence passages, whereas the reference answer's claim of prior partial ownership is unsupported by the passages.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 16946,
+        "output_tokens": 2865
       }
     },
     {
@@ -3435,6 +3530,13 @@
         "reason": "The answer correctly identifies the 1.7-percentage-point decline and explains it with lower gross margin and special-item costs, including litigation, PFAS-related impairment, Russia-exit, and restructuring costs.",
         "input_tokens": 855,
         "output_tokens": 393
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately states the 1.7 percentage point decrease in 3M's FY2022 operating margin and covers all key drivers in the reference answer and filing evidence, including cost of sales pressure (gross margin decline) and special-item SG&A charges for Combat Arms Earplugs litigation, PFAS manufacturing exit impairments, Russia exit costs, and restructuring.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 17092,
+        "output_tokens": 3028
       }
     },
     {
@@ -3536,6 +3638,13 @@
         "reason": "The candidate correctly identifies operating activities as the largest source of cash flow, consistent with the reference’s approximately $1.8 billion figure.",
         "input_tokens": 307,
         "output_tokens": 58
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies operating activities as bringing in the most cash flow in FY2023 ($1,824 million, matching the reference's rounded $1.8 billion and the exact filing figures for all three cash flow categories).",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 17641,
+        "output_tokens": 4101
       }
     },
     {
@@ -3788,6 +3897,13 @@
         "reason": "The candidate correctly states that the effective tax rate decreased by 3.0 percentage points, from 24.6% in FY2021 to 21.6% in FY2022.",
         "input_tokens": 283,
         "output_tokens": 82
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately states that American Express's effective tax rate decreased by 3.0 percentage points from 24.6% in FY2021 to 21.6% in FY2022, matching both the reference answer and the filing evidence.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 17319,
+        "output_tokens": 2531
       }
     },
     {
@@ -3923,6 +4039,13 @@
         "reason": "The candidate gives the same explanation as the reference: PepsiCo raised guidance after a strong start to FY2023.",
         "input_tokens": 408,
         "output_tokens": 76
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that PepsiCo raised FY2023 guidance due to its strong start to the year and resilient categories and geographies, matching both the reference answer and the evidence passage.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 16538,
+        "output_tokens": 2831
       }
     },
     {
@@ -3982,6 +4105,13 @@
         "reason": "The candidate gives the same increase as the reference: 1 percentage point.",
         "input_tokens": 280,
         "output_tokens": 28
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate answer accurately states the 1 percentage point increase (from 8% to 9%), matching both the reference answer and the filing evidence.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 2633,
+        "output_tokens": 2160
       }
     },
     {
@@ -4102,6 +4232,13 @@
         "reason": "The candidate correctly states that the shareholder proposal was defeated.",
         "input_tokens": 322,
         "output_tokens": 24
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that the shareholder proposal was defeated, matching both the reference answer and the evidence passage, with consistent vote counts.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 2665,
+        "output_tokens": 2860
       }
     },
     {
@@ -4310,6 +4447,13 @@
         "reason": "The candidate correctly identifies Consumer as the segment that dragged down growth, with a 0.9% organic decline.",
         "input_tokens": 317,
         "output_tokens": 67
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies the Consumer segment and accurately reports its 0.9% organic sales decline, matching both the reference answer and the filing's sales-change table.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 2757,
+        "output_tokens": 5825
       }
     },
     {
@@ -4538,6 +4682,13 @@
         "reason": "The candidate correctly identifies customer deposits as American Express’s largest liability in 2022.",
         "input_tokens": 251,
         "output_tokens": 56
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies Customer deposits as American Express's largest liability in 2022 and accurately states its value of $110,239 million, matching both the reference answer and the balance sheet evidence.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 17293,
+        "output_tokens": 3221
       }
     },
     {
@@ -4816,6 +4967,13 @@
         "reason": "The candidate correctly states that VaR—and therefore the risk by that measure—decreased compared with the same period in the prior year.",
         "input_tokens": 284,
         "output_tokens": 40
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly concludes that JPM's risk decreased in Q2 2023 compared to the prior-year period, matching the reference answer and accurately citing the $7 million decrease in average total VaR from the evidence passage.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 2616,
+        "output_tokens": 2764
       }
     },
     {
@@ -4990,6 +5148,13 @@
         "reason": "The candidate gives the requested three-year average net profit margin of 2.8%.",
         "input_tokens": 387,
         "output_tokens": 67
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately calculates the three-year average net profit margin as 2.8% using the exact revenue and net earnings figures shown in the income statement, matching the reference answer.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 19673,
+        "output_tokens": 2189
       }
     },
     {
@@ -5066,6 +5231,13 @@
         "reason": "The candidate gives capital expenditures of $1,577 million, matching the cash flow statement amount in the reference.",
         "input_tokens": 292,
         "output_tokens": 35
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states 3M's FY2018 capital expenditure of $1,577 million based on purchases of property, plant and equipment in the Consolidated Statement of Cash Flows, matching the reference answer and the evidence passage.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 2200,
+        "output_tokens": 2829
       }
     },
     {
@@ -5466,6 +5638,13 @@
         "reason": "The candidate calculates $11,512 million of operating income plus $2,763 million of depreciation and amortization, less $5,207 million of capital spending, yielding the reference answer of $9,068 million.",
         "input_tokens": 384,
         "output_tokens": 124
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate answer accurately calculates FY2022 unadjusted EBITDA less capex as $9,068 million ($11,512 million operating profit + $2,763 million depreciation and amortization − $5,207 million capital spending), matching both the reference answer and the evidence passages.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 4100,
+        "output_tokens": 3328
       }
     },
     {
@@ -5568,6 +5747,13 @@
         "reason": "The candidate gives FY2019 year-end inventories of $5,409 million, matching the reference answer.",
         "input_tokens": 255,
         "output_tokens": 54
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly reports FY2019 year-end merchandise inventories of $5,409 million as of February 2, 2019, matching both the reference answer and the Consolidated Balance Sheets.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 3221,
+        "output_tokens": 4063
       }
     },
     {
@@ -5684,6 +5870,13 @@
         "reason": "The candidate calculates unadjusted EBITDA from operating income plus cash-flow-statement D&A and reports the 16.5% margin.",
         "input_tokens": 391,
         "output_tokens": 62
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly calculates PepsiCo's FY2022 unadjusted EBITDA margin of 16.5% using operating profit ($11,512 million), depreciation and amortization ($2,763 million), and net revenue ($86,392 million) from the financial statements, matching the reference answer.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 3045,
+        "output_tokens": 2419
       }
     },
     {
@@ -5760,6 +5953,13 @@
         "reason": "The candidate reports $8.738 billion, which rounds to the reference value of $8.70 billion.",
         "input_tokens": 279,
         "output_tokens": 67
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly reports 3M's year-end FY2018 net PP&E as $8.738 billion ($8,738 million on the balance sheet), matching the evidence passage exactly and the rounded $8.70 billion reference answer within the 1% rounding tolerance.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 3742,
+        "output_tokens": 3581
       }
     },
     {
@@ -6141,6 +6341,13 @@
         "reason": "The candidate reports FY2021 capital expenditure of $4.625 billion, which rounds to the reference amount of $4.60 billion.",
         "input_tokens": 290,
         "output_tokens": 86
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies FY2021 capital spending of $4,625 million from the statement of cash flows and converts it to $4.625 billion (about $4.6 billion), matching the evidence passage exactly and the $4.60 billion reference answer within 1% rounding.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 17135,
+        "output_tokens": 6678
       }
     },
     {
@@ -6580,6 +6787,13 @@
         "reason": "The candidate correctly says gross margin is relevant and has been historically consistent, with the FY2022–FY2023 decline of about 1.1 percentage points matching the reference.",
         "input_tokens": 869,
         "output_tokens": 156
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly concludes that Best Buy's gross margins are relevant and historically consistent within roughly 2 percentage points each year, accurately calculating the 1.08 percentage point (~1.1%) decline between FY2022 (22.49%) and FY2023 (21.41%) in alignment with the reference answer and evidence.",
+        "model": "gemini-4-carbon-medium",
+        "input_tokens": 2772,
+        "output_tokens": 3171
       }
     },
     {
@@ -6730,8 +6944,10 @@
     "evidence_hit": 0.744,
     "rewritten": 0,
     "foreign_script": 0,
-    "human_reviewed": 9,
-    "judge_agreement": 0.444,
+    "second_judged": 30,
+    "second_judge_agreement": 0.933,
+    "human_reviewed": 11,
+    "judge_agreement": 0.364,
     "model_calls": 140,
     "input_tokens": 778239,
     "output_tokens": 33986,
