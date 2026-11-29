@@ -57,6 +57,15 @@ A change is done only when `make check` passes.
   and must not be the basis of a design decision.
 - Disclose any setting chosen while looking at the evaluation questions (for example an
   alias list or a threshold), because it makes results optimistic.
+- Human review of model verdicts is presented as a self-contained local HTML page, not as
+  a CSV sheet. The page shows, for each answer to review, the question, the gold answer,
+  the evidence, the answer and the reasons of every judge, and offers one choice per
+  answer (correct, partially correct, incorrect, refused) with an optional note. It keeps
+  the choices in the browser, and a button produces the verdicts as text and as a CSV
+  file that is returned to the assistant. Write the page to `data/review/` (not
+  committed), open it for the user, and ask for review only on answers where the judges
+  disagree or a rule requires it. Record each human verdict in the result file with a note
+  of how it was entered. The assistant never fills in a verdict on its own.
 
 ## Code standards
 Enforced by `make check`:
