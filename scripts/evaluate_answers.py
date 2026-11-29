@@ -53,6 +53,7 @@ from finrag.config import (  # noqa: E402
     AGENT_MODEL,
     AMD_BASE_URL,
     AMD_TEMPERATURE,
+    EMBED_MODEL,
     api_model_id,
     database_url,
     describe_database,
@@ -297,7 +298,15 @@ def run(config: str, limit: int | None, out: Path | None) -> Path:
         data.setdefault("continued_runs", []).append({"before": used_today_usd()})
     else:
         started = datetime.now(UTC).isoformat(timespec="seconds")
-        data = new_run_data(config, AGENT_MODEL, AMD_TEMPERATURE, started, used_today_usd())
+        data = new_run_data(
+            config,
+            AGENT_MODEL,
+            AMD_TEMPERATURE,
+            started,
+            used_today_usd(),
+            EMBED_MODEL,
+            describe_database(database_url()),
+        )
     rejudge(data, client, path)
     todo = pending_questions(data, subset_questions(), limit)
     for n, question in enumerate(todo, start=1):
@@ -371,14 +380,14 @@ def main() -> int:
     grade.add_argument("--judge-model", help="grade with another model; writes a copy")
     args = parser.parse_args()
     if args.command == "run":
-        print(f"Target: development, {describe_database(database_url())}; model {AGENT_MODEL}")
+        print(f"Target: {describe_database(database_url())}; {EMBED_MODEL}; model {AGENT_MODEL}")
         print(f"-> {run(args.config, args.limit, args.out)}")
     elif args.command == "second-judge":
         second_judge(args.results, args.model, args.include_reviewed)
     elif args.command == "judge":
         judge_all(args.results, args.judge_model)
     elif args.command == "rescore":
-        print(f"Target: development, {describe_database(database_url())}")
+        print(f"Target: {describe_database(database_url())}")
         rescore(args.results)
     elif args.command == "review":
         print(f"review sheet -> {review(args.results)}")

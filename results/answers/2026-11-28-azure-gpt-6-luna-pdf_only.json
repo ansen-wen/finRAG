@@ -270,6 +270,13 @@
         "reason": "The candidate correctly states that gross margin is not a relevant metric for JPMorgan Chase and explains that banks do not have a conventional cost-of-goods-sold measure.",
         "input_tokens": 434,
         "output_tokens": 70
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that gross margin is not a relevant metric for JPMorgan Chase because it is a financial institution/bank without a conventional cost of goods sold, and clearly explains why using appropriate banking metrics.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4231,
+        "output_tokens": 1065
       }
     },
     {
@@ -372,6 +379,13 @@
         "reason": "The candidate reports a decline from $1,874 million to $1,093 million, which is approximately 42% and matches the reference.",
         "input_tokens": 312,
         "output_tokens": 83
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly answers yes and accurately reports the drop in cash and cash equivalents from $1,874 million to $1,093 million ($781 million), which matches the evidence and corresponds to the ~42% decline in the reference answer.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 5206,
+        "output_tokens": 2015
       }
     },
     {
@@ -431,6 +445,13 @@
         "reason": "The candidate correctly identifies Corporate as having the lowest Q1 2021 net revenue, at negative $473 million.",
         "input_tokens": 295,
         "output_tokens": 36
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies Corporate as the segment with the lowest net revenue in Q1 2021 at $(473) million, matching both the reference answer and the filing evidence.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4135,
+        "output_tokens": 1347
       }
     },
     {
@@ -552,6 +573,13 @@
         "reason": "The candidate identifies Corporate & Investment Bank as having the highest Q2 2022 net income and gives the correct $3,725 million figure.",
         "input_tokens": 294,
         "output_tokens": 64
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies Corporate & Investment Bank as having the highest Q2 2022 net income at $3,725 million, matching both the reference answer and the evidence passage.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 19884,
+        "output_tokens": 1011
       }
     },
     {
@@ -650,6 +678,13 @@
         "reason": "The candidate correctly states that the domestic store count fell from 982 to 969, a decrease of 13, matching the reference.",
         "input_tokens": 381,
         "output_tokens": 596
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly answers yes and reports the same decrease of 13 stores, explicitly including the reference's domestic figures (982 to 969) along with the combined international total and the domestic Best Buy banner count (930 to 907) shown in the passage.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4661,
+        "output_tokens": 2631
       }
     },
     {
@@ -734,6 +769,13 @@
         "reason": "The candidate correctly states that no debt securities are registered to trade on a national securities exchange.",
         "input_tokens": 270,
         "output_tokens": 57
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately states that no debt securities are registered to trade on a national securities exchange and correctly notes that only common shares are listed in the filing.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4168,
+        "output_tokens": 1341
       }
     },
     {
@@ -832,6 +874,13 @@
         "reason": "The candidate concludes that 3M is capital-intensive, opposite the reference’s conclusion that it is not, and omits the fixed-assets-to-total-assets and ROA metrics.",
         "input_tokens": 515,
         "output_tokens": 126
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "Although the candidate accurately calculates 3M's FY2022 CapEx-to-sales ratio (5.1%) and other supporting metrics from the filing, it reaches the opposite main conclusion ('Yes') from the reference answer ('No').",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 5260,
+        "output_tokens": 2744
       }
     },
     {
@@ -1058,6 +1107,13 @@
         "reason": "The candidate correctly states that gross margin is relevant and was broadly consistent, with a 1.1-point decline from FY2022 to FY2023.",
         "input_tokens": 530,
         "output_tokens": 87
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately confirms that gross margin is relevant, correctly reports the FY2021-FY2023 gross margins (22.4%, 22.5%, and 21.4%) and the -1.1 percentage-point decline from FY2022 to FY2023, and reaches the same conclusion that margins were consistent within the 2% threshold.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4156,
+        "output_tokens": 1409
       }
     },
     {
@@ -1217,6 +1273,13 @@
         "reason": "The candidate correctly states that the five-year unsecured revolving credit agreement increased by $400 million.",
         "input_tokens": 298,
         "output_tokens": 31
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately states the $400 million ($400,000,000) increase from $3.8 billion to $4.2 billion on May 26, 2023, matching both the reference answer and the evidence passage.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4256,
+        "output_tokens": 1267
       }
     },
     {
@@ -1424,6 +1487,13 @@
         "reason": "The candidate correctly states that gross margin is not a useful or reported performance measure for American Express and explains why.",
         "input_tokens": 667,
         "output_tokens": 181
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that gross margin is not a useful or reported metric for American Express, explains why based on its financial-services income statement structure, and accurately cites the FY2022 revenue, expense, and credit-provision figures from the filing.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 5209,
+        "output_tokens": 1601
       }
     },
     {
@@ -1544,6 +1614,13 @@
         "reason": "The candidate states that operating margin is not a useful standalone metric for AMEX and explains why, consistent with the reference, while adding a clearly labeled alternative proxy.",
         "input_tokens": 613,
         "output_tokens": 214
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that conventional operating margin is not a useful metric for American Express because it does not report operating income and its financial results reflect lending economics, interest expense, and credit-loss provisions, while also providing accurate supporting figures from the income statement.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4664,
+        "output_tokens": 1473
       }
     },
     {
@@ -1961,7 +2038,16 @@
         "reason": "The candidate concludes that PepsiCo did not identify any specific litigation as a materially important legal battle, consistent with the reference.",
         "input_tokens": 417,
         "output_tokens": 145
-      }
+      },
+      "second_judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate notes that no specific lawsuit is identified as materially important, but it hedges with 'yes' regarding general litigation and misses management's explicit Item 3 statement that ongoing legal proceedings are not expected to have a material adverse effect.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4647,
+        "output_tokens": 3396
+      },
+      "human_verdict": "partially_correct",
+      "human_note": "entered by the project owner through review-pdf.html (2026-11-28)"
     },
     {
       "question_id": "financebench_id_00807",
@@ -2045,7 +2131,16 @@
         "reason": "The candidate correctly concludes that quick assets do not fully cover current liabilities, but its 0.85× figure differs materially from the reference’s 0.96×.",
         "input_tokens": 529,
         "output_tokens": 189
-      }
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly concludes that 3M's quick ratio is below 1x and does not indicate strong liquidity on its own, and its 0.85x calculation accurately applies the standard quick ratio formula to the balance sheet data (whereas the reference's 0.96x includes prepaids and other current assets).",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 19178,
+        "output_tokens": 3986
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through review-pdf.html (2026-11-28)"
     },
     {
       "question_id": "financebench_id_00882",
@@ -2143,6 +2238,13 @@
         "reason": "The candidate gives the correct total of $8.4 billion, matching the reference.",
         "input_tokens": 340,
         "output_tokens": 55
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately states the $8.4 billion total ($4.2 billion each under the 364-day and five-year unsecured revolving credit agreements), matching both the reference answer and the filing passages.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4658,
+        "output_tokens": 1645
       }
     },
     {
@@ -2290,6 +2392,13 @@
         "reason": "The candidate lists all three securities with the correct coupons, maturity years, trading symbols, and exchange.",
         "input_tokens": 383,
         "output_tokens": 33
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately lists all three registered debt securities, their trading symbols, and the exchange (New York Stock Exchange), matching both the reference answer and the filing evidence.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4123,
+        "output_tokens": 845
       }
     },
     {
@@ -2471,6 +2580,13 @@
         "reason": "The answer includes all the geographies listed in the reference, grouping some together as regional divisions.",
         "input_tokens": 338,
         "output_tokens": 87
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate lists all of the same geographies as the reference answer—North America, Latin America, Europe, Africa, Middle East, South Asia, Asia Pacific, Australia, New Zealand, and China—accurately aligned with the filing's reportable segments.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4338,
+        "output_tokens": 1165
       }
     },
     {
@@ -2566,6 +2682,13 @@
         "reason": "The candidate lists all four geographies in the reference: United States, EMEA, APAC, and LACC.",
         "input_tokens": 314,
         "output_tokens": 83
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies all four geographic regions—United States, EMEA, APAC, and LACC—matching the reference answer and the evidence passage.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4239,
+        "output_tokens": 785
       }
     },
     {
@@ -2787,6 +2910,13 @@
         "reason": "It identifies Current Health and Yardbird as the FY2022 acquisitions and reports no acquisition cash outflow for FY2023 or FY2021, matching the reference’s main result.",
         "input_tokens": 589,
         "output_tokens": 373
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately identifies both FY2022 acquisitions (Current Health Ltd. and Two Peaks, LLC d/b/a Yardbird Furniture) with exact dates, descriptions, and consideration amounts from the filing, and notes no acquisitions in FY2023 or FY2021.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4624,
+        "output_tokens": 1321
       }
     },
     {
@@ -2933,6 +3063,13 @@
         "reason": "It correctly identifies the 1.7-percentage-point decline and explains it through weaker cost-of-sales performance and litigation, PFAS-exit, Russia-exit, and restructuring costs, while noting the offsetting divestiture gain.",
         "input_tokens": 764,
         "output_tokens": 1369
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately reports the 1.7 percentage-point operating margin decline in FY2022, addresses the metric's usefulness, and explains the same core drivers as the reference answer including higher cost of sales (lower gross margin) and special SG&A charges such as litigation, PFAS and Russia exit costs, and divestiture-related restructuring.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4655,
+        "output_tokens": 1865
       }
     },
     {
@@ -2992,6 +3129,13 @@
         "reason": "The candidate correctly identifies operating activities as the largest source of cash flow and reports approximately $1.8 billion.",
         "input_tokens": 295,
         "output_tokens": 82
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies operating activities as bringing in the most cash in FY2023 at $1,824 million (matching the reference's $1.8 billion) and accurately reports the investing and financing cash flows from the filing.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4915,
+        "output_tokens": 1311
       }
     },
     {
@@ -3087,7 +3231,16 @@
         "reason": "The reference answer gives FY2022 restructuring costs of $411 million, not $0.",
         "input_tokens": 256,
         "output_tokens": 408
-      }
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The reference answer is inconsistent with the question and Note 3, which shows the $411 million in restructuring charges are embedded within Cost of sales, SG&A, and pension/retiree medical benefits expense rather than directly outlined on the income statement, so the candidate correctly answered 0.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4340,
+        "output_tokens": 2255
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through review-pdf.html (2026-11-28)"
     },
     {
       "question_id": "financebench_id_01351",
@@ -3146,6 +3299,13 @@
         "reason": "The candidate correctly states that the effective tax rate fell from 24.6% to 21.6%, a decrease of 3.0 percentage points.",
         "input_tokens": 284,
         "output_tokens": 45
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately cites the FY2021 (24.6%) and FY2022 (21.6%) effective tax rates from the filing and correctly computes the change as a decrease of 3.0 percentage points.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4272,
+        "output_tokens": 1115
       }
     },
     {
@@ -3230,6 +3390,13 @@
         "reason": "The candidate gives the same reason as the reference: PepsiCo raised guidance after a strong start to FY2023.",
         "input_tokens": 369,
         "output_tokens": 61
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately states that PepsiCo raised its FY2023 guidance due to a strong start to the year, matching both the reference answer and the filing evidence.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4941,
+        "output_tokens": 1461
       }
     },
     {
@@ -3289,6 +3456,13 @@
         "reason": "The candidate gives the same increase as the reference: 1 percentage point.",
         "input_tokens": 272,
         "output_tokens": 46
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately states that PepsiCo raised its full-year core constant currency EPS growth guidance by 1 percentage point (from 8% to 9%), matching both the reference answer and the evidence passage.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4951,
+        "output_tokens": 829
       }
     },
     {
@@ -3409,7 +3583,16 @@
         "reason": "The proposal was correctly described as defeated, but the stated votes for appear to be incorrect by a factor of ten.",
         "input_tokens": 329,
         "output_tokens": 671
-      }
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that the shareholder proposal was defeated and provides vote counts matching the filing evidence.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18508,
+        "output_tokens": 1403
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through review-pdf.html (2026-11-28)"
     },
     {
       "question_id": "financebench_id_01858",
@@ -3504,6 +3687,13 @@
         "reason": "The candidate confirms regular dividend distributions and consecutive annual increases for 65 years, matching the reference.",
         "input_tokens": 353,
         "output_tokens": 62
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly answers yes and notes that 3M has maintained a consistent, steadily increasing dividend distribution including its 65th consecutive year of dividend increases, matching the reference answer and evidence passage.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4730,
+        "output_tokens": 1325
       }
     },
     {
@@ -3588,6 +3778,13 @@
         "reason": "The candidate correctly identifies Consumer and its 0.9% organic sales decline in 2022.",
         "input_tokens": 306,
         "output_tokens": 53
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies the Consumer segment as the drag on 3M's 2022 growth excluding M&A and accurately cites its 0.9% organic sales decline alongside the company's 1.2% total organic growth.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4139,
+        "output_tokens": 1677
       }
     },
     {
@@ -3647,6 +3844,13 @@
         "reason": "The reference identifies entertainment as the best-performing category by growth, up 9%, while the candidate instead names computing and mobile phones based on total revenue.",
         "input_tokens": 303,
         "output_tokens": 164
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate names Computing and Mobile Phones based on total revenue rather than Entertainment, which the reference answer and evidence passage show had the best top-line performance with 9.0% comparable sales growth while Computing and Mobile Phones declined 6.4%.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4295,
+        "output_tokens": 2968
       }
     },
     {
@@ -3731,6 +3935,13 @@
         "reason": "The candidate correctly identifies customer deposits as the largest liability in 2022.",
         "input_tokens": 236,
         "output_tokens": 28
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies Customer deposits as the largest liability on American Express's 2022 Consolidated Balance Sheet and provides the exact reported figure of $110,239 million from the filing.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 19812,
+        "output_tokens": 809
       }
     },
     {
@@ -3851,6 +4062,13 @@
         "reason": "The candidate answers yes, matching the reference; the additional explanation does not change the result.",
         "input_tokens": 237,
         "output_tokens": 55
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly answers yes and accurately supports it with the filing's statement that card member retention remained high in 2022 due to investments in premium value propositions.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18484,
+        "output_tokens": 927
       }
     },
     {
@@ -3997,6 +4215,13 @@
         "reason": "The candidate correctly states that JPMorgan’s VaR decreased compared with the same period in the prior year.",
         "input_tokens": 292,
         "output_tokens": 34
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly answers yes and accurately supports the decrease in VaR with the exact $7 million reduction and drivers stated in the evidence passage.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18693,
+        "output_tokens": 1043
       }
     },
     {
@@ -4117,6 +4342,13 @@
         "reason": "The candidate gives $82.31 per share, rather than the reference answer of $66.56 per share.",
         "input_tokens": 462,
         "output_tokens": 292
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate calculated book value per share ($82.31) instead of tangible book value per share ($66.56), which is the liquidation value metric reported in the filing.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18727,
+        "output_tokens": 2699
       }
     },
     {
@@ -4235,6 +4467,13 @@
         "reason": "The candidate correctly calculates the three-year average net profit margin as 2.8%.",
         "input_tokens": 369,
         "output_tokens": 73
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly calculates the FY2015-FY2017 net profit margins from the filing's revenue and net earnings figures and arrives at the exact 3-year average of 2.8% matching the reference answer.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4355,
+        "output_tokens": 2059
       }
     },
     {
@@ -4294,6 +4533,13 @@
         "reason": "The candidate correctly identifies FY2018 capital expenditures as $1,577 million from the cash flow statement.",
         "input_tokens": 281,
         "output_tokens": 34
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately reports 3M's FY2018 capital expenditures as $1,577 million based on the purchases of property, plant and equipment line item in the cash flow statement, matching both the reference answer and the evidence.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4574,
+        "output_tokens": 787
       }
     },
     {
@@ -4513,6 +4759,13 @@
         "reason": "The candidate correctly calculates FY2022 unadjusted EBITDA less capex as $11,512 million + $2,763 million − $5,207 million = $9,068 million.",
         "input_tokens": 417,
         "output_tokens": 110
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly computes FY2022 unadjusted EBITDA less capex as $9,068 million ($11,512M + $2,763M - $5,207M), matching both the reference answer and the filing passages.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 20653,
+        "output_tokens": 1173
       }
     },
     {
@@ -4598,6 +4851,13 @@
         "reason": "The candidate gives year-end FY2019 inventories of $5,409 million, matching the reference.",
         "input_tokens": 268,
         "output_tokens": 33
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately states Best Buy's FY2019 year-end merchandise inventories as $5,409 million as of February 2, 2019, matching both the reference answer and the consolidated balance sheet.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4471,
+        "output_tokens": 767
       }
     },
     {
@@ -4689,6 +4949,13 @@
         "reason": "The candidate calculates unadjusted EBITDA from operating income plus depreciation and amortization and gives the matching 16.5% margin.",
         "input_tokens": 422,
         "output_tokens": 68
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly calculates FY2022 unadjusted EBITDA of $14,275 million ($11,512 million operating profit plus $2,763 million D&A) and divides by $86,392 million net revenue to match the reference margin of 16.5%.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 5043,
+        "output_tokens": 1106
       }
     },
     {
@@ -4748,6 +5015,13 @@
         "reason": "The candidate gives $8.738 billion, which rounds to the reference value of $8.70 billion.",
         "input_tokens": 280,
         "output_tokens": 70
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately reports 3M's year-end FY2018 net PP&E as $8.738 billion ($8,738 million) per the Consolidated Balance Sheet, which matches the evidence passage exactly and is within 1% of the rounded reference answer ($8.70 billion).",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4826,
+        "output_tokens": 1880
       }
     },
     {
@@ -5013,6 +5287,13 @@
         "reason": "The candidate reports $4.625 billion, which rounds to the reference amount of $4.60 billion.",
         "input_tokens": 299,
         "output_tokens": 67
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately extracts FY2021 capital spending of $(4,625) million from the statement of cash flows and converts it to $4.625 billion, which matches the reference answer of $4.60 billion within the 1% rounding tolerance.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4269,
+        "output_tokens": 1157
       }
     }
   ],
@@ -5020,8 +5301,8 @@
     "questions": 39,
     "errors": 0,
     "no_verdict": 0,
-    "accuracy": 0.846,
-    "correct_or_partial": 0.897,
+    "accuracy": 0.897,
+    "correct_or_partial": 0.923,
     "refusal_rate": 0.0,
     "numeric_match": 1.0,
     "numeric_questions": 7,
@@ -5030,8 +5311,10 @@
     "evidence_hit": 0.795,
     "rewritten": 0,
     "foreign_script": 0,
-    "human_reviewed": 0,
-    "judge_agreement": null,
+    "second_judged": 39,
+    "second_judge_agreement": 0.897,
+    "human_reviewed": 4,
+    "judge_agreement": 0.0,
     "model_calls": 125,
     "input_tokens": 536765,
     "output_tokens": 24083,

@@ -12,8 +12,8 @@ import psycopg
 from psycopg.rows import DictRow
 
 from .chunking import MAX_TOKENS, OVERLAP_TOKENS, TokenCounter, chunk_page
-from .config import EMBED_BACKEND
-from .embed import EMBED_MODEL, Vector
+from .config import EMBED_BACKEND, EMBED_MODEL
+from .embed import Vector
 
 FORM_NAMES = {"10k": "10-K", "10q": "10-Q", "8k": "8-K", "earnings": "Earnings release"}
 
