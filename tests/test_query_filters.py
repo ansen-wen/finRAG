@@ -2,7 +2,7 @@
 
 import pytest
 
-from finrag.query_filters import parse_company, parse_filters, parse_years
+from finrag.query_filters import COMPANY_ALIASES, parse_company, parse_filters, parse_years
 
 
 @pytest.mark.parametrize(
@@ -31,6 +31,16 @@ def test_parse_filters(question, expected):
 def test_alias_must_be_a_whole_word():
     assert parse_company("The PEPPER index rose in 2022.") is None
     assert parse_company("Revenue rose 13M dollars.") is None
+
+
+def test_common_words_are_not_company_aliases():
+    assert parse_company("What was Nike's cost of sales in FY2023?") == "Nike"
+    assert parse_company("A block of shares was sold in 2022.") is None
+
+
+def test_every_corpus_company_is_found_by_its_own_name():
+    for company in COMPANY_ALIASES:
+        assert parse_company(f"What did {company} report in 2022?") == company
 
 
 def test_years_are_distinct_and_sorted():

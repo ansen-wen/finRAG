@@ -2,7 +2,7 @@
   "source": {
     "api": "https://data.sec.gov/api/xbrl/companyfacts/",
     "documentation": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
-    "retrieved": "2026-11-28",
+    "retrieved": "2026-11-29",
     "note": "SEC data changes over time; this file records the snapshot that was loaded."
   },
   "companies": [
@@ -50,6 +50,249 @@
       "path": "CIK0000077476.json",
       "sha256": "a764921d09591614e55f734fd3e5f3532319c68fab9d691c61c17fc03b8a396b",
       "bytes": 5006738
+    },
+    {
+      "company": "Activision Blizzard",
+      "cik": 718877,
+      "entity_name": "ACTIVISION BLIZZARD, INC.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000718877.json",
+      "path": "CIK0000718877.json",
+      "sha256": "351f5b80a2330a60ec16c6fcca4d6df1e6926dd843918a510dd1fa597644cf0d",
+      "bytes": 2872983
+    },
+    {
+      "company": "Adobe",
+      "cik": 796343,
+      "entity_name": "ADOBE INC.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000796343.json",
+      "path": "CIK0000796343.json",
+      "sha256": "86a5689aa9aa7b0f9e95be21b48b0305376e014c8dbf3b8bb3b4b131f1b6a0c4",
+      "bytes": 4334956
+    },
+    {
+      "company": "AES Corporation",
+      "cik": 874761,
+      "entity_name": "THE AES CORPORATION",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000874761.json",
+      "path": "CIK0000874761.json",
+      "sha256": "007d8a1840ff2a0a646147c52c93f9656713e9b0475789497ed678f3bbbc7cb0",
+      "bytes": 6266170
+    },
+    {
+      "company": "Amazon",
+      "cik": 1018724,
+      "entity_name": "AMAZON.COM, INC.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+      "path": "CIK0001018724.json",
+      "sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
+      "bytes": 4554378
+    },
+    {
+      "company": "Amcor",
+      "cik": 1748790,
+      "entity_name": "Amcor plc",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001748790.json",
+      "path": "CIK0001748790.json",
+      "sha256": "a417158eabc91330eac86336f6fc81d9c31e9880d4e7e6adc4e5280c653ca5f4",
+      "bytes": 2312088
+    },
+    {
+      "company": "American Water Works",
+      "cik": 1410636,
+      "entity_name": "AMERICAN WATER WORKS COMPANY, INC.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001410636.json",
+      "path": "CIK0001410636.json",
+      "sha256": "4e6cceeeacd74fb03ced2b13209a913336a001826722cec211b9cd742db904af",
+      "bytes": 3937163
+    },
+    {
+      "company": "AMD",
+      "cik": 2488,
+      "entity_name": "ADVANCED MICRO DEVICES INC",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
+      "path": "CIK0000002488.json",
+      "sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8",
+      "bytes": 3733700
+    },
+    {
+      "company": "Block",
+      "cik": 1512673,
+      "entity_name": "Block, Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001512673.json",
+      "path": "CIK0001512673.json",
+      "sha256": "a37b3729cbea8e5201a10f8d72dfbd2d969e3478c037498f9cc1f1046f3eafa0",
+      "bytes": 2793721
+    },
+    {
+      "company": "Boeing",
+      "cik": 12927,
+      "entity_name": "THE BOEING COMPANY",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000012927.json",
+      "path": "CIK0000012927.json",
+      "sha256": "794d5fb4c83e163b258afbc6828a6d9ce6657f3dae28d5fce0c29623619a957d",
+      "bytes": 5248494
+    },
+    {
+      "company": "Coca-Cola",
+      "cik": 21344,
+      "entity_name": "COCA COLA CO",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000021344.json",
+      "path": "CIK0000021344.json",
+      "sha256": "87a4173fcd3d662d18d19e0e885095aa5e3812b74c54d1ee55808ff1540a8081",
+      "bytes": 5206922
+    },
+    {
+      "company": "Corning",
+      "cik": 24741,
+      "entity_name": "CORNING INC /NY",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000024741.json",
+      "path": "CIK0000024741.json",
+      "sha256": "76e82ad0d8b2fcae3cd6b14cf5d75f950c0f5be54a6cb744127592faa8cc93fb",
+      "bytes": 4255040
+    },
+    {
+      "company": "Costco",
+      "cik": 909832,
+      "entity_name": "COSTCO WHOLESALE CORP /NEW",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
+      "path": "CIK0000909832.json",
+      "sha256": "b675ced201b27ede2b0d26ca6fd873befe96a1afa9679339a2d0b964187dcdff",
+      "bytes": 3694553
+    },
+    {
+      "company": "CVS Health",
+      "cik": 64803,
+      "entity_name": "CVS HEALTH Corp",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000064803.json",
+      "path": "CIK0000064803.json",
+      "sha256": "e2151290dfbb08cd7846cdaae3910d145e6181d2dba3320e0fa67461ae013589",
+      "bytes": 4523266
+    },
+    {
+      "company": "Foot Locker",
+      "cik": 850209,
+      "entity_name": "Foot Locker, Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000850209.json",
+      "path": "CIK0000850209.json",
+      "sha256": "8bb989eb6ae8588a4762492e32b7e7bc1e7ba2fcbdd434ecb36212f52bbc0a61",
+      "bytes": 3375556
+    },
+    {
+      "company": "General Mills",
+      "cik": 40704,
+      "entity_name": "GENERAL MILLS, INC.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000040704.json",
+      "path": "CIK0000040704.json",
+      "sha256": "3dd0552f7e909fcef40d3d99b413e9fa360fd1110ebbce0ce507ed71e611aeda",
+      "bytes": 4499420
+    },
+    {
+      "company": "Johnson & Johnson",
+      "cik": 200406,
+      "entity_name": "Johnson & Johnson",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000200406.json",
+      "path": "CIK0000200406.json",
+      "sha256": "9ce98e50414e9a6704eaf485e1868c2298c6ae36acc85a82c0a3737485303be7",
+      "bytes": 4218885
+    },
+    {
+      "company": "Kraft Heinz",
+      "cik": 1637459,
+      "entity_name": "Kraft Heinz Co",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001637459.json",
+      "path": "CIK0001637459.json",
+      "sha256": "0f08734d95cc07e9bd0c1869a2307448ed8c0bdd1a74f53e6e4267607231b4de",
+      "bytes": 3477866
+    },
+    {
+      "company": "Lockheed Martin",
+      "cik": 936468,
+      "entity_name": "LOCKHEED MARTIN CORPORATION",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000936468.json",
+      "path": "CIK0000936468.json",
+      "sha256": "4cb5d1418e5c1b20be5d26085998d96bf1eef45015395fa49df6bac2ac0ffad5",
+      "bytes": 3415864
+    },
+    {
+      "company": "MGM Resorts",
+      "cik": 789570,
+      "entity_name": "MGM Resorts International",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789570.json",
+      "path": "CIK0000789570.json",
+      "sha256": "e58b883e06b1112114ea8614f09b0761534f5b4e08f181972aa489103ec2cefe",
+      "bytes": 3885860
+    },
+    {
+      "company": "Microsoft",
+      "cik": 789019,
+      "entity_name": "MICROSOFT CORP",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+      "path": "CIK0000789019.json",
+      "sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
+      "bytes": 4938072
+    },
+    {
+      "company": "Netflix",
+      "cik": 1065280,
+      "entity_name": "Netflix, Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001065280.json",
+      "path": "CIK0001065280.json",
+      "sha256": "fd31bc147b36495f6912e063188aea71434077236f4e995268620b47fda99e61",
+      "bytes": 3648572
+    },
+    {
+      "company": "Nike",
+      "cik": 320187,
+      "entity_name": "NIKE, Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320187.json",
+      "path": "CIK0000320187.json",
+      "sha256": "d7aeceae21e6649e163d195729849349b27d909ab1a6eb4630a7c0c227acd890",
+      "bytes": 3051424
+    },
+    {
+      "company": "Paypal",
+      "cik": 1633917,
+      "entity_name": "PayPal Holdings, Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001633917.json",
+      "path": "CIK0001633917.json",
+      "sha256": "629b6b2b1214630c1da3bff44fb1edf7187d3f61c97ece88d10982fecf3843e1",
+      "bytes": 3160121
+    },
+    {
+      "company": "Pfizer",
+      "cik": 78003,
+      "entity_name": "PFIZER INC",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000078003.json",
+      "path": "CIK0000078003.json",
+      "sha256": "8f379293683cf844f7305fbf11e15716090a9cfe2a2af9cc0ef35bb4d77c6bce",
+      "bytes": 5107152
+    },
+    {
+      "company": "Ulta Beauty",
+      "cik": 1403568,
+      "entity_name": "ULTA BEAUTY, INC.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001403568.json",
+      "path": "CIK0001403568.json",
+      "sha256": "61331566ead1af34f46eabe3278cb4d986819bf8c6c06c60e41b11e80365c69f",
+      "bytes": 2514554
+    },
+    {
+      "company": "Verizon",
+      "cik": 732712,
+      "entity_name": "Verizon Communications Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000732712.json",
+      "path": "CIK0000732712.json",
+      "sha256": "2c96d7090f7f3461177ad2d2dc84806d057380b1efe87a3129e1de9a845b6422",
+      "bytes": 4406080
+    },
+    {
+      "company": "Walmart",
+      "cik": 104169,
+      "entity_name": "Walmart Inc.",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+      "path": "CIK0000104169.json",
+      "sha256": "49330f98609f70fcef4054edc90bc811398a58c4bf26dc0b218d607967a8dbe4",
+      "bytes": 3771831
     }
   ]
 }

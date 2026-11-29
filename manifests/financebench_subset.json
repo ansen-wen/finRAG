@@ -4,14 +4,41 @@
     "commit": "cc39aeb4afdf33909ee1412188bf89035950c2eb",
     "license": "CC-BY-NC-4.0 (Hugging Face dataset card); the GitHub repository has no license file",
     "paper": "https://arxiv.org/abs/2311.11944",
-    "retrieved": "2026-11-28"
+    "retrieved": "2026-11-29"
   },
   "companies": [
     "3M",
+    "AES Corporation",
+    "AMD",
+    "Activision Blizzard",
+    "Adobe",
+    "Amazon",
+    "Amcor",
     "American Express",
+    "American Water Works",
     "Best Buy",
+    "Block",
+    "Boeing",
+    "CVS Health",
+    "Coca-Cola",
+    "Corning",
+    "Costco",
+    "Foot Locker",
+    "General Mills",
     "JPMorgan",
-    "PepsiCo"
+    "Johnson & Johnson",
+    "Kraft Heinz",
+    "Lockheed Martin",
+    "MGM Resorts",
+    "Microsoft",
+    "Netflix",
+    "Nike",
+    "Paypal",
+    "PepsiCo",
+    "Pfizer",
+    "Ulta Beauty",
+    "Verizon",
+    "Walmart"
   ],
   "metadata_files": [
     {
@@ -29,11 +56,60 @@
   ],
   "questions": [
     {
+      "financebench_id": "financebench_id_00005",
+      "company": "Corning",
+      "doc_name": "CORNING_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00070",
+      "company": "American Water Works",
+      "doc_name": "AMERICANWATERWORKS_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00080",
+      "company": "Paypal",
+      "doc_name": "PAYPAL_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning"
+    },
+    {
       "financebench_id": "financebench_id_00206",
       "company": "JPMorgan",
       "doc_name": "JPMORGAN_2022_10K",
       "question_type": "domain-relevant",
       "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00215",
+      "company": "Verizon",
+      "doc_name": "VERIZON_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning)"
+    },
+    {
+      "financebench_id": "financebench_id_00216",
+      "company": "Verizon",
+      "doc_name": "VERIZON_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00222",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00283",
+      "company": "Pfizer",
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "question_type": "novel-generated",
+      "question_reasoning": null
     },
     {
       "financebench_id": "financebench_id_00288",
@@ -50,6 +126,20 @@
       "question_reasoning": null
     },
     {
+      "financebench_id": "financebench_id_00302",
+      "company": "Pfizer",
+      "doc_name": "PFIZER_2021_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00382",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
       "financebench_id": "financebench_id_00394",
       "company": "JPMorgan",
       "doc_name": "JPMORGAN_2022Q2_10Q",
@@ -57,9 +147,30 @@
       "question_reasoning": null
     },
     {
+      "financebench_id": "financebench_id_00407",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2023Q2_10Q",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00438",
+      "company": "Adobe",
+      "doc_name": "ADOBE_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR information extraction"
+    },
+    {
       "financebench_id": "financebench_id_00460",
       "company": "Best Buy",
       "doc_name": "BESTBUY_2024Q2_10Q",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00464",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
       "question_type": "novel-generated",
       "question_reasoning": null
     },
@@ -71,11 +182,130 @@
       "question_reasoning": "Information extraction"
     },
     {
+      "financebench_id": "financebench_id_00494",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
       "financebench_id": "financebench_id_00499",
       "company": "3M",
       "doc_name": "3M_2022_10K",
       "question_type": "domain-relevant",
       "question_reasoning": "Logical reasoning (based on numerical reasoning)"
+    },
+    {
+      "financebench_id": "financebench_id_00517",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning)"
+    },
+    {
+      "financebench_id": "financebench_id_00521",
+      "company": "Ulta Beauty",
+      "doc_name": "ULTABEAUTY_2023_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_00540",
+      "company": "AES Corporation",
+      "doc_name": "AES_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00552",
+      "company": "Microsoft",
+      "doc_name": "MICROSOFT_2023_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00563",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00566",
+      "company": "Verizon",
+      "doc_name": "VERIZON_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00585",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00591",
+      "company": "Adobe",
+      "doc_name": "ADOBE_2022_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00601",
+      "company": "Ulta Beauty",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00603",
+      "company": "Ulta Beauty",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00605",
+      "company": "Ulta Beauty",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00606",
+      "company": "Ulta Beauty",
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00651",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00669",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_00678",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_00684",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR information extraction"
     },
     {
       "financebench_id": "financebench_id_00685",
@@ -85,11 +315,25 @@
       "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning"
     },
     {
+      "financebench_id": "financebench_id_00702",
+      "company": "Pfizer",
+      "doc_name": "PFIZER_2021_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
       "financebench_id": "financebench_id_00705",
       "company": "PepsiCo",
       "doc_name": "PEPSICO_2023_8K_dated-2023-05-30",
       "question_type": "novel-generated",
       "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00711",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning"
     },
     {
       "financebench_id": "financebench_id_00720",
@@ -106,11 +350,46 @@
       "question_reasoning": "Numerical reasoning OR information extraction"
     },
     {
+      "financebench_id": "financebench_id_00724",
+      "company": "Pfizer",
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
       "financebench_id": "financebench_id_00735",
       "company": "PepsiCo",
       "doc_name": "PEPSICO_2022_10K",
       "question_type": "domain-relevant",
       "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_00746",
+      "company": "Ulta Beauty",
+      "doc_name": "ULTABEAUTY_2023_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_00757",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00790",
+      "company": "CVS Health",
+      "doc_name": "CVSHEALTH_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning)"
+    },
+    {
+      "financebench_id": "financebench_id_00799",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning OR Logical reasoning"
     },
     {
       "financebench_id": "financebench_id_00807",
@@ -120,6 +399,27 @@
       "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Logical reasoning"
     },
     {
+      "financebench_id": "financebench_id_00822",
+      "company": "Foot Locker",
+      "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00839",
+      "company": "Foot Locker",
+      "doc_name": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_00859",
+      "company": "Verizon",
+      "doc_name": "VERIZON_2021_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
       "financebench_id": "financebench_id_00882",
       "company": "PepsiCo",
       "doc_name": "PEPSICO_2023_8K_dated-2023-05-30",
@@ -127,9 +427,30 @@
       "question_reasoning": null
     },
     {
+      "financebench_id": "financebench_id_00917",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning"
+    },
+    {
       "financebench_id": "financebench_id_00941",
       "company": "3M",
       "doc_name": "3M_2023Q2_10Q",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_00956",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Logical reasoning (based on numerical reasoning)"
+    },
+    {
+      "financebench_id": "financebench_id_00995",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
       "question_type": "domain-relevant",
       "question_reasoning": "Information extraction"
     },
@@ -155,11 +476,67 @@
       "question_reasoning": "Information extraction"
     },
     {
+      "financebench_id": "financebench_id_01079",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_01091",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_01107",
+      "company": "CVS Health",
+      "doc_name": "CVSHEALTH_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_01148",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction OR Logical reasoning OR"
+    },
+    {
+      "financebench_id": "financebench_id_01163",
+      "company": "Nike",
+      "doc_name": "NIKE_2023_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_01198",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
       "financebench_id": "financebench_id_01226",
       "company": "3M",
       "doc_name": "3M_2022_10K",
       "question_type": "domain-relevant",
       "question_reasoning": "Logical reasoning (based on numerical reasoning) OR Numerical reasoning OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_01244",
+      "company": "CVS Health",
+      "doc_name": "CVSHEALTH_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_01254",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
     },
     {
       "financebench_id": "financebench_id_01275",
@@ -169,11 +546,39 @@
       "question_reasoning": "Numerical reasoning"
     },
     {
+      "financebench_id": "financebench_id_01279",
+      "company": "AMD",
+      "doc_name": "AMD_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_01290",
+      "company": "Boeing",
+      "doc_name": "BOEING_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction OR Logical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_01319",
+      "company": "AES Corporation",
+      "doc_name": "AES_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Information extraction"
+    },
+    {
       "financebench_id": "financebench_id_01328",
       "company": "PepsiCo",
       "doc_name": "PEPSICO_2022_10K",
       "question_type": "domain-relevant",
       "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_01346",
+      "company": "Corning",
+      "doc_name": "CORNING_2022_10K",
+      "question_type": "domain-relevant",
+      "question_reasoning": "Numerical reasoning"
     },
     {
       "financebench_id": "financebench_id_01351",
@@ -204,6 +609,41 @@
       "question_reasoning": null
     },
     {
+      "financebench_id": "financebench_id_01484",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01487",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01488",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01490",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01491",
+      "company": "Johnson & Johnson",
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
       "financebench_id": "financebench_id_01858",
       "company": "3M",
       "doc_name": "3M_2023Q2_10Q",
@@ -225,6 +665,48 @@
       "question_reasoning": null
     },
     {
+      "financebench_id": "financebench_id_01911",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01912",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01928",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01930",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01935",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2022_8K_dated-2022-07-01",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_01936",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2023Q2_10Q",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
       "financebench_id": "financebench_id_01964",
       "company": "American Express",
       "doc_name": "AMERICANEXPRESS_2022_10K",
@@ -235,6 +717,13 @@
       "financebench_id": "financebench_id_01981",
       "company": "American Express",
       "doc_name": "AMERICANEXPRESS_2022_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_02024",
+      "company": "Verizon",
+      "doc_name": "VERIZON_2021_10K",
       "question_type": "novel-generated",
       "question_reasoning": null
     },
@@ -253,9 +742,37 @@
       "question_reasoning": null
     },
     {
+      "financebench_id": "financebench_id_02416",
+      "company": "Pfizer",
+      "doc_name": "PFIZER_2021_10K",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
+      "financebench_id": "financebench_id_02419",
+      "company": "Pfizer",
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "question_type": "novel-generated",
+      "question_reasoning": null
+    },
+    {
       "financebench_id": "financebench_id_02608",
       "company": "Best Buy",
       "doc_name": "BESTBUY_2017_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_02981",
+      "company": "Corning",
+      "doc_name": "CORNING_2021_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_02987",
+      "company": "Activision Blizzard",
+      "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
       "question_type": "metrics-generated",
       "question_reasoning": "Numerical reasoning"
     },
@@ -267,9 +784,135 @@
       "question_reasoning": "Information extraction"
     },
     {
+      "financebench_id": "financebench_id_03031",
+      "company": "Lockheed Martin",
+      "doc_name": "LOCKHEEDMARTIN_2021_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03069",
+      "company": "AMD",
+      "doc_name": "AMD_2015_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03282",
+      "company": "Netflix",
+      "doc_name": "NETFLIX_2017_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_03471",
+      "company": "General Mills",
+      "doc_name": "GENERALMILLS_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03473",
+      "company": "Coca-Cola",
+      "doc_name": "COCACOLA_2017_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03531",
+      "company": "Nike",
+      "doc_name": "NIKE_2019_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
       "financebench_id": "financebench_id_03620",
       "company": "PepsiCo",
       "doc_name": "PEPSICO_2022_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03718",
+      "company": "Lockheed Martin",
+      "doc_name": "LOCKHEEDMARTIN_2022_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03838",
+      "company": "Block",
+      "doc_name": "BLOCK_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03849",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03856",
+      "company": "Adobe",
+      "doc_name": "ADOBE_2017_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_03882",
+      "company": "Amcor",
+      "doc_name": "AMCOR_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_04080",
+      "company": "Nike",
+      "doc_name": "NIKE_2021_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_04103",
+      "company": "General Mills",
+      "doc_name": "GENERALMILLS_2019_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_04171",
+      "company": "MGM Resorts",
+      "doc_name": "MGMRESORTS_2018_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_04209",
+      "company": "Costco",
+      "doc_name": "COSTCO_2021_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_04254",
+      "company": "American Water Works",
+      "doc_name": "AMERICANWATERWORKS_2021_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_04302",
+      "company": "Nike",
+      "doc_name": "NIKE_2018_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_04412",
+      "company": "Lockheed Martin",
+      "doc_name": "LOCKHEEDMARTIN_2020_10K",
       "question_type": "metrics-generated",
       "question_reasoning": "Numerical reasoning"
     },
@@ -281,9 +924,23 @@
       "question_reasoning": "Information extraction"
     },
     {
+      "financebench_id": "financebench_id_04458",
+      "company": "Netflix",
+      "doc_name": "NETFLIX_2015_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
       "financebench_id": "financebench_id_04481",
       "company": "PepsiCo",
       "doc_name": "PEPSICO_2022_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_04660",
+      "company": "Block",
+      "doc_name": "BLOCK_2016_10K",
       "question_type": "metrics-generated",
       "question_reasoning": "Numerical reasoning"
     },
@@ -295,11 +952,158 @@
       "question_reasoning": "Information extraction"
     },
     {
+      "financebench_id": "financebench_id_04700",
+      "company": "Microsoft",
+      "doc_name": "MICROSOFT_2016_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_04735",
+      "company": "Adobe",
+      "doc_name": "ADOBE_2015_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_04784",
+      "company": "Walmart",
+      "doc_name": "WALMART_2019_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_04854",
+      "company": "General Mills",
+      "doc_name": "GENERALMILLS_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
       "financebench_id": "financebench_id_04980",
       "company": "PepsiCo",
       "doc_name": "PEPSICO_2021_10K",
       "question_type": "metrics-generated",
       "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_05718",
+      "company": "American Water Works",
+      "doc_name": "AMERICANWATERWORKS_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_05915",
+      "company": "CVS Health",
+      "doc_name": "CVSHEALTH_2018_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_06247",
+      "company": "Walmart",
+      "doc_name": "WALMART_2018_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_06272",
+      "company": "Coca-Cola",
+      "doc_name": "COCACOLA_2022_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_06655",
+      "company": "Amazon",
+      "doc_name": "AMAZON_2017_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_06741",
+      "company": "Walmart",
+      "doc_name": "WALMART_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_07507",
+      "company": "Adobe",
+      "doc_name": "ADOBE_2016_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_07661",
+      "company": "Block",
+      "doc_name": "BLOCK_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_07966",
+      "company": "Activision Blizzard",
+      "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_08135",
+      "company": "Amazon",
+      "doc_name": "AMAZON_2017_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_08286",
+      "company": "Amazon",
+      "doc_name": "AMAZON_2019_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_09724",
+      "company": "Coca-Cola",
+      "doc_name": "COCACOLA_2021_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_10130",
+      "company": "Corning",
+      "doc_name": "CORNING_2020_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_10136",
+      "company": "General Mills",
+      "doc_name": "GENERALMILLS_2022_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_10285",
+      "company": "Boeing",
+      "doc_name": "BOEING_2018_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Information extraction"
+    },
+    {
+      "financebench_id": "financebench_id_10420",
+      "company": "AES Corporation",
+      "doc_name": "AES_2022_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
+    },
+    {
+      "financebench_id": "financebench_id_10499",
+      "company": "Kraft Heinz",
+      "doc_name": "KRAFTHEINZ_2019_10K",
+      "question_type": "metrics-generated",
+      "question_reasoning": "Numerical reasoning"
     }
   ],
   "documents": [
@@ -340,6 +1144,186 @@
       "bytes": 5287301
     },
     {
+      "doc_name": "ACTIVISIONBLIZZARD_2019_10K",
+      "company": "Activision Blizzard",
+      "gics_sector": "Communication Services",
+      "doc_type": "10k",
+      "doc_period": 2019,
+      "original_doc_link": "https://investor.activision.com/static-files/32abe798-add2-4770-9c7d-4cd3a840ede2",
+      "path": "pdfs/ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/ACTIVISIONBLIZZARD_2019_10K.pdf",
+      "sha256": "017f1bbc1e37f2945a41fa2b5cf39d822e1e9d435a2c2b9c6b1cc76cd114a2df",
+      "bytes": 1274941
+    },
+    {
+      "doc_name": "ADOBE_2015_10K",
+      "company": "Adobe",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2015,
+      "original_doc_link": "https://www.adobe.com/pdf-page.html?pdfTarget=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NvbnRlbnQvZGFtL2NjL2VuL2ludmVzdG9yLXJlbGF0aW9ucy9wZGZzL0FEQkUtMTBLLUZZMTUtRklOQUwucGRm",
+      "path": "pdfs/ADOBE_2015_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/ADOBE_2015_10K.pdf",
+      "sha256": "f9ddba652f19e20752d98b1b4cedcebcb1a9a6d11dd23ab2e2f00f009a164c24",
+      "bytes": 1457725
+    },
+    {
+      "doc_name": "ADOBE_2016_10K",
+      "company": "Adobe",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2016,
+      "original_doc_link": "https://www.adobe.com/pdf-page.html?pdfTarget=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NvbnRlbnQvZGFtL2NjL2VuL2ludmVzdG9yLXJlbGF0aW9ucy9wZGZzL0FEQkUtMTBLLUZZMTYtRklOQUwucGRm",
+      "path": "pdfs/ADOBE_2016_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/ADOBE_2016_10K.pdf",
+      "sha256": "655153cdaed14d7093e98ff75595bf850a0d2299fa851ccf5b344ebc2d5038ae",
+      "bytes": 4171413
+    },
+    {
+      "doc_name": "ADOBE_2017_10K",
+      "company": "Adobe",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2017,
+      "original_doc_link": "https://www.adobe.com/pdf-page.html?pdfTarget=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NvbnRlbnQvZGFtL2NjL2VuL2ludmVzdG9yLXJlbGF0aW9ucy9wZGZzL0FEQkUtMTBLLUZZMTctRklOQUwucGRm",
+      "path": "pdfs/ADOBE_2017_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/ADOBE_2017_10K.pdf",
+      "sha256": "ace32580369138998de84a0d0e24943766aa8374a17b823fdfae980b9c1458bd",
+      "bytes": 4028448
+    },
+    {
+      "doc_name": "ADOBE_2022_10K",
+      "company": "Adobe",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://www.adobe.com/pdf-page.html?pdfTarget=aHR0cHM6Ly93d3cuYWRvYmUuY29tL2NvbnRlbnQvZGFtL2NjL2VuL2ludmVzdG9yLXJlbGF0aW9ucy9wZGZzL0FEQkUtMTBLLUZZMjItRklOQUwucGRm",
+      "path": "pdfs/ADOBE_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/ADOBE_2022_10K.pdf",
+      "sha256": "ce8c716abac26bfa38ae6b71d703112852c8591a4bb19f7c1177beb1dfc87ad2",
+      "bytes": 620288
+    },
+    {
+      "doc_name": "AES_2022_10K",
+      "company": "AES Corporation",
+      "gics_sector": "Utilities",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000874761/3be55db1-bf7e-407a-8062-6a6b8d9dd2f5.pdf",
+      "path": "pdfs/AES_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AES_2022_10K.pdf",
+      "sha256": "9c5de2227534c4d6bf3d805f635bad5d82eddf8e4183a85a3d1311b48b50291d",
+      "bytes": 4479324
+    },
+    {
+      "doc_name": "AMAZON_2017_10K",
+      "company": "Amazon",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2017,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001018724/02da2a86-7bb9-4bcb-95ae-4ce27ea5e3bc.pdf",
+      "path": "pdfs/AMAZON_2017_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMAZON_2017_10K.pdf",
+      "sha256": "f8af08ff6c4147351ec3a6e5e2c74e104678ce68fb0d6d476b1e43f685c09a3f",
+      "bytes": 627047
+    },
+    {
+      "doc_name": "AMAZON_2019_10K",
+      "company": "Amazon",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2019,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001018724/4d39f579-19d8-4119-b087-ee618abf82d6.pdf",
+      "path": "pdfs/AMAZON_2019_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMAZON_2019_10K.pdf",
+      "sha256": "d7df8c6cf3e351a8d68c7473be4159723d545260a32dbc82a8dd11c254c5584a",
+      "bytes": 619184
+    },
+    {
+      "doc_name": "AMCOR_2020_10K",
+      "company": "Amcor",
+      "gics_sector": "Materials",
+      "doc_type": "10k",
+      "doc_period": 2020,
+      "original_doc_link": "https://portalvhds1fxb0jchzgjph.blob.core.windows.net/press-releases-attachments/1517907/Annual%20report%20%5BSection%2013%20and%2015(d)%2C%20not%20S-K%20Item%20405%5D.pdf",
+      "path": "pdfs/AMCOR_2020_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMCOR_2020_10K.pdf",
+      "sha256": "da158d5c68835374bcc52205663aa7653af1c2a6b31b09ab775c6e02a40da026",
+      "bytes": 8364895
+    },
+    {
+      "doc_name": "AMCOR_2022_8K_dated-2022-07-01",
+      "company": "Amcor",
+      "gics_sector": "Materials",
+      "doc_type": "8k",
+      "doc_period": 2022,
+      "original_doc_link": "https://portalvhds1fxb0jchzgjph.blob.core.windows.net/press-releases-attachments/1517333/Current%20report.pdf",
+      "path": "pdfs/AMCOR_2022_8K_dated-2022-07-01.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMCOR_2022_8K_dated-2022-07-01.pdf",
+      "sha256": "1de32e72c265486469f3b1c7cbfbe064a27055e60f7b43a81439986dda9025ad",
+      "bytes": 147921
+    },
+    {
+      "doc_name": "AMCOR_2023Q2_10Q",
+      "company": "Amcor",
+      "gics_sector": "Materials",
+      "doc_type": "10q",
+      "doc_period": 2023,
+      "original_doc_link": "https://portalvhds1fxb0jchzgjph.blob.core.windows.net/press-releases-attachments/1516809/Quarterly%20report%20%5BSections%2013%20or%2015(d)%5D.pdf",
+      "path": "pdfs/AMCOR_2023Q2_10Q.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMCOR_2023Q2_10Q.pdf",
+      "sha256": "71c39c3f338fc81a99e128e8e871e265818657670a7d29a62c454c905f94524c",
+      "bytes": 455017
+    },
+    {
+      "doc_name": "AMCOR_2023Q4_EARNINGS",
+      "company": "Amcor",
+      "gics_sector": "Materials",
+      "doc_type": "Earnings",
+      "doc_period": 2023,
+      "original_doc_link": "https://assets.ctfassets.net/f7tuyt85vtoa/lkZ2DcdUS4nrhXzLdqCIw/4de2a47a58532c829039cfa972c7ad78/Amcor_FY23_-_Press_Release_FINAL.pdf",
+      "path": "pdfs/AMCOR_2023Q4_EARNINGS.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMCOR_2023Q4_EARNINGS.pdf",
+      "sha256": "d155b7808e78167831648f476b7e3578e2d98645dee30862bbef4ff50fa24bf4",
+      "bytes": 244702
+    },
+    {
+      "doc_name": "AMCOR_2023_10K",
+      "company": "Amcor",
+      "gics_sector": "Materials",
+      "doc_type": "10k",
+      "doc_period": 2023,
+      "original_doc_link": "https://portalvhds1fxb0jchzgjph.blob.core.windows.net/press-releases-attachments/1556025/Annual%20report%20%5BSection%2013%20and%2015(d)%2C%20not%20S-K%20Item%20405%5D.pdf",
+      "path": "pdfs/AMCOR_2023_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMCOR_2023_10K.pdf",
+      "sha256": "84d7a0291a12f4e68352750dccda3754c78eefdf06e0b5462046357a1ed53332",
+      "bytes": 1108309
+    },
+    {
+      "doc_name": "AMD_2015_10K",
+      "company": "AMD",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2015,
+      "original_doc_link": "https://ir.amd.com/sec-filings/filter/annual-filings/content/0000002488-16-000111/0000002488-16-000111.pdf",
+      "path": "pdfs/AMD_2015_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMD_2015_10K.pdf",
+      "sha256": "105fff1c4af84a3d974b0f3fa224122e782aedca60fa3609f2789c80549dd8f6",
+      "bytes": 2474122
+    },
+    {
+      "doc_name": "AMD_2022_10K",
+      "company": "AMD",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://ir.amd.com/sec-filings/content/0000002488-23-000047/0000002488-23-000047.pdf",
+      "path": "pdfs/AMD_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMD_2022_10K.pdf",
+      "sha256": "a3bd74088fae0ad4aa03d04998a1f4c64fd0b3c693841601b0ac49b46cf5c1f4",
+      "bytes": 5122473
+    },
+    {
       "doc_name": "AMERICANEXPRESS_2022_10K",
       "company": "American Express",
       "gics_sector": "Financials",
@@ -350,6 +1334,42 @@
       "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMERICANEXPRESS_2022_10K.pdf",
       "sha256": "d3bbc7ab23d6160e07eab50a359e4d68c40efff9fde3baa168e7c40e06f568e6",
       "bytes": 2436166
+    },
+    {
+      "doc_name": "AMERICANWATERWORKS_2020_10K",
+      "company": "American Water Works",
+      "gics_sector": "Utilities",
+      "doc_type": "10k",
+      "doc_period": 2020,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001410636/088387fd-7250-4370-80a7-dc5a30ea84ed.pdf",
+      "path": "pdfs/AMERICANWATERWORKS_2020_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMERICANWATERWORKS_2020_10K.pdf",
+      "sha256": "6b43f1ed70b67c06483d28f8054270d597bce8507f298af2b1b6d9356d728602",
+      "bytes": 1437123
+    },
+    {
+      "doc_name": "AMERICANWATERWORKS_2021_10K",
+      "company": "American Water Works",
+      "gics_sector": "Utilities",
+      "doc_type": "10k",
+      "doc_period": 2021,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001410636/1228947b-ee48-4079-984b-7741727bbcea.pdf",
+      "path": "pdfs/AMERICANWATERWORKS_2021_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMERICANWATERWORKS_2021_10K.pdf",
+      "sha256": "701528ae6d14a77229468a829ee18f01ed439d5be012d0a915d2683335051029",
+      "bytes": 1975636
+    },
+    {
+      "doc_name": "AMERICANWATERWORKS_2022_10K",
+      "company": "American Water Works",
+      "gics_sector": "Utilities",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001410636/ba508f4d-f3f5-4b6a-beba-e7bef231f5db.pdf",
+      "path": "pdfs/AMERICANWATERWORKS_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/AMERICANWATERWORKS_2022_10K.pdf",
+      "sha256": "aea336531f1f8b10ecee1dd61066aab29794504f1f4a1407c857bd1e20d7da40",
+      "bytes": 2729077
     },
     {
       "doc_name": "BESTBUY_2017_10K",
@@ -400,6 +1420,270 @@
       "bytes": 442386
     },
     {
+      "doc_name": "BLOCK_2016_10K",
+      "company": "Block",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2016,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001512673/1862b88f-4e6b-4251-be45-4833fc0a0126.pdf",
+      "path": "pdfs/BLOCK_2016_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/BLOCK_2016_10K.pdf",
+      "sha256": "5ef866a19b1110dcdbd1b0bc3c513a04e3d05322384c754cf394ad63f9af8191",
+      "bytes": 864350
+    },
+    {
+      "doc_name": "BLOCK_2020_10K",
+      "company": "Block",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2020,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001512673/c7b05bfa-5bb8-43b7-9580-9de362ef1e83.pdf",
+      "path": "pdfs/BLOCK_2020_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/BLOCK_2020_10K.pdf",
+      "sha256": "c19a9fb25db3270e3a908c202855f4a54f000a06bf19a8b284331810228646fe",
+      "bytes": 1159158
+    },
+    {
+      "doc_name": "BOEING_2018_10K",
+      "company": "Boeing",
+      "gics_sector": "Industrials",
+      "doc_type": "10k",
+      "doc_period": 2018,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000012927/fdc164e4-475f-416e-ac75-acd03df4d646.pdf",
+      "path": "pdfs/BOEING_2018_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/BOEING_2018_10K.pdf",
+      "sha256": "6f1ace34b3b01778ad7d92d43ccd2f76513d5159ef48fbc07b510296cf2d07dc",
+      "bytes": 967741
+    },
+    {
+      "doc_name": "BOEING_2022_10K",
+      "company": "Boeing",
+      "gics_sector": "Industrials",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000012927/c93682a4-8b3c-4251-a2ed-97c4e474a214.pdf",
+      "path": "pdfs/BOEING_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/BOEING_2022_10K.pdf",
+      "sha256": "09285ff7ee737d3302977104aa05cc53c9dfb0161f3461a89b583dc38b9f2ab6",
+      "bytes": 1366995
+    },
+    {
+      "doc_name": "COCACOLA_2017_10K",
+      "company": "Coca-Cola",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2017,
+      "original_doc_link": "https://investors.coca-colacompany.com/filings-reports/annual-filings-10-k/content/0000021344-18-000008/0000021344-18-000008.pdf",
+      "path": "pdfs/COCACOLA_2017_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/COCACOLA_2017_10K.pdf",
+      "sha256": "b57c75cf20916904f31c6aa7644d6c110f019adf7c76782c7d0ede7b95c65ac1",
+      "bytes": 1790599
+    },
+    {
+      "doc_name": "COCACOLA_2021_10K",
+      "company": "Coca-Cola",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2021,
+      "original_doc_link": "https://investors.coca-colacompany.com/filings-reports/annual-filings-10-k/content/0000021344-22-000009/0000021344-22-000009.pdf",
+      "path": "pdfs/COCACOLA_2021_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/COCACOLA_2021_10K.pdf",
+      "sha256": "46a7059b9da795cd1ea9862d5b4f82a21e9b72e799351927a11f5cb4c528b592",
+      "bytes": 9762541
+    },
+    {
+      "doc_name": "COCACOLA_2022_10K",
+      "company": "Coca-Cola",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://investors.coca-colacompany.com/filings-reports/all-sec-filings/content/0000021344-23-000011/0000021344-23-000011.pdf",
+      "path": "pdfs/COCACOLA_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/COCACOLA_2022_10K.pdf",
+      "sha256": "9f91bb914d94d014cfca96e1021c932d5476d8b8ac2a933767bac4c438fd7a71",
+      "bytes": 9485744
+    },
+    {
+      "doc_name": "CORNING_2020_10K",
+      "company": "Corning",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2020,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000024741/7cdeac7f-277e-4258-ad8e-4ba0f655f368.pdf",
+      "path": "pdfs/CORNING_2020_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/CORNING_2020_10K.pdf",
+      "sha256": "ef471ab9ff6067f117977df6df8b4b5007066286b733981475ac2ccf48d91e59",
+      "bytes": 1180865
+    },
+    {
+      "doc_name": "CORNING_2021_10K",
+      "company": "Corning",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2021,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000024741/f9519502-38b3-4e0b-94fa-b6a7138812a4.pdf",
+      "path": "pdfs/CORNING_2021_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/CORNING_2021_10K.pdf",
+      "sha256": "8023fac91ad417f996b692c506ee0e097effd091e698275288e4126cb8a2020e",
+      "bytes": 1131912
+    },
+    {
+      "doc_name": "CORNING_2022_10K",
+      "company": "Corning",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000024741/eb24002c-e050-45eb-806a-15264d59131c.pdf",
+      "path": "pdfs/CORNING_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/CORNING_2022_10K.pdf",
+      "sha256": "a63f102f045826b38ad21a606c33710f62932646fd7c0f1852ce411a4397a3ee",
+      "bytes": 1399926
+    },
+    {
+      "doc_name": "COSTCO_2021_10K",
+      "company": "Costco",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2021,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000909832/534964a5-44c9-47b3-b3c0-7620830fad6c.pdf",
+      "path": "pdfs/COSTCO_2021_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/COSTCO_2021_10K.pdf",
+      "sha256": "29e05b3862cf6ffa6cfda34ac82a9fa0fe76b67338c5924da3325c2ee3b08748",
+      "bytes": 765319
+    },
+    {
+      "doc_name": "CVSHEALTH_2018_10K",
+      "company": "CVS Health",
+      "gics_sector": "Health Care",
+      "doc_type": "10k",
+      "doc_period": 2018,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000064803/317e65d9-41c0-4975-b3e1-30f7f2616049.pdf",
+      "path": "pdfs/CVSHEALTH_2018_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/CVSHEALTH_2018_10K.pdf",
+      "sha256": "bdc800e3f52a3e1d7a79c0973af3e94122fa08a76e335ea8305df60a09e1a0dc",
+      "bytes": 1868195
+    },
+    {
+      "doc_name": "CVSHEALTH_2022_10K",
+      "company": "CVS Health",
+      "gics_sector": "Health Care",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000064803/e4b97418-e95e-4391-b2d9-8c604c4950ac.pdf",
+      "path": "pdfs/CVSHEALTH_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/CVSHEALTH_2022_10K.pdf",
+      "sha256": "183c196a41793cd50002ff6b88f8c6d32e4fcb1117ab490a732414e1208cda8f",
+      "bytes": 1898137
+    },
+    {
+      "doc_name": "FOOTLOCKER_2022_8K_dated-2022-05-20",
+      "company": "Foot Locker",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "8k",
+      "doc_period": 2022,
+      "original_doc_link": "https://investors.footlocker-inc.com/static-files/1ad2000b-8d76-4acd-8048-90b6fc17fee1",
+      "path": "pdfs/FOOTLOCKER_2022_8K_dated-2022-05-20.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/FOOTLOCKER_2022_8K_dated-2022-05-20.pdf",
+      "sha256": "865f22331a5943a85e53e38d1753addbeb6c42270853cddd0abc73ab23d150e9",
+      "bytes": 116133
+    },
+    {
+      "doc_name": "FOOTLOCKER_2022_8K_dated_2022-08-19",
+      "company": "Foot Locker",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "8k",
+      "doc_period": 2022,
+      "original_doc_link": "https://investors.footlocker-inc.com/static-files/6120b3ac-d921-4d93-9e7a-c2685e4b74b0",
+      "path": "pdfs/FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/FOOTLOCKER_2022_8K_dated_2022-08-19.pdf",
+      "sha256": "70fd2d5bfc6955424196b372a5273ffbc74d2f0153f291e10e73edc37962a14e",
+      "bytes": 316459
+    },
+    {
+      "doc_name": "GENERALMILLS_2019_10K",
+      "company": "General Mills",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2019,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000040704/0fd13703-8eed-4b60-b46c-b2b3199887dc.pdf",
+      "path": "pdfs/GENERALMILLS_2019_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/GENERALMILLS_2019_10K.pdf",
+      "sha256": "e8120ce31b22136e15c14115cdfbf3ddc548e58f15b6febc350c422a4c12d9db",
+      "bytes": 920782
+    },
+    {
+      "doc_name": "GENERALMILLS_2020_10K",
+      "company": "General Mills",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2020,
+      "original_doc_link": "https://s29.q4cdn.com/993087495/files/doc_downloads/2020/F20_10K_Final_07.01.2020.pdf",
+      "path": "pdfs/GENERALMILLS_2020_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/GENERALMILLS_2020_10K.pdf",
+      "sha256": "626dd53f9b52e5895b7a7073e1c491008769970609c10e2f6cf8247ed85d6fae",
+      "bytes": 2342475
+    },
+    {
+      "doc_name": "GENERALMILLS_2022_10K",
+      "company": "General Mills",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000040704/e031af8c-f4fd-4350-9275-d3dbbec95c8c.pdf",
+      "path": "pdfs/GENERALMILLS_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/GENERALMILLS_2022_10K.pdf",
+      "sha256": "27f2cc507ffc056de3b679d124d51b80bd043ce7b8e867c59e2cdfe1d2ea5de3",
+      "bytes": 1083414
+    },
+    {
+      "doc_name": "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+      "company": "Johnson & Johnson",
+      "gics_sector": "Health Care",
+      "doc_type": "Earnings",
+      "doc_period": 2022,
+      "original_doc_link": "https://johnsonandjohnson.gcs-web.com/static-files/ca8c3ac2-15ab-4f8d-9693-f604d50be358",
+      "path": "pdfs/JOHNSON_JOHNSON_2022Q4_EARNINGS.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/JOHNSON_JOHNSON_2022Q4_EARNINGS.pdf",
+      "sha256": "7ae6bf6f9a998d19e23fd796b58b0f2015085c74712253b78fb90174c12436a7",
+      "bytes": 729392
+    },
+    {
+      "doc_name": "JOHNSON_JOHNSON_2022_10K",
+      "company": "Johnson & Johnson",
+      "gics_sector": "Health Care",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://johnsonandjohnson.gcs-web.com/static-files/9b012500-471a-4df9-93fc-6cee2b420678",
+      "path": "pdfs/JOHNSON_JOHNSON_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/JOHNSON_JOHNSON_2022_10K.pdf",
+      "sha256": "dba7d6cc97734abd6dcbc1a6a34f82b5d228e60d0a1a32425a90404fd4d3e290",
+      "bytes": 1941368
+    },
+    {
+      "doc_name": "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+      "company": "Johnson & Johnson",
+      "gics_sector": "Health Care",
+      "doc_type": "Earnings",
+      "doc_period": 2023,
+      "original_doc_link": "https://johnsonandjohnson.gcs-web.com/static-files/6626623f-0619-46dc-b7b6-57568124c517",
+      "path": "pdfs/JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/JOHNSON_JOHNSON_2023Q2_EARNINGS.pdf",
+      "sha256": "db1f3419d309440e644dc3cdfbb74758e67734dd181e5dbabc7479d0ab92d026",
+      "bytes": 1212840
+    },
+    {
+      "doc_name": "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+      "company": "Johnson & Johnson",
+      "gics_sector": "Health Care",
+      "doc_type": "8k",
+      "doc_period": 2023,
+      "original_doc_link": "https://johnsonandjohnson.gcs-web.com/static-files/fa9ff302-f93d-450a-a73a-2ac9fb67d2ee",
+      "path": "pdfs/JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/JOHNSON_JOHNSON_2023_8K_dated-2023-08-30.pdf",
+      "sha256": "0601a4b9f15e4400ced1b2ccb81c309cb66844fbac6b975a76dc490501bea95a",
+      "bytes": 455282
+    },
+    {
       "doc_name": "JPMORGAN_2021Q1_10Q",
       "company": "JPMorgan",
       "gics_sector": "Financials",
@@ -446,6 +1730,222 @@
       "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/JPMORGAN_2023Q2_10Q.pdf",
       "sha256": "eef2d9c1fdb5dc82be48166487a9e451c8544aec932a01fb06309ea7cd7122f5",
       "bytes": 2573600
+    },
+    {
+      "doc_name": "KRAFTHEINZ_2019_10K",
+      "company": "Kraft Heinz",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2019,
+      "original_doc_link": "https://ir.kraftheinzcompany.com/static-files/2d2e9a1f-a7bc-4c07-9e5e-77aa60be8f86",
+      "path": "pdfs/KRAFTHEINZ_2019_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/KRAFTHEINZ_2019_10K.pdf",
+      "sha256": "df1340e7b002e5f412d4c9073292d0f48a2988fd347d5a4f44d017b9680fbae2",
+      "bytes": 1531923
+    },
+    {
+      "doc_name": "LOCKHEEDMARTIN_2020_10K",
+      "company": "Lockheed Martin",
+      "gics_sector": "Industrials",
+      "doc_type": "10k",
+      "doc_period": 2020,
+      "original_doc_link": "https://investors.lockheedmartin.com/static-files/51bf9a09-5811-4f36-a5e4-fccaf8bfffea",
+      "path": "pdfs/LOCKHEEDMARTIN_2020_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/LOCKHEEDMARTIN_2020_10K.pdf",
+      "sha256": "1e68051a649270779fc5cb68806612a28d7d81288ed75dd37aa1858717bf55a0",
+      "bytes": 1372193
+    },
+    {
+      "doc_name": "LOCKHEEDMARTIN_2021_10K",
+      "company": "Lockheed Martin",
+      "gics_sector": "Industrials",
+      "doc_type": "10k",
+      "doc_period": 2021,
+      "original_doc_link": "https://investors.lockheedmartin.com/static-files/9ea385e3-f89c-471a-a720-4dcda1279cec",
+      "path": "pdfs/LOCKHEEDMARTIN_2021_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/LOCKHEEDMARTIN_2021_10K.pdf",
+      "sha256": "d2486265fedea887bcc621f0b2dbb9670e66fe05203e1378b8e650c9564732fb",
+      "bytes": 1347017
+    },
+    {
+      "doc_name": "LOCKHEEDMARTIN_2022_10K",
+      "company": "Lockheed Martin",
+      "gics_sector": "Industrials",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://investors.lockheedmartin.com/static-files/3e78cba6-f0c4-48d0-b931-fc6137744c87",
+      "path": "pdfs/LOCKHEEDMARTIN_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/LOCKHEEDMARTIN_2022_10K.pdf",
+      "sha256": "9a2317300d0f1e2623ba291fe9ec38fc779c1d1ad989dcfe6f862b77435c6923",
+      "bytes": 1398312
+    },
+    {
+      "doc_name": "MGMRESORTS_2018_10K",
+      "company": "MGM Resorts",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2018,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000789570/d1b055df-9e21-4013-a311-67c98e2eb16a.pdf",
+      "path": "pdfs/MGMRESORTS_2018_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/MGMRESORTS_2018_10K.pdf",
+      "sha256": "1b540737f91716aaa23b062499e6cab9c51d258e151f37eb8c65646bb588a0da",
+      "bytes": 1421540
+    },
+    {
+      "doc_name": "MGMRESORTS_2020_10K",
+      "company": "MGM Resorts",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2020,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000789570/03692647-6ccc-4177-8ce9-13ac35692254.pdf",
+      "path": "pdfs/MGMRESORTS_2020_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/MGMRESORTS_2020_10K.pdf",
+      "sha256": "98a9a55baf838309d16a730fd63efbcd146be1911b61abb3658b1774f360b099",
+      "bytes": 1383002
+    },
+    {
+      "doc_name": "MGMRESORTS_2022Q4_EARNINGS",
+      "company": "MGM Resorts",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "Earnings",
+      "doc_period": 2022,
+      "original_doc_link": "https://s22.q4cdn.com/513010314/files/doc_financials/2022/q4/r/MGM-Resorts-Exhibit-99.1.pdf",
+      "path": "pdfs/MGMRESORTS_2022Q4_EARNINGS.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/MGMRESORTS_2022Q4_EARNINGS.pdf",
+      "sha256": "fe9126b17c3656e50d53741b13cb5fb233d4adaf922e4d84072b1d5e564fbfbd",
+      "bytes": 737922
+    },
+    {
+      "doc_name": "MGMRESORTS_2022_10K",
+      "company": "MGM Resorts",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000789570/5e924681-e9c4-4bfb-95db-ef7c484303e7.pdf",
+      "path": "pdfs/MGMRESORTS_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/MGMRESORTS_2022_10K.pdf",
+      "sha256": "130b96c1309c97aaedcabee2fa5d5421e54491e618273bd33c3b1aeddad323ec",
+      "bytes": 1755866
+    },
+    {
+      "doc_name": "MGMRESORTS_2023Q2_10Q",
+      "company": "MGM Resorts",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10q",
+      "doc_period": 2023,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000789570/e20e899f-c320-44ee-b5f9-c219e4585f49.pdf",
+      "path": "pdfs/MGMRESORTS_2023Q2_10Q.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/MGMRESORTS_2023Q2_10Q.pdf",
+      "sha256": "09c02fd40073570ae0826d707674154a9cd55a895e94096a82fcf0a4447ea64d",
+      "bytes": 661891
+    },
+    {
+      "doc_name": "MICROSOFT_2016_10K",
+      "company": "Microsoft",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2016,
+      "original_doc_link": "https://microsoft.gcs-web.com/static-files/a779c4f1-d788-4890-83fb-633d198efe7e",
+      "path": "pdfs/MICROSOFT_2016_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/MICROSOFT_2016_10K.pdf",
+      "sha256": "f3555bd5ea1802770cc8f2a7ca766392e16fe6504f18688db681d852029404dc",
+      "bytes": 838415
+    },
+    {
+      "doc_name": "MICROSOFT_2023_10K",
+      "company": "Microsoft",
+      "gics_sector": "Information Technology",
+      "doc_type": "10k",
+      "doc_period": 2023,
+      "original_doc_link": "https://microsoft.gcs-web.com/static-files/e2931fdb-9823-4130-b2a8-f6b8db0b15a9",
+      "path": "pdfs/MICROSOFT_2023_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/MICROSOFT_2023_10K.pdf",
+      "sha256": "e534af371c824aab19b8d01f8bc0e9d1e0a3fb418a33119c5224a53d20a0d37b",
+      "bytes": 726155
+    },
+    {
+      "doc_name": "NETFLIX_2015_10K",
+      "company": "Netflix",
+      "gics_sector": "Communication Services",
+      "doc_type": "10k",
+      "doc_period": 2015,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001065280/7c37ae9c-ace5-4ad5-ab02-6b5e82c5ff8f.pdf",
+      "path": "pdfs/NETFLIX_2015_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/NETFLIX_2015_10K.pdf",
+      "sha256": "b22ca874ef08f383bd0b1071677d44f4a242af668f855f00dc9c6d4ac94148e2",
+      "bytes": 578489
+    },
+    {
+      "doc_name": "NETFLIX_2017_10K",
+      "company": "Netflix",
+      "gics_sector": "Communication Services",
+      "doc_type": "10k",
+      "doc_period": 2017,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001065280/105c44c4-a362-4ed5-b606-78f512ff277c.pdf",
+      "path": "pdfs/NETFLIX_2017_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/NETFLIX_2017_10K.pdf",
+      "sha256": "981a69bba010dd1709c74ccec9ca26c61635c02a4f22b76345d26021e88077d6",
+      "bytes": 651011
+    },
+    {
+      "doc_name": "NIKE_2018_10K",
+      "company": "Nike",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2018,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320187/3489b854-fa60-41a7-b8c3-8dc6b67534c0.pdf",
+      "path": "pdfs/NIKE_2018_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/NIKE_2018_10K.pdf",
+      "sha256": "31de66f1e37cabf1785e0ffa66955bf003bf2a9dcf3f4ebe93732d063b7b6ebe",
+      "bytes": 962221
+    },
+    {
+      "doc_name": "NIKE_2019_10K",
+      "company": "Nike",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2019,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320187/76b92d86-75b3-4fa9-a754-e83395d63a46.pdf",
+      "path": "pdfs/NIKE_2019_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/NIKE_2019_10K.pdf",
+      "sha256": "7dbdf1bcbf37dd6d6e694ce95bcb23cd6943d08cc9cd1e5ee9832ed8f7eebdc6",
+      "bytes": 909932
+    },
+    {
+      "doc_name": "NIKE_2021_10K",
+      "company": "Nike",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2021,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000320187/702c5a98-3399-4049-aa9b-a159dd44826c.pdf",
+      "path": "pdfs/NIKE_2021_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/NIKE_2021_10K.pdf",
+      "sha256": "73b54e5e0b1b0b33e51ac314f6d9a9db0bcc286269feb24a3445a5f1ff0f7789",
+      "bytes": 877882
+    },
+    {
+      "doc_name": "NIKE_2023_10K",
+      "company": "Nike",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2023,
+      "original_doc_link": "https://s1.q4cdn.com/806093406/files/doc_downloads/2023/414759-1-_5_Nike-NPS-Combo_Form-10-K_WR.pdf",
+      "path": "pdfs/NIKE_2023_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/NIKE_2023_10K.pdf",
+      "sha256": "51f5a0fc6ede20de4f5cfdeae8791a57bdd65c95db2ceb263eb120696ff90172",
+      "bytes": 3463188
+    },
+    {
+      "doc_name": "PAYPAL_2022_10K",
+      "company": "Paypal",
+      "gics_sector": "Financials",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001633917/b562e712-8266-493c-8ae8-e28f93404d2f.pdf",
+      "path": "pdfs/PAYPAL_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/PAYPAL_2022_10K.pdf",
+      "sha256": "0c1dd6cd170261c6bd778de382a211a56a3bb1e009a429246370c97fa0defab3",
+      "bytes": 4371232
     },
     {
       "doc_name": "PEPSICO_2021_10K",
@@ -506,6 +2006,114 @@
       "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/PEPSICO_2023_8K_dated-2023-05-30.pdf",
       "sha256": "8e8f99f270b065e105636f54b2684f4c4170b3fc80845ae2f393bf66f3291d2c",
       "bytes": 1460889
+    },
+    {
+      "doc_name": "PFIZER_2021_10K",
+      "company": "Pfizer",
+      "gics_sector": "Health Care",
+      "doc_type": "10k",
+      "doc_period": 2021,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000078003/fa35a206-5bac-4a7a-9571-1e194b4436b5.pdf",
+      "path": "pdfs/PFIZER_2021_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/PFIZER_2021_10K.pdf",
+      "sha256": "ff3307d5f633c5dbe59a976f5ff5e086af04ba5a5135f2b6411c89538a22a665",
+      "bytes": 1171782
+    },
+    {
+      "doc_name": "Pfizer_2023Q2_10Q",
+      "company": "Pfizer",
+      "gics_sector": "Health Care",
+      "doc_type": "10q",
+      "doc_period": 2023,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000078003/c7518e4a-3aaf-4987-ae85-27460d0f526c.pdf",
+      "path": "pdfs/Pfizer_2023Q2_10Q.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/Pfizer_2023Q2_10Q.pdf",
+      "sha256": "bf6c059a1dd71bd56581c94bce650bd85b56de2f4d0a25b45f05804a8bd6684d",
+      "bytes": 743533
+    },
+    {
+      "doc_name": "ULTABEAUTY_2023Q4_EARNINGS",
+      "company": "Ulta Beauty",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "Earnings",
+      "doc_period": 2023,
+      "original_doc_link": "https://d1io3yog0oux5.cloudfront.net/_237c8bef5f763d3c6c3a0d12f008caba/ulta/news/2023-03-09_Ulta_Beauty_Announces_Fourth_Quarter_Fiscal_2022_164.pdf",
+      "path": "pdfs/ULTABEAUTY_2023Q4_EARNINGS.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/ULTABEAUTY_2023Q4_EARNINGS.pdf",
+      "sha256": "c7df6210a627042e231c9579982648a43f3ff8b630b4020540330c2a85e0d781",
+      "bytes": 99758
+    },
+    {
+      "doc_name": "ULTABEAUTY_2023_10K",
+      "company": "Ulta Beauty",
+      "gics_sector": "Consumer Discretionary",
+      "doc_type": "10k",
+      "doc_period": 2023,
+      "original_doc_link": "https://www.ulta.com/investor/sec-filings/annual-reports/content/0001558370-23-004581/0001558370-23-004581.pdf",
+      "path": "pdfs/ULTABEAUTY_2023_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/ULTABEAUTY_2023_10K.pdf",
+      "sha256": "cdf2ebcfbc2eb9ecf880126d38b186cac1f683dae5bcb50cad15176bfc449ff4",
+      "bytes": 4954215
+    },
+    {
+      "doc_name": "VERIZON_2021_10K",
+      "company": "Verizon",
+      "gics_sector": "Communication Services",
+      "doc_type": "10k",
+      "doc_period": 2021,
+      "original_doc_link": "https://www.verizon.com/about/sites/default/files/2021-Annual-Report-on-Form-10-K.pdf",
+      "path": "pdfs/VERIZON_2021_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/VERIZON_2021_10K.pdf",
+      "sha256": "f7fcb508f920e3df9a07bc858a6d9f0d3cd1e976a46efe72375c9ffb983822ac",
+      "bytes": 2098068
+    },
+    {
+      "doc_name": "VERIZON_2022_10K",
+      "company": "Verizon",
+      "gics_sector": "Communication Services",
+      "doc_type": "10k",
+      "doc_period": 2022,
+      "original_doc_link": "https://www.verizon.com/about/sites/default/files/2022-Annual-Report-on-Form-10K.pdf",
+      "path": "pdfs/VERIZON_2022_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/VERIZON_2022_10K.pdf",
+      "sha256": "403d7346e8a059472863d1789527f16e5127a61c2f6c4429012e6227f27576d7",
+      "bytes": 2315268
+    },
+    {
+      "doc_name": "WALMART_2018_10K",
+      "company": "Walmart",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2018,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000104169/a25e7acb-aa07-49f3-8c0c-0c69e5a8d372.pdf",
+      "path": "pdfs/WALMART_2018_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/WALMART_2018_10K.pdf",
+      "sha256": "661512df698c895a4a5ab3d4ab879fd8ffc8f17a9038e27bcb208401982b6c15",
+      "bytes": 1599075
+    },
+    {
+      "doc_name": "WALMART_2019_10K",
+      "company": "Walmart",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2019,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000104169/b23b2787-eb44-4e0b-82bd-fca01f140a3e.pdf",
+      "path": "pdfs/WALMART_2019_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/WALMART_2019_10K.pdf",
+      "sha256": "f1d1b052c2b68c5d68e3575de7069dc47914f03abb02771d2629b10bf7d9e377",
+      "bytes": 7211754
+    },
+    {
+      "doc_name": "WALMART_2020_10K",
+      "company": "Walmart",
+      "gics_sector": "Consumer Staples",
+      "doc_type": "10k",
+      "doc_period": 2020,
+      "original_doc_link": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0000104169/af5415d9-0e07-4ba1-a6cc-bb3058a7f4e8.pdf",
+      "path": "pdfs/WALMART_2020_10K.pdf",
+      "url": "https://raw.githubusercontent.com/patronus-ai/financebench/cc39aeb4afdf33909ee1412188bf89035950c2eb/pdfs/WALMART_2020_10K.pdf",
+      "sha256": "0f9e2ebc9432caef54fe932ec91ccc6fea3eac89f370073462ae002eabb71a34",
+      "bytes": 1132390
     }
   ]
 }

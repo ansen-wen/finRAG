@@ -44,3 +44,4 @@ and that the vector dimension in the schema, the config, and an accepted ADR agr
 | [0011](0011-answer-evaluation.md) | End-to-end answer evaluation: automatic measures, model judge and human review | accepted | 2026-11-28 |
 | [0012](0012-azure-openai-agent-model.md) | Agent model on Azure OpenAI (gpt-6-luna, Responses API) beside the AMD backend | accepted | 2026-11-28 |
 | [0013](0013-qwen3-answer-evaluation.md) | Answer evaluation with Qwen3-Embedding-0.6B on a separate database branch | accepted | 2026-11-28 |
+| [0014](0014-full-financebench-evaluation.md) | Full FinanceBench open sample (150 questions) and a single review protocol | accepted | 2026-11-29 |
