@@ -25,6 +25,7 @@ written to an audit table.
 | Retrieval evaluation (`scripts/evaluate_retrieval.py`) | Baseline on 39 questions (2026-11-28); agent uses `vector` ([ADR 0009](docs/adr/0009-agent-retrieval-mode.md)) |
 | XBRL facts (`scripts/sec_facts.py`) | 84 10-K filings and 1,213 current-period facts loaded into `development` (2026-11-28); 5 of 5 checks against FinanceBench answers pass; a second load skips all filings |
 | Answer evaluation (`scripts/evaluate_answers.py`) | 39 questions in three configurations on `azure:gpt-6-luna` (2026-11-28); agent setting: accuracy 0.821 after human review of 11 doubtful verdicts; a second model judge agrees on 28 of 30 ([ADR 0011](docs/adr/0011-answer-evaluation.md), [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)) |
+| Answer evaluation with Qwen3-Embedding-0.6B (`scripts/load_embeddings.py`, `EMBED_MODEL`) | Separate Neon branch with 1024-dimension vectors; `both` run twice per model; accuracy after human review 0.846 mean (bge) and 0.885 mean (Qwen3), within the difference between two runs; `pdf_only` 0.897 (bge) and 0.846 (Qwen3); production model unchanged ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md)) |
 | Embedding comparison (`scripts/evaluate_embeddings.py`) | Offline comparison of 9 embedding models on the 39-question subset (2026-11-28); best `parsed` MRR Qwen3-Embedding-0.6B 0.408 vs bge-small 0.276 (n = 39); production model unchanged |
 
 ## Setup
@@ -221,8 +222,10 @@ Design decisions are recorded in `docs/adr/`.
 
 - `get_fact` uses fixed, parameterized queries. The model never writes SQL.
 - If a concept is not found, `get_fact` returns the concepts that exist, so the model can correct its request.
-- The vector size is 384. If you change the embedding model, change `vector(384)` in
-  `sql/schema.sql` and `EMBED_DIM` in `src/finrag/config.py` together.
+- The vector size is 384. If you adopt another embedding model, change `vector(384)` in
+  `sql/schema.sql` and add its size to `EMBED_MODEL_DIMS` in `src/finrag/config.py`
+  together. Experiments with another size use a separate database branch
+  ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md)).
 - `EMBED_BACKEND=hash` is a word-hashing function for offline tests only.
 
 ## Next steps

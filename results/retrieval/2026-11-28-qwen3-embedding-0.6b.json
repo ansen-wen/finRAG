@@ -1,0 +1,2045 @@
+{
+  "date_utc": "2026-11-28",
+  "questions": 39,
+  "k": 20,
+  "embedding_model": "Qwen/Qwen3-Embedding-0.6B",
+  "pipeline_versions": [
+    "pypdfium2 5.15.2; chunks 350/50; BAAI/bge-small-en-v1.5",
+    "sec companyfacts current-period v1; concepts 35aeb0967159"
+  ],
+  "page_rule": "FinanceBench evidence_page_num + 1 = chunks.page",
+  "scopes": {
+    "corpus": "No filter. Uses only the question text; available at question time.",
+    "parsed": "Company and year read from the question text; available at question time.",
+    "oracle": "FinanceBench company and evidence-document year. Uses labels; NOT available at question time. Upper bound only; not a basis for design decisions."
+  },
+  "summary": {
+    "corpus": {
+      "vector": {
+        "pages": {
+          "all": {
+            "n": 39,
+            "recall@1": 0.2564,
+            "recall@3": 0.3846,
+            "recall@5": 0.4872,
+            "recall@10": 0.6154,
+            "recall@20": 0.8205,
+            "mrr": 0.3705
+          },
+          "domain-relevant": {
+            "n": 16,
+            "recall@1": 0.1875,
+            "recall@3": 0.25,
+            "recall@5": 0.25,
+            "recall@10": 0.375,
+            "recall@20": 0.6875,
+            "mrr": 0.2576
+          },
+          "metrics-generated": {
+            "n": 7,
+            "recall@1": 0.2857,
+            "recall@3": 0.5714,
+            "recall@5": 0.7143,
+            "recall@10": 0.8571,
+            "recall@20": 1.0,
+            "mrr": 0.4929
+          },
+          "novel-generated": {
+            "n": 16,
+            "recall@1": 0.3125,
+            "recall@3": 0.4375,
+            "recall@5": 0.625,
+            "recall@10": 0.75,
+            "recall@20": 0.875,
+            "mrr": 0.4299
+          }
+        },
+        "documents": {
+          "n": 39,
+          "recall@1": 0.8718,
+          "recall@3": 0.8974,
+          "recall@5": 0.9744,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9081
+        }
+      }
+    },
+    "oracle": {
+      "vector": {
+        "pages": {
+          "all": {
+            "n": 39,
+            "recall@1": 0.2821,
+            "recall@3": 0.4615,
+            "recall@5": 0.5385,
+            "recall@10": 0.6923,
+            "recall@20": 0.8462,
+            "mrr": 0.4149
+          },
+          "domain-relevant": {
+            "n": 16,
+            "recall@1": 0.1875,
+            "recall@3": 0.25,
+            "recall@5": 0.3125,
+            "recall@10": 0.4375,
+            "recall@20": 0.75,
+            "mrr": 0.273
+          },
+          "metrics-generated": {
+            "n": 7,
+            "recall@1": 0.2857,
+            "recall@3": 0.7143,
+            "recall@5": 0.8571,
+            "recall@10": 0.8571,
+            "recall@20": 1.0,
+            "mrr": 0.5405
+          },
+          "novel-generated": {
+            "n": 16,
+            "recall@1": 0.375,
+            "recall@3": 0.5625,
+            "recall@5": 0.625,
+            "recall@10": 0.875,
+            "recall@20": 0.875,
+            "mrr": 0.5019
+          }
+        },
+        "documents": {
+          "n": 39,
+          "recall@1": 0.9744,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9829
+        }
+      }
+    },
+    "parsed": {
+      "vector": {
+        "pages": {
+          "all": {
+            "n": 39,
+            "recall@1": 0.2821,
+            "recall@3": 0.4615,
+            "recall@5": 0.5385,
+            "recall@10": 0.641,
+            "recall@20": 0.8462,
+            "mrr": 0.4078
+          },
+          "domain-relevant": {
+            "n": 16,
+            "recall@1": 0.1875,
+            "recall@3": 0.25,
+            "recall@5": 0.3125,
+            "recall@10": 0.375,
+            "recall@20": 0.75,
+            "mrr": 0.2717
+          },
+          "metrics-generated": {
+            "n": 7,
+            "recall@1": 0.2857,
+            "recall@3": 0.7143,
+            "recall@5": 0.8571,
+            "recall@10": 0.8571,
+            "recall@20": 1.0,
+            "mrr": 0.5405
+          },
+          "novel-generated": {
+            "n": 16,
+            "recall@1": 0.375,
+            "recall@3": 0.5625,
+            "recall@5": 0.625,
+            "recall@10": 0.8125,
+            "recall@20": 0.875,
+            "mrr": 0.4858
+          }
+        },
+        "documents": {
+          "n": 39,
+          "recall@1": 0.9231,
+          "recall@3": 0.9487,
+          "recall@5": 0.9744,
+          "recall@10": 1.0,
+          "recall@20": 1.0,
+          "mrr": 0.9466
+        }
+      }
+    }
+  },
+  "records": [
+    {
+      "financebench_id": "financebench_id_00206",
+      "company": "JPMorgan",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 6,
+      "top5": [
+        "JPMORGAN_2022Q2_10Q p2",
+        "JPMORGAN_2022Q2_10Q p93",
+        "JPMORGAN_2023Q2_10Q p2",
+        "JPMORGAN_2021Q1_10Q p84",
+        "JPMORGAN_2021Q1_10Q p2"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00206",
+      "company": "JPMorgan",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 6,
+      "top5": [
+        "JPMORGAN_2022Q2_10Q p2",
+        "JPMORGAN_2022Q2_10Q p93",
+        "JPMORGAN_2023Q2_10Q p2",
+        "JPMORGAN_2021Q1_10Q p84",
+        "JPMORGAN_2021Q1_10Q p2"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00206",
+      "company": "JPMorgan",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 3,
+      "top5": [
+        "JPMORGAN_2022Q2_10Q p2",
+        "JPMORGAN_2022Q2_10Q p93",
+        "JPMORGAN_2022_10K p54",
+        "JPMORGAN_2022_10K p29",
+        "JPMORGAN_2022_10K p60"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00288",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 19,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p21",
+        "BESTBUY_2024Q2_10Q p6",
+        "BESTBUY_2023_10K p29",
+        "3M_2022_10K p52",
+        "JPMORGAN_2023Q2_10Q p19"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00288",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 19,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p21",
+        "BESTBUY_2024Q2_10Q p6",
+        "BESTBUY_2023_10K p29",
+        "3M_2022_10K p52",
+        "JPMORGAN_2023Q2_10Q p19"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00288",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 7,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p21",
+        "BESTBUY_2024Q2_10Q p6",
+        "BESTBUY_2024Q2_10Q p6",
+        "BESTBUY_2024Q2_10Q p22",
+        "BESTBUY_2024Q2_10Q p7"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00299",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 7,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2021Q1_10Q p3",
+        "JPMORGAN_2021Q1_10Q p79",
+        "JPMORGAN_2021Q1_10Q p5",
+        "JPMORGAN_2021Q1_10Q p30",
+        "JPMORGAN_2021Q1_10Q p9"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00299",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 7,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2021Q1_10Q p3",
+        "JPMORGAN_2021Q1_10Q p79",
+        "JPMORGAN_2021Q1_10Q p5",
+        "JPMORGAN_2021Q1_10Q p30",
+        "JPMORGAN_2021Q1_10Q p9"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00299",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 7,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2021Q1_10Q p3",
+        "JPMORGAN_2021Q1_10Q p79",
+        "JPMORGAN_2021Q1_10Q p5",
+        "JPMORGAN_2021Q1_10Q p30",
+        "JPMORGAN_2021Q1_10Q p9"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00394",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 4,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2022Q2_10Q p3",
+        "JPMORGAN_2022Q2_10Q p5",
+        "JPMORGAN_2023Q2_10Q p5",
+        "JPMORGAN_2022Q2_10Q p21",
+        "JPMORGAN_2022Q2_10Q p10"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00394",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 3,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2022Q2_10Q p3",
+        "JPMORGAN_2022Q2_10Q p5",
+        "JPMORGAN_2022Q2_10Q p21",
+        "JPMORGAN_2022Q2_10Q p10",
+        "JPMORGAN_2022Q2_10Q p4"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00394",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 3,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2022Q2_10Q p3",
+        "JPMORGAN_2022Q2_10Q p5",
+        "JPMORGAN_2022Q2_10Q p21",
+        "JPMORGAN_2022Q2_10Q p10",
+        "JPMORGAN_2022Q2_10Q p4"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00460",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p19",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2023_10K p26",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p15"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00460",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p19",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2023_10K p26",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p15"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00460",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p19",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p15",
+        "BESTBUY_2024Q2_10Q p8"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00476",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p1",
+        "AMERICANEXPRESS_2022_10K p162",
+        "AMERICANEXPRESS_2022_10K p252",
+        "AMERICANEXPRESS_2022_10K p254",
+        "AMERICANEXPRESS_2022_10K p252"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00476",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p1",
+        "AMERICANEXPRESS_2022_10K p162",
+        "AMERICANEXPRESS_2022_10K p252",
+        "AMERICANEXPRESS_2022_10K p254",
+        "AMERICANEXPRESS_2022_10K p252"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00476",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p1",
+        "AMERICANEXPRESS_2022_10K p162",
+        "AMERICANEXPRESS_2022_10K p252",
+        "AMERICANEXPRESS_2022_10K p254",
+        "AMERICANEXPRESS_2022_10K p252"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00499",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p34",
+        "3M_2022_10K p48",
+        "3M_2022_10K p39",
+        "3M_2022_10K p21",
+        "3M_2022_10K p27"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00499",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p34",
+        "3M_2022_10K p48",
+        "3M_2022_10K p39",
+        "3M_2022_10K p21",
+        "3M_2022_10K p27"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00499",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p34",
+        "3M_2022_10K p48",
+        "3M_2022_10K p39",
+        "3M_2022_10K p21",
+        "3M_2022_10K p27"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00685",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 4,
+      "top5": [
+        "BESTBUY_2017_10K p31",
+        "BESTBUY_2017_10K p91",
+        "BESTBUY_2019_10K p30",
+        "BESTBUY_2023_10K p32",
+        "BESTBUY_2017_10K p56"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00685",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 4,
+      "top5": [
+        "BESTBUY_2017_10K p31",
+        "BESTBUY_2017_10K p91",
+        "BESTBUY_2019_10K p30",
+        "BESTBUY_2023_10K p32",
+        "BESTBUY_2017_10K p56"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00685",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2023_10K p32",
+        "BESTBUY_2023_10K p26",
+        "BESTBUY_2023_10K p32",
+        "BESTBUY_2023_10K p27",
+        "BESTBUY_2023_10K p23"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00705",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p81",
+        "PEPSICO_2023_8K_dated-2023-05-30 p102"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00705",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p81",
+        "PEPSICO_2023_8K_dated-2023-05-30 p102"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00705",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p81",
+        "PEPSICO_2023_8K_dated-2023-05-30 p102"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00720",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 17,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p44",
+        "AMERICANEXPRESS_2022_10K p50",
+        "AMERICANEXPRESS_2022_10K p47",
+        "AMERICANEXPRESS_2022_10K p45",
+        "AMERICANEXPRESS_2022_10K p92"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00720",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 17,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p44",
+        "AMERICANEXPRESS_2022_10K p50",
+        "AMERICANEXPRESS_2022_10K p47",
+        "AMERICANEXPRESS_2022_10K p45",
+        "AMERICANEXPRESS_2022_10K p92"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00720",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 17,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p44",
+        "AMERICANEXPRESS_2022_10K p50",
+        "AMERICANEXPRESS_2022_10K p47",
+        "AMERICANEXPRESS_2022_10K p45",
+        "AMERICANEXPRESS_2022_10K p92"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00723",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p64",
+        "AMERICANEXPRESS_2022_10K p89",
+        "AMERICANEXPRESS_2022_10K p253",
+        "AMERICANEXPRESS_2022_10K p45",
+        "AMERICANEXPRESS_2022_10K p49"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00723",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p64",
+        "AMERICANEXPRESS_2022_10K p89",
+        "AMERICANEXPRESS_2022_10K p253",
+        "AMERICANEXPRESS_2022_10K p45",
+        "AMERICANEXPRESS_2022_10K p49"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00723",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p64",
+        "AMERICANEXPRESS_2022_10K p89",
+        "AMERICANEXPRESS_2022_10K p253",
+        "AMERICANEXPRESS_2022_10K p45",
+        "AMERICANEXPRESS_2022_10K p49"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00735",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 2,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p16",
+        "PEPSICO_2022_10K p82",
+        "PEPSICO_2022_10K p25",
+        "PEPSICO_2022_10K p82",
+        "PEPSICO_2022_10K p3"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00735",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 2,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p16",
+        "PEPSICO_2022_10K p82",
+        "PEPSICO_2022_10K p25",
+        "PEPSICO_2022_10K p82",
+        "PEPSICO_2022_10K p3"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00735",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p82",
+        "PEPSICO_2022_10K p25",
+        "PEPSICO_2022_10K p82",
+        "PEPSICO_2022_10K p3",
+        "PEPSICO_2022_10K p32"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00807",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p71",
+        "3M_2023Q2_10Q p2",
+        "3M_2023Q2_10Q p54",
+        "3M_2023Q2_10Q p73",
+        "3M_2023Q2_10Q p70"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00807",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 17,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p71",
+        "3M_2023Q2_10Q p2",
+        "3M_2023Q2_10Q p54",
+        "3M_2023Q2_10Q p73",
+        "3M_2023Q2_10Q p70"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00807",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 17,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p71",
+        "3M_2023Q2_10Q p2",
+        "3M_2023Q2_10Q p54",
+        "3M_2023Q2_10Q p73",
+        "3M_2023Q2_10Q p70"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00882",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p5"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00882",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p5"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00882",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p2",
+        "PEPSICO_2023_8K_dated-2023-05-30 p5"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00941",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p1",
+        "3M_2022_10K p1",
+        "3M_2023Q2_10Q p1",
+        "3M_2018_10K p1",
+        "3M_2023Q2_10Q p73"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00941",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p1",
+        "3M_2023Q2_10Q p1",
+        "3M_2023Q2_10Q p73",
+        "3M_2023Q2_10Q p70",
+        "3M_2023Q2_10Q p73"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_00941",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p1",
+        "3M_2023Q2_10Q p1",
+        "3M_2023Q2_10Q p73",
+        "3M_2023Q2_10Q p70",
+        "3M_2023Q2_10Q p73"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01009",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 10,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p32",
+        "PEPSICO_2022_10K p482",
+        "PEPSICO_2022_10K p490",
+        "PEPSICO_2022_10K p491",
+        "PEPSICO_2021_10K p536"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01009",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 7,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p32",
+        "PEPSICO_2022_10K p482",
+        "PEPSICO_2022_10K p490",
+        "PEPSICO_2022_10K p491",
+        "PEPSICO_2022_10K p489"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01009",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 7,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p32",
+        "PEPSICO_2022_10K p482",
+        "PEPSICO_2022_10K p490",
+        "PEPSICO_2022_10K p491",
+        "PEPSICO_2022_10K p489"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01028",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 14,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p253",
+        "AMERICANEXPRESS_2022_10K p254",
+        "AMERICANEXPRESS_2022_10K p5",
+        "AMERICANEXPRESS_2022_10K p40",
+        "AMERICANEXPRESS_2022_10K p252"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01028",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 14,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p253",
+        "AMERICANEXPRESS_2022_10K p254",
+        "AMERICANEXPRESS_2022_10K p5",
+        "AMERICANEXPRESS_2022_10K p40",
+        "AMERICANEXPRESS_2022_10K p252"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01028",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 14,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p253",
+        "AMERICANEXPRESS_2022_10K p254",
+        "AMERICANEXPRESS_2022_10K p5",
+        "AMERICANEXPRESS_2022_10K p40",
+        "AMERICANEXPRESS_2022_10K p252"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01077",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 11,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2023_10K p44",
+        "BESTBUY_2023_10K p26",
+        "BESTBUY_2023_10K p4",
+        "BESTBUY_2019_10K p4",
+        "BESTBUY_2023_10K p20"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01077",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 11,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2023_10K p44",
+        "BESTBUY_2023_10K p26",
+        "BESTBUY_2023_10K p4",
+        "BESTBUY_2019_10K p4",
+        "BESTBUY_2023_10K p20"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01077",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 9,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2023_10K p44",
+        "BESTBUY_2023_10K p26",
+        "BESTBUY_2023_10K p4",
+        "BESTBUY_2023_10K p20",
+        "BESTBUY_2023_10K p44"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01226",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 14,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p20",
+        "3M_2022_10K p21",
+        "3M_2022_10K p24",
+        "3M_2022_10K p48",
+        "3M_2022_10K p19"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01226",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 12,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p20",
+        "3M_2022_10K p21",
+        "3M_2022_10K p24",
+        "3M_2022_10K p48",
+        "3M_2022_10K p19"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01226",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 12,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p20",
+        "3M_2022_10K p21",
+        "3M_2022_10K p24",
+        "3M_2022_10K p48",
+        "3M_2022_10K p19"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01275",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2023_10K p42",
+        "BESTBUY_2023_10K p29",
+        "BESTBUY_2023_10K p36",
+        "BESTBUY_2023_10K p44",
+        "BESTBUY_2023_10K p30"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01275",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2023_10K p42",
+        "BESTBUY_2023_10K p29",
+        "BESTBUY_2023_10K p36",
+        "BESTBUY_2023_10K p44",
+        "BESTBUY_2023_10K p30"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01275",
+      "company": "Best Buy",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2023_10K p42",
+        "BESTBUY_2023_10K p29",
+        "BESTBUY_2023_10K p36",
+        "BESTBUY_2023_10K p44",
+        "BESTBUY_2023_10K p30"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01328",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 16,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p79",
+        "PEPSICO_2022_10K p64",
+        "PEPSICO_2022_10K p48",
+        "PEPSICO_2022_10K p42",
+        "AMERICANEXPRESS_2022_10K p145"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01328",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 11,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p79",
+        "PEPSICO_2022_10K p64",
+        "PEPSICO_2022_10K p48",
+        "PEPSICO_2022_10K p42",
+        "PEPSICO_2022_10K p63"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01328",
+      "company": "PepsiCo",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 11,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p79",
+        "PEPSICO_2022_10K p64",
+        "PEPSICO_2022_10K p48",
+        "PEPSICO_2022_10K p42",
+        "PEPSICO_2022_10K p63"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01351",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 6,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p146",
+        "AMERICANEXPRESS_2022_10K p49",
+        "JPMORGAN_2022_10K p272",
+        "3M_2022_10K p73",
+        "AMERICANEXPRESS_2022_10K p146"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01351",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 4,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p146",
+        "AMERICANEXPRESS_2022_10K p49",
+        "AMERICANEXPRESS_2022_10K p146",
+        "AMERICANEXPRESS_2022_10K p44",
+        "AMERICANEXPRESS_2022_10K p150"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01351",
+      "company": "American Express",
+      "question_type": "domain-relevant",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 4,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p146",
+        "AMERICANEXPRESS_2022_10K p49",
+        "AMERICANEXPRESS_2022_10K p146",
+        "AMERICANEXPRESS_2022_10K p44",
+        "AMERICANEXPRESS_2022_10K p150"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01474",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p16",
+        "PEPSICO_2023Q1_EARNINGS p2",
+        "PEPSICO_2023Q1_EARNINGS p3"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01474",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p16",
+        "PEPSICO_2023Q1_EARNINGS p2",
+        "PEPSICO_2023Q1_EARNINGS p3"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01474",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p16",
+        "PEPSICO_2023Q1_EARNINGS p2",
+        "PEPSICO_2023Q1_EARNINGS p3"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01476",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p3",
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p15",
+        "PEPSICO_2023Q1_EARNINGS p2"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01476",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p3",
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p15",
+        "PEPSICO_2023Q1_EARNINGS p2"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01476",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p3",
+        "PEPSICO_2023Q1_EARNINGS p1",
+        "PEPSICO_2023Q1_EARNINGS p15",
+        "PEPSICO_2023Q1_EARNINGS p2"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01482",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-05 p4",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2022_10K p495"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01482",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-05 p4",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2023_8K_dated-2023-05-30 p18"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01482",
+      "company": "PepsiCo",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2023_8K_dated-2023-05-05 p4",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2023_8K_dated-2023-05-05 p3",
+        "PEPSICO_2023_8K_dated-2023-05-30 p18"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01858",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 3,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p73",
+        "3M_2022_10K p41",
+        "3M_2023Q2_10Q p62",
+        "3M_2018_10K p14",
+        "3M_2018_10K p48"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01858",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 3,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p73",
+        "3M_2022_10K p41",
+        "3M_2023Q2_10Q p62",
+        "3M_2018_10K p14",
+        "3M_2018_10K p48"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01858",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2023Q2_10Q p73",
+        "3M_2023Q2_10Q p62",
+        "3M_2023Q2_10Q p14",
+        "3M_2023Q2_10Q p7",
+        "3M_2023Q2_10Q p54"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01865",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p21",
+        "3M_2022_10K p27",
+        "3M_2022_10K p19",
+        "3M_2023Q2_10Q p54",
+        "3M_2022_10K p33"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01865",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p21",
+        "3M_2022_10K p27",
+        "3M_2022_10K p19",
+        "3M_2022_10K p33",
+        "3M_2022_10K p20"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01865",
+      "company": "3M",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2022_10K p21",
+        "3M_2022_10K p27",
+        "3M_2022_10K p19",
+        "3M_2022_10K p33",
+        "3M_2022_10K p20"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01902",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 20,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p19",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p14",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2023_10K p27"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01902",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 9,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p19",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p14",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p13"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01902",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 9,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2024Q2_10Q p19",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p14",
+        "BESTBUY_2024Q2_10Q p17",
+        "BESTBUY_2024Q2_10Q p13"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01964",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 5,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p170",
+        "AMERICANEXPRESS_2022_10K p139",
+        "AMERICANEXPRESS_2022_10K p170",
+        "AMERICANEXPRESS_2022_10K p127",
+        "AMERICANEXPRESS_2022_10K p98"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01964",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 5,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p170",
+        "AMERICANEXPRESS_2022_10K p139",
+        "AMERICANEXPRESS_2022_10K p170",
+        "AMERICANEXPRESS_2022_10K p127",
+        "AMERICANEXPRESS_2022_10K p98"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01964",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 5,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p170",
+        "AMERICANEXPRESS_2022_10K p139",
+        "AMERICANEXPRESS_2022_10K p170",
+        "AMERICANEXPRESS_2022_10K p127",
+        "AMERICANEXPRESS_2022_10K p98"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01981",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 10,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p49",
+        "AMERICANEXPRESS_2022_10K p29",
+        "AMERICANEXPRESS_2022_10K p127",
+        "AMERICANEXPRESS_2022_10K p59",
+        "AMERICANEXPRESS_2022_10K p127"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01981",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 10,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p49",
+        "AMERICANEXPRESS_2022_10K p29",
+        "AMERICANEXPRESS_2022_10K p127",
+        "AMERICANEXPRESS_2022_10K p59",
+        "AMERICANEXPRESS_2022_10K p127"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_01981",
+      "company": "American Express",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 10,
+      "doc_rank": 1,
+      "top5": [
+        "AMERICANEXPRESS_2022_10K p49",
+        "AMERICANEXPRESS_2022_10K p29",
+        "AMERICANEXPRESS_2022_10K p127",
+        "AMERICANEXPRESS_2022_10K p59",
+        "AMERICANEXPRESS_2022_10K p127"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02049",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 4,
+      "doc_rank": 4,
+      "top5": [
+        "JPMORGAN_2022Q2_10Q p76",
+        "JPMORGAN_2021Q1_10Q p68",
+        "JPMORGAN_2021Q1_10Q p67",
+        "JPMORGAN_2023Q2_10Q p85",
+        "JPMORGAN_2023Q2_10Q p4"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02049",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2023Q2_10Q p85",
+        "JPMORGAN_2023Q2_10Q p4",
+        "JPMORGAN_2023Q2_10Q p84",
+        "JPMORGAN_2023Q2_10Q p85",
+        "JPMORGAN_2023Q2_10Q p86"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02049",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2023Q2_10Q p85",
+        "JPMORGAN_2023Q2_10Q p4",
+        "JPMORGAN_2023Q2_10Q p84",
+        "JPMORGAN_2023Q2_10Q p85",
+        "JPMORGAN_2023Q2_10Q p86"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02119",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2021Q1_10Q p147",
+        "JPMORGAN_2021Q1_10Q p31",
+        "JPMORGAN_2021Q1_10Q p1",
+        "JPMORGAN_2022_10K p79",
+        "JPMORGAN_2021Q1_10Q p5"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02119",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2021Q1_10Q p147",
+        "JPMORGAN_2021Q1_10Q p31",
+        "JPMORGAN_2021Q1_10Q p1",
+        "JPMORGAN_2021Q1_10Q p5",
+        "JPMORGAN_2021Q1_10Q p3"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02119",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": null,
+      "doc_rank": 1,
+      "top5": [
+        "JPMORGAN_2021Q1_10Q p147",
+        "JPMORGAN_2021Q1_10Q p31",
+        "JPMORGAN_2021Q1_10Q p1",
+        "JPMORGAN_2021Q1_10Q p5",
+        "JPMORGAN_2021Q1_10Q p3"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02608",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 5,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2017_10K p31",
+        "BESTBUY_2017_10K p25",
+        "BESTBUY_2017_10K p91",
+        "BESTBUY_2017_10K p26",
+        "BESTBUY_2017_10K p56"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02608",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 5,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2017_10K p31",
+        "BESTBUY_2017_10K p25",
+        "BESTBUY_2017_10K p91",
+        "BESTBUY_2017_10K p26",
+        "BESTBUY_2017_10K p56"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_02608",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 5,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2017_10K p31",
+        "BESTBUY_2017_10K p25",
+        "BESTBUY_2017_10K p91",
+        "BESTBUY_2017_10K p26",
+        "BESTBUY_2017_10K p56"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_03029",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2018_10K p26",
+        "3M_2018_10K p60",
+        "3M_2022_10K p39",
+        "3M_2018_10K p56",
+        "3M_2018_10K p39"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_03029",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2018_10K p26",
+        "3M_2018_10K p60",
+        "3M_2018_10K p56",
+        "3M_2018_10K p39",
+        "3M_2018_10K p47"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_03029",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2018_10K p26",
+        "3M_2018_10K p60",
+        "3M_2018_10K p56",
+        "3M_2018_10K p39",
+        "3M_2018_10K p47"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_03620",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p64",
+        "PEPSICO_2022_10K p63",
+        "PEPSICO_2023Q1_EARNINGS p12",
+        "PEPSICO_2022_10K p62",
+        "PEPSICO_2023Q1_EARNINGS p6"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_03620",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p64",
+        "PEPSICO_2022_10K p63",
+        "PEPSICO_2022_10K p62",
+        "PEPSICO_2022_10K p42",
+        "PEPSICO_2022_10K p49"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_03620",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p64",
+        "PEPSICO_2022_10K p63",
+        "PEPSICO_2022_10K p62",
+        "PEPSICO_2022_10K p42",
+        "PEPSICO_2022_10K p49"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04417",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2019_10K p52",
+        "BESTBUY_2019_10K p26",
+        "BESTBUY_2019_10K p52",
+        "BESTBUY_2019_10K p50",
+        "BESTBUY_2019_10K p25"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04417",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2019_10K p52",
+        "BESTBUY_2019_10K p26",
+        "BESTBUY_2019_10K p52",
+        "BESTBUY_2019_10K p50",
+        "BESTBUY_2019_10K p25"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04417",
+      "company": "Best Buy",
+      "question_type": "metrics-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 1,
+      "doc_rank": 1,
+      "top5": [
+        "BESTBUY_2019_10K p52",
+        "BESTBUY_2019_10K p26",
+        "BESTBUY_2019_10K p52",
+        "BESTBUY_2019_10K p50",
+        "BESTBUY_2019_10K p25"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04481",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 6,
+      "doc_rank": 4,
+      "top5": [
+        "PEPSICO_2023Q1_EARNINGS p12",
+        "PEPSICO_2023Q1_EARNINGS p15",
+        "PEPSICO_2023Q1_EARNINGS p13",
+        "PEPSICO_2022_10K p63",
+        "PEPSICO_2023Q1_EARNINGS p13"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04481",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p63",
+        "PEPSICO_2022_10K p62",
+        "PEPSICO_2022_10K p64",
+        "PEPSICO_2022_10K p49",
+        "PEPSICO_2022_10K p40"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04481",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2022_10K p63",
+        "PEPSICO_2022_10K p62",
+        "PEPSICO_2022_10K p64",
+        "PEPSICO_2022_10K p49",
+        "PEPSICO_2022_10K p40"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04672",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 12,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2018_10K p60",
+        "3M_2018_10K p127",
+        "3M_2018_10K p14",
+        "3M_2018_10K p56",
+        "3M_2018_10K p16"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04672",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 12,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2018_10K p60",
+        "3M_2018_10K p127",
+        "3M_2018_10K p14",
+        "3M_2018_10K p56",
+        "3M_2018_10K p16"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04672",
+      "company": "3M",
+      "question_type": "metrics-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 12,
+      "doc_rank": 1,
+      "top5": [
+        "3M_2018_10K p60",
+        "3M_2018_10K p127",
+        "3M_2018_10K p14",
+        "3M_2018_10K p56",
+        "3M_2018_10K p16"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04980",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "corpus",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2021_10K p52",
+        "PEPSICO_2021_10K p63",
+        "PEPSICO_2021_10K p52",
+        "PEPSICO_2021_10K p41",
+        "PEPSICO_2021_10K p61"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04980",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "parsed",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2021_10K p52",
+        "PEPSICO_2021_10K p63",
+        "PEPSICO_2021_10K p52",
+        "PEPSICO_2021_10K p41",
+        "PEPSICO_2021_10K p61"
+      ]
+    },
+    {
+      "financebench_id": "financebench_id_04980",
+      "company": "PepsiCo",
+      "question_type": "metrics-generated",
+      "scope": "oracle",
+      "mode": "vector",
+      "page_rank": 2,
+      "doc_rank": 1,
+      "top5": [
+        "PEPSICO_2021_10K p52",
+        "PEPSICO_2021_10K p63",
+        "PEPSICO_2021_10K p52",
+        "PEPSICO_2021_10K p41",
+        "PEPSICO_2021_10K p61"
+      ]
+    }
+  ]
+}

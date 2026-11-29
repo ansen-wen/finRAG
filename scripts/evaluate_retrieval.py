@@ -23,9 +23,13 @@ from psycopg.rows import DictRow
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from finrag.config import database_url, describe_database  # noqa: E402
+from finrag.config import (  # noqa: E402
+    EMBED_MODEL,  # noqa: E402
+    database_url,
+    describe_database,
+)
 from finrag.db import connect  # noqa: E402
-from finrag.embed import EMBED_MODEL, embed_query  # noqa: E402
+from finrag.embed import embed_query  # noqa: E402
 from finrag.evaluation import (  # noqa: E402
     KS,
     SCOPE_DESCRIPTIONS,

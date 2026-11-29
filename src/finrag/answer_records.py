@@ -148,8 +148,13 @@ def new_run_data(
     amd_temperature: float,
     started: str,
     before_usd: float | None,
+    embedding_model: str | None = None,
+    database: str | None = None,
 ) -> dict[str, Any]:
-    """Build the initial result structure for a new evaluation run."""
+    """Build the initial result structure for a new evaluation run.
+
+    embedding_model and database record which retrieval setup produced the answers.
+    """
     temperature: dict[str, float] | str = (
         {"agent": amd_temperature, "judge": amd_temperature}
         if provider_of(model) == "amd"
@@ -164,6 +169,8 @@ def new_run_data(
             "temperature": temperature,
             "started": started,
             "label_use": LABEL_USE,
+            **({"embedding_model": embedding_model} if embedding_model else {}),
+            **({"database": database} if database else {}),
         },
         "used_today_usd": {"before": before_usd},
         "records": [],

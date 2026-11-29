@@ -7,7 +7,14 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-EMBED_DIM = 384  # must match vector(384) in sql/schema.sql
+# Embedding model (ADR 0013). The default and sql/schema.sql use BAAI/bge-small-en-v1.5 with
+# vector(384). A model with another dimension needs its own database branch (see
+# scripts/load_embeddings.py); the schema file changes only when a new default is adopted.
+EMBED_MODEL = os.environ.get("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+EMBED_MODEL_DIMS = {"BAAI/bge-small-en-v1.5": 384, "Qwen/Qwen3-Embedding-0.6B": 1024}
+if EMBED_MODEL not in EMBED_MODEL_DIMS:
+    raise ValueError(f"Unknown EMBED_MODEL {EMBED_MODEL!r}; known: {sorted(EMBED_MODEL_DIMS)}")
+EMBED_DIM = EMBED_MODEL_DIMS[EMBED_MODEL]
 EMBED_BACKEND = os.environ.get("EMBED_BACKEND", "fastembed")  # "hash" is for offline tests only
 # Model providers (ADR 0012). The model name carries the provider as a prefix:
 #   azure:<deployment>  OpenAI Responses API of an Azure OpenAI resource (default)
