@@ -66,6 +66,9 @@ A change is done only when `make check` passes.
   committed), open it for the user, and ask for review only on answers where the judges
   disagree or a rule requires it. Record each human verdict in the result file with a note
   of how it was entered. The assistant never fills in a verdict on its own.
+- A human verdict judges the answer against the question. When the reference answer is
+  wrong or narrower than the question, record the question in
+  `manifests/financebench_disputed_answers.json` (id, category, reason; no question text).
 
 ## Code standards
 Enforced by `make check`:

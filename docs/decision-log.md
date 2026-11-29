@@ -34,3 +34,9 @@ Add new entries at the bottom. Do not edit old entries; add a new entry that rep
 | 2026-11-28 | `both` is run twice per embedding model; model differences are compared with the difference between two runs | One run of 39 questions varies by up to 0.08 in accuracy | feat/qwen-answer-eval |
 | 2026-11-28 | Second judge for this comparison: `gemini-4-neon-medium`; human verdicts only where the two judges disagree, entered through a local HTML page | The project owner chose the model; a page reads more easily than a CSV sheet | feat/qwen-answer-eval |
 | 2026-11-28 | The limit of 8 tool rounds is not changed after one error on 00735 | A setting changed after seeing results must be disclosed; step 7 decides | feat/qwen-answer-eval |
+| 2026-11-29 | Delete the Neon branch `embed-qwen` | Free storage for the 150-question corpus; the project owner asked for it | feat/full-150-questions |
+| 2026-11-29 | Company aliases must not be ordinary English words; "Block" is matched case-sensitively (`CASE_SENSITIVE_ALIASES`) | "cost" in a Nike question matched Costco | feat/full-150-questions |
+| 2026-11-29 | Second `pdf_only` run dropped; `both` twice, `pdf_only` and `facts_only` once | The project owner chose to save time; variation is taken from `both` | feat/full-150-questions |
+| 2026-11-29 | Second judge and human review for `pdf_only` only | Structured facts gave no gain; the project owner chose to review one configuration | feat/full-150-questions |
+| 2026-11-29 | Human verdicts follow the question when the reference answer is wrong or narrower; such questions are listed in `manifests/financebench_disputed_answers.json` | The first judge follows the reference answer and marked 15 correct answers down | feat/full-150-questions |
+| 2026-11-29 | The limit of 8 tool rounds stays | Reached in 2 of 450 answers | feat/full-150-questions |

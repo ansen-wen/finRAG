@@ -20,13 +20,14 @@ written to an audit table.
 | Embedding model (fastembed) | Tested on macOS with Python 3.12 (2026-11-27) |
 | Neon database | Tested: `check_setup.py` 9 of 9 checks, `pytest` 25 passed (2026-11-27) |
 | Neon environments | Tested: `check_setup.py` 9 of 9 on `development`, `pytest` 32 passed with database tests on `test` (2026-11-27) |
-| FinanceBench subset | Manifest for 5 companies, 39 questions, 17 PDFs; files verified by SHA-256 |
+| FinanceBench corpus | Manifest for all 32 companies, 150 questions, 84 PDFs; files verified by SHA-256 ([ADR 0014](docs/adr/0014-full-financebench-evaluation.md)) |
 | PDF ingestion (`scripts/ingest.py`) | 17 filings loaded into `development` (2026-11-27): 8,717 chunks; all 39 evidence pages of the subset have chunks; a second run skips all 17 |
 | Retrieval evaluation (`scripts/evaluate_retrieval.py`) | Baseline on 39 questions (2026-11-28); agent uses `vector` ([ADR 0009](docs/adr/0009-agent-retrieval-mode.md)) |
 | XBRL facts (`scripts/sec_facts.py`) | 84 10-K filings and 1,213 current-period facts loaded into `development` (2026-11-28); 5 of 5 checks against FinanceBench answers pass; a second load skips all filings |
 | Answer evaluation (`scripts/evaluate_answers.py`) | 39 questions in three configurations on `azure:gpt-6-luna` (2026-11-28); agent setting: accuracy 0.821 after human review of 11 doubtful verdicts; a second model judge agrees on 28 of 30 ([ADR 0011](docs/adr/0011-answer-evaluation.md), [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)) |
 | Answer evaluation with Qwen3-Embedding-0.6B (`scripts/load_embeddings.py`, `EMBED_MODEL`) | Separate Neon branch with 1024-dimension vectors; `both` run twice per model; accuracy after human review 0.846 mean (bge) and 0.885 mean (Qwen3), within the difference between two runs; `pdf_only` 0.897 (bge) and 0.846 (Qwen3); production model unchanged ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md)) |
 | Embedding comparison (`scripts/evaluate_embeddings.py`) | Offline comparison of 9 embedding models on the 39-question subset (2026-11-28); best `parsed` MRR Qwen3-Embedding-0.6B 0.408 vs bge-small 0.276 (n = 39); production model unchanged |
+| 150-question evaluation | 84 filings (33,236 chunks) and 7,473 XBRL facts for 32 companies in `development` (2026-11-29); retrieval `parsed`/`vector` R@5 0.473, R@20 0.720; `pdf_only` accuracy 0.873 after human review of all 18 judge disagreements (judge only 0.793); `both` 0.813 and 0.787 judge only, no gain over `pdf_only`; 12 disputed reference answers listed ([ADR 0014](docs/adr/0014-full-financebench-evaluation.md)) |
 
 ## Setup
 
@@ -88,11 +89,14 @@ PYTHONPATH=src python -m finrag.agent "What was SampleCo revenue in 2099?"
 
 ## Data
 
-The evaluation corpus is a subset of the FinanceBench open sample
+The evaluation corpus is the FinanceBench open sample (150 questions, 84 documents, 32 companies)
 ([patronus-ai/financebench](https://github.com/patronus-ai/financebench); paper:
 [arXiv 2311.11944](https://arxiv.org/abs/2311.11944)). The Hugging Face dataset card states
 the license CC-BY-NC-4.0, so the data is used here for non-commercial purposes only.
-See [ADR 0006](docs/adr/0006-financebench-subset.md).
+See [ADR 0006](docs/adr/0006-financebench-subset.md) and
+[ADR 0014](docs/adr/0014-full-financebench-evaluation.md). Reference answers that the human
+review found wrong or narrower than the question are listed in
+`manifests/financebench_disputed_answers.json`.
 
 `manifests/financebench_subset.json` lists the files at a pinned commit with their SHA-256.
 Question text and PDFs are not committed. To download them to `data/financebench/`:
@@ -125,13 +129,8 @@ earlier years are dropped. The fiscal year comes from the period end date, becau
 us-gaap tags (`finrag.sec_facts.CONCEPTS`). `manifests/sec_companyfacts.json` records the
 snapshot (date and SHA-256); `fetch --refresh` takes a new one.
 
-| Company | Questions | Documents |
-|---|---|---|
-| American Express | 7 | 1 |
-| JPMorgan | 5 | 4 |
-| PepsiCo | 11 | 5 |
-| 3M | 8 | 3 |
-| Best Buy | 8 | 4 |
+The first evaluations (steps 2 to 6) used five companies: American Express, JPMorgan,
+PepsiCo, 3M and Best Buy (39 questions, 17 documents).
 
 ## Results
 
