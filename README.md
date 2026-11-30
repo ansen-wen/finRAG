@@ -1,5 +1,12 @@
 # Finance RAG: document search and structured facts in one PostgreSQL database
 
+[![CI](https://github.com/jianhong-wen/finRAG/actions/workflows/ci.yml/badge.svg)](https://github.com/jianhong-wen/finRAG/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![PostgreSQL 16 + pgvector](https://img.shields.io/badge/PostgreSQL_16-pgvector-4169E1?logo=postgresql&logoColor=white)](sql/schema.sql)
+[![FinanceBench 150q](https://img.shields.io/badge/FinanceBench_150q-90.0%25_acc-16a34a)](docs/demo/index.html)
+[![Checks](https://img.shields.io/badge/checks-ruff%20%7C%20mypy_--strict-0f172a)](pyproject.toml)
+[![Data License: CC-BY-NC-4.0](https://img.shields.io/badge/data_license-CC--BY--NC--4.0-lightgrey)](#sample-limitations-disclosed-settings-and-license)
+
 This project answers questions about company filings. It combines two kinds of retrieval:
 
 - **Document search** over filing text: keyword search and vector search, merged with
@@ -9,6 +16,20 @@ This project answers questions about company filings. It combines two kinds of r
 Both kinds of data live in one PostgreSQL database, so a document chunk and a number can be
 linked through the same `filing_id`. A model chooses which tool to call. Every tool call is
 written to an audit table.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Ingest["PDFs (pypdfium2) + SEC XBRL"] --> DB[("Neon PostgreSQL + pgvector<br/>filings · chunks · facts · audit_log · review_queue")]
+    DB <-->|"finrag_app RLS + principal_scope"| Access["Two-Layer RBAC<br/>(admin / analyst / restricted)"]
+    Query["User Question"] --> Pre["Pre-Flight Guardrails<br/>(injection / advice refusal)"]
+    Pre -->|allowed| Agent["Agent Loop (search_filings + get_fact)<br/>+ opt-in v2-m3-int8 rerank"]
+    Agent <--> Access
+    Agent --> Post["Post-Gen Guardrails<br/>(empty-evidence / ungrounded ratio)"]
+    Post -->|pass| Out["Grounded Answer + Citations"]
+    Post -->|flagged| Queue["Human Review Queue<br/>(CLI + HTML sheet)"]
+```
 
 ## Status
 
@@ -21,16 +42,14 @@ written to an audit table.
 | Neon database | Tested: `check_setup.py` 9 of 9 checks, `pytest` 25 passed (2026-11-27) |
 | Neon environments | Tested: `check_setup.py` 9 of 9 on `development`, `pytest` 32 passed with database tests on `test` (2026-11-27) |
 | FinanceBench corpus | Manifest for all 32 companies, 150 questions, 84 PDFs; files verified by SHA-256 ([ADR 0014](docs/adr/0014-full-financebench-evaluation.md)) |
-| PDF ingestion (`scripts/ingest.py`) | 17 filings loaded into `development` (2026-11-27): 8,717 chunks; all 39 evidence pages of the subset have chunks; a second run skips all 17 |
-| Retrieval evaluation (`scripts/evaluate_retrieval.py`) | Baseline on 39 questions (2026-11-28); agent uses `vector` ([ADR 0009](docs/adr/0009-agent-retrieval-mode.md)) |
-| XBRL facts (`scripts/sec_facts.py`) | 84 10-K filings and 1,213 current-period facts loaded into `development` (2026-11-28); 5 of 5 checks against FinanceBench answers pass; a second load skips all filings |
-| Answer evaluation (`scripts/evaluate_answers.py`) | 39 questions in three configurations on `azure:gpt-6-luna` (2026-11-28); agent setting: accuracy 0.821 after human review of 11 doubtful verdicts; a second model judge agrees on 28 of 30 ([ADR 0011](docs/adr/0011-answer-evaluation.md), [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)) |
-| Answer evaluation with Qwen3-Embedding-0.6B (`scripts/load_embeddings.py`, `EMBED_MODEL`) | Separate Neon branch with 1024-dimension vectors; `both` run twice per model; accuracy after human review 0.846 mean (bge) and 0.885 mean (Qwen3), within the difference between two runs; `pdf_only` 0.897 (bge) and 0.846 (Qwen3); production model unchanged ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md)) |
-| Embedding comparison (`scripts/evaluate_embeddings.py`) | Offline comparison of 9 embedding models on the 39-question subset (2026-11-28); best `parsed` MRR Qwen3-Embedding-0.6B 0.408 vs bge-small 0.276 (n = 39); production model unchanged |
-| 150-question evaluation | 84 filings (33,236 chunks) and 7,473 XBRL facts for 32 companies in `development` (2026-11-29); retrieval `parsed`/`vector` R@5 0.473, R@20 0.720; `pdf_only` accuracy 0.873 after human review of all 18 judge disagreements (judge only 0.793); `both` 0.813 and 0.787 judge only, no gain over `pdf_only`; 12 disputed reference answers listed ([ADR 0014](docs/adr/0014-full-financebench-evaluation.md)) |
-| Cross-encoder reranking (`src/finrag/rerank.py`, `scripts/evaluate_rerank.py`) | 150-question `parsed` retrieval compared 3 CPU models (2026-11-29): `BAAI/bge-reranker-v2-m3-int8` R@5 0.473 → 0.593, R@20 0.720 → 0.833 (12.7 s/q CPU); `pdf_only` accuracy 0.900 vs 0.873 after human review of 16 disagreements (diff +0.027, within run-to-run variation; median 9.3 s → 23.4 s); opt-in via `RERANK_MODEL` ([ADR 0015](docs/adr/0015-cross-encoder-reranking.md)); 13 disputed reference answers listed |
-| Contextual retrieval pilot (`src/finrag/contextual.py`, `scripts/contextualize.py`) | 39-question pilot on 17 filings (8,717 chunks, ~USD 1.67) on Neon branch `ctx-pilot` (2026-11-29): `parsed`/`vector` R@5 0.385 → 0.385, MRR 0.276 → 0.324 (CI crosses zero); 2×2 rerank check with `hybrid_or` and `v2-m3-int8` did not beat baseline; not adopted ([ADR 0016](docs/adr/0016-contextual-retrieval-pilot.md)) |
+| PDF ingestion (`scripts/ingest.py`) | 84 filings loaded into `development`: 33,236 chunks |
+| XBRL facts (`scripts/sec_facts.py`) | 84 10-K filings and 7,473 current-period facts loaded into `development`; 5 of 5 checks against FinanceBench answers pass |
+| Answer evaluation with Qwen3-Embedding-0.6B (`scripts/load_embeddings.py`, `EMBED_MODEL`) | Separate Neon branch with 1024-dimension vectors; accuracy within run-to-run variation (0.885 vs 0.846 mean); production model unchanged ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md)) |
+| 150-question evaluation | 84 filings (33,236 chunks) and 7,473 XBRL facts for 32 companies in `development` (2026-11-29); retrieval `parsed`/`vector` R@5 0.473, R@20 0.720; `pdf_only` accuracy 0.873 after human review of all 18 judge disagreements (judge only 0.793); `both` 0.813 and 0.787 judge only ([ADR 0014](docs/adr/0014-full-financebench-evaluation.md)) |
+| Cross-encoder reranking (`src/finrag/rerank.py`, `scripts/evaluate_rerank.py`) | 150-question `parsed` retrieval compared 3 CPU models (2026-11-29): `BAAI/bge-reranker-v2-m3-int8` R@5 0.473 → 0.593, R@20 0.720 → 0.833 (12.7 s/q CPU); `pdf_only` accuracy 0.900 vs 0.873 after human review of 16 disagreements (diff +0.027); opt-in via `RERANK_MODEL` ([ADR 0015](docs/adr/0015-cross-encoder-reranking.md)); 13 disputed reference answers listed |
+| Contextual retrieval pilot (`src/finrag/contextual.py`, `scripts/contextualize.py`) | 39-question pilot on 17 filings (8,717 chunks, ~USD 1.67) on Neon branch `ctx-pilot` (2026-11-29): `parsed`/`vector` R@5 0.385 → 0.385, MRR CI crosses zero; not adopted ([ADR 0016](docs/adr/0016-contextual-retrieval-pilot.md)) |
 | Governance: guardrails, review queue, and RBAC (`src/finrag/guardrails.py`, `src/finrag/review_queue.py`, `src/finrag/access.py`, `scripts/review_queue.py`) | `get_fact` kept; pre/post guardrails, operational `review_queue` with local HTML review UI, and two-layer RBAC (fixed SQL filters + PostgreSQL RLS via `finrag_app` and `SET LOCAL ROLE`); `check_setup.py` 11 of 11 checks on `development` ([ADR 0017](docs/adr/0017-guardrails-review-queue-and-access-control.md)) |
+| Deployment & documentation | Local `Dockerfile` + `.dockerignore`, static interactive replay page (`docs/demo/index.html`), and 150q README ([ADR 0018](docs/adr/0018-deployment-docker-and-static-replay-demo.md)) |
 
 ## Setup
 
@@ -137,63 +156,100 @@ PepsiCo, 3M and Best Buy (39 questions, 17 documents).
 
 ## Results
 
-Retrieval baseline on the 39 subset questions (`results/retrieval/2026-11-28.json`).
-A hit is a retrieved chunk on an evidence page; R@k is the share of questions with a hit
-in the top k, and MRR is the mean of 1/rank of the first hit. Filters are the company and
-year read from the question text, which is what is available when a user asks.
+### 150-question retrieval & cross-encoder reranking
 
-| Mode | R@1 | R@5 | R@20 | MRR |
-|---|---|---|---|---|
-| Keyword, all words (`keyword_and`) | 0.000 | 0.000 | 0.000 | 0.000 |
-| Keyword, any word (`keyword_or`) | 0.128 | 0.179 | 0.359 | 0.166 |
-| Vector (`vector`, agent setting) | 0.154 | 0.385 | 0.590 | 0.276 |
-| Hybrid, all words (`hybrid_and`, previous agent setting) | 0.128 | 0.385 | 0.590 | 0.263 |
-| Hybrid, any word (`hybrid_or`) | 0.256 | 0.333 | 0.513 | 0.299 |
+Evaluated across all 150 FinanceBench questions (84 10-K filings, 33,236 chunks,
+`BAAI/bge-small-en-v1.5`, `results/retrieval/2026-11-29.json` and `results/rerank/2026-11-29.json`).
+Filters use only the company and fiscal year parsed from the question text (`parsed` scope).
 
-Without filters, vector search reaches R@5 0.282. With the FinanceBench labels as filters
-(an upper bound that a user cannot supply), it reaches 0.436. With 39 questions,
-differences of a few questions are not statistically significant. The right document is
-in the top 5 for over 90% of questions; the right page is the hard part. Reproduce with
-`python scripts/evaluate_retrieval.py` (reads the development branch only). See
-[ADR 0009](docs/adr/0009-agent-retrieval-mode.md).
+| Mode / Reranker (150q, `parsed`) | Page R@1 | Page R@5 | Page R@20 | MRR | Doc R@5 | CPU s/q |
+|---|---|---|---|---|---|---|
+| Keyword, all words (`keyword_and`) | 0.000 | 0.007 | 0.013 | 0.002 | 0.040 | 0.02 |
+| Keyword, any word (`keyword_or`) | 0.073 | 0.200 | 0.380 | 0.132 | 0.887 | 0.02 |
+| Vector (`vector`, agent default) | 0.220 | 0.473 | 0.720 | 0.341 | 0.887 | 0.02 |
+| Hybrid, all words (`hybrid_and`) | 0.207 | 0.473 | 0.720 | 0.336 | 0.887 | 0.02 |
+| Hybrid, any word (`hybrid_or`) | 0.180 | 0.387 | 0.673 | 0.276 | 0.927 | 0.02 |
+| Rerank: `MiniLM-L-6` (top-50) | — | 0.507 | — | 0.323 | — | 0.87 |
+| Rerank: `bge-reranker-base` (top-50) | — | 0.413 | — | 0.281 | — | 4.81 |
+| Rerank: `BAAI/bge-reranker-v2-m3-int8` (top-50) | 0.240 | 0.593 | 0.833 | 0.388 | — | 12.72 |
 
-XBRL facts check (`results/xbrl_check/2026-11-28.json`). FinanceBench answers are used
-only for scoring; the five questions were chosen after reading the subset, so this verifies
-the loader rather than coverage on new questions.
+For reference, `vector` without filters (`corpus`) reaches Page R@5 `0.380` / R@20 `0.660` / MRR `0.272`,
+and `oracle` filters (using ground-truth labels, upper bound only) reach `0.553` / `0.787` / `0.416`.
+Top-50 reranking with `BAAI/bge-reranker-v2-m3-int8` (pool@50 `0.867`) improves Page R@5 by `+0.120`
+(`95% CI [+0.027, +0.207]`) and R@20 by `+0.113` (`[+0.060, +0.167]`), and is available opt-in via
+`RERANK_MODEL` ([ADR 0015](docs/adr/0015-cross-encoder-reranking.md)).
 
-| Question | Company, year | Facts used | get_fact | FinanceBench |
-|---|---|---|---|---|
-| 03029 | 3M FY2018 | capex | 1,577.00 million | 1,577.00 |
-| 04672 | 3M FY2018 | ppe_net | 8.74 billion | 8.70 |
-| 04417 | Best Buy FY2019 | inventory | 5,409.00 million | 5,409.00 |
-| 04980 | PepsiCo FY2021 | capex | 4.62 billion | 4.60 |
-| 03620 | PepsiCo FY2022 | operating_income + depreciation_amortization - capex | 9,068.00 million | 9,068.00 |
+**Negative results (tested and not adopted):**
+- **Qwen3-Embedding-0.6B** ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md), 39q): offline
+  retrieval MRR rose from `0.276` to `0.408`, but end-to-end answer accuracy stayed within
+  run-to-run variation (`0.885` vs `0.846` mean) while adding `91 ms` CPU latency and `2.3 GB` RSS.
+- **Contextual Retrieval pilot** ([ADR 0016](docs/adr/0016-contextual-retrieval-pilot.md), 39q / 17 filings / 8,717 chunks, `~$1.67`):
+  `parsed/vector` R@5 stayed `0.385 -> 0.385`, MRR CI crossed zero (`+0.047 [-0.009, +0.110]`), and
+  a 2×2 rerank check did not beat baseline.
 
-Answer evaluation (`results/answers/2026-11-28-azure-gpt-6-luna-*.json`, model
-`azure:gpt-6-luna`, [ADR 0012](docs/adr/0012-azure-openai-agent-model.md)). The agent
-receives only the question text; gold answers are used only for scoring. Verdicts come
-from a model judge. For the agent setting, a second model (`gemini-4-carbon-medium`, with
-the evidence passages) graded the 30 answers that no person had reviewed and agreed with
-the first judge on 28; a person reviewed the 10 answers the first judge did not grade as
-correct and the 2 disagreements, 11 answers in all, and changed 7 verdicts.
+### 150-question end-to-end answers
 
-| Configuration | Accuracy | Correct or partial | Refused | Numeric match | Evidence hit | Median time | Cost (USD) |
+Evaluated on `azure:gpt-6-luna` (`results/answers/2026-11-29-azure-gpt-6-luna-150-*.json`), with a
+second judge (`gemini-4-neon-medium`) and human review of all judge disagreements.
+
+| Configuration (150q) | Judge Acc | Human Acc | Correct / Partial | Refusal | Evidence Hit | Median Time | Agent Cost (Judge) |
 |---|---|---|---|---|---|---|---|
-| Both tools (agent setting) | 0.744 (0.821 after human review) | 0.846 (0.923) | 0.000 | 7 of 7 | 0.744 | 11 s | 0.099 |
-| PDF search only | 0.846 | 0.897 | 0.000 | 7 of 7 | 0.795 | 11 s | 0.070 |
-| Facts only | 0.282 | 0.333 | 0.564 | 7 of 7 | 0.000 | 5 s | 0.017 |
+| `pdf_only` (baseline) | 0.793 | 0.873 (131/150) | 0.900 | 0.020 | 0.839 | 9.3 s | \$0.2156 (\$0.0154) |
+| `pdf_only + v2-m3-int8` rerank | 0.807 | 0.900 (135/150) | 0.913 | 0.013 | 0.893 | 23.4 s | \$0.1988 (\$0.0138) |
+| `both` (run 1, judge-only) | 0.813 | — | 0.893 | 0.013 | 0.840 | 12.9 s | \$0.2857 (\$0.0147) |
+| `both` (run 2, judge-only) | 0.787 | — | 0.867 | 0.027 | 0.846 | 12.3 s | \$0.2515 (\$0.0145) |
+| `facts_only` (judge-only) | 0.300 | — | 0.360 | 0.560 | — | 6.8 s | \$0.0581 (\$0.0085) |
 
-The gap between the first two rows comes mostly from run-to-run variation (in five of the
-six differing questions `get_fact` was not called). With facts only, the agent refuses
-rather than guesses. A first run with `amd:DeepSeek-V4.1-Flash` was rejected: a third of
-its answers held unrelated Chinese words inside numbers. See
-[ADR 0011](docs/adr/0011-answer-evaluation.md) for the method, the disclosed settings and the limits. Reproduce or review with:
+Paired against `pdf_only`, `v2-m3-int8` rerank gained 4 questions (`00566`, `00735`, `01911`, `01981`)
+and lost 0 (`+0.027`, `95% CI [+0.007, +0.053]`). Separately, `scripts/sec_facts.py check` verifies
+`get_fact` against 5 FinanceBench XBRL answers (`5 of 5` pass; `results/xbrl_check/2026-11-28.json`).
+
+### Sample limitations, disclosed settings, and license
+
+- **Run-to-run variation:** Two identical `both` runs differed on 18 verdicts (`0.813` vs `0.787`, diff `0.027`).
+- **Disputed gold answers:** 13 FinanceBench reference answers found wrong or narrower than the
+  question are documented in `manifests/financebench_disputed_answers.json`.
+- **Disagreement-only human review:** Only answers where the two model judges disagreed (18 in `pdf_only`,
+  16 in `pdf_only + v2-m3-int8`) were manually reviewed; agreed verdicts may still contain occasional judge errors.
+- **Single-filing scope & PDF parsing:** Questions require one filing at a time (no cross-document
+  synthesis), and `pypdfium2` text extraction can lose column-header alignment on dense tables.
+- **Disclosed aliases:** Company name normalization maps `AMEX -> American Express`, `JPM -> JPMorgan`,
+  and `Block -> Square` (`src/finrag/queries.py`).
+- **License & storage limits:** FinanceBench is `CC-BY-NC-4.0` (non-commercial research only); Neon Free
+  tier enforces a 1 GB project storage limit.
+
+Reproduce or review with:
 
 ```
-python scripts/evaluate_answers.py run --config both      # also pdf_only, facts_only
-python scripts/evaluate_answers.py review results/answers/<file>.json   # sheet in data/review/
-python scripts/evaluate_answers.py report results/answers/<file>.json   # store human verdicts
+python scripts/evaluate_retrieval.py
+python scripts/evaluate_answers.py run --config pdf_only   # also both, facts_only
+python scripts/evaluate_answers.py review results/answers/<file>.json
 ```
+
+## Deployment & Interactive Replay Demo
+
+- **Static interactive replay page** ([docs/demo/index.html](docs/demo/index.html)): self-contained
+  HTML explorer (zero external dependencies) covering 6 governance/RBAC/guardrail replay scenarios,
+  the 150-question retrieval/answer tables, and representative real traces without verbatim FinanceBench
+  question or PDF text. Rebuild or verify with:
+
+  ```
+  PYTHONPATH=src python scripts/build_demo.py
+  PYTHONPATH=src python scripts/build_demo.py --check
+  ```
+
+- **Local Docker container** (`Dockerfile`, `.dockerignore`): runs `finrag` as a non-root user against
+  your `.env` (pointing at Neon `development` or `test`, never `production` unless explicitly intended):
+
+  ```
+  docker build -t finrag:local .
+  # Optional: bake BAAI/bge-small-en-v1.5 ONNX weights into the image
+  docker build --build-arg PREFETCH_EMBED=1 -t finrag:local .
+
+  docker run --rm --env-file .env finrag:local
+  docker run --rm --env-file .env finrag:local python -m finrag.agent "What was SampleCo revenue in 2099?"
+  docker run --rm --env-file .env finrag:local python scripts/review_queue.py list
+  ```
 
 ## Development
 
@@ -225,6 +281,7 @@ Design decisions are recorded in `docs/adr/`.
 
 - `get_fact` uses fixed, parameterized queries. The model never writes SQL.
 - If a concept is not found, `get_fact` returns the concepts that exist, so the model can correct its request.
+- Two-layer RBAC: application validation + PostgreSQL `finrag_app` role (`NOBYPASSRLS`) with row-level security policies on `filings`, `chunks`, and `facts` ([ADR 0017](docs/adr/0017-guardrails-review-queue-and-access-control.md)).
 - The vector size is 384. If you adopt another embedding model, change `vector(384)` in
   `sql/schema.sql` and add its size to `EMBED_MODEL_DIMS` in `src/finrag/config.py`
   together. Experiments with another size use a separate database branch
@@ -233,5 +290,5 @@ Design decisions are recorded in `docs/adr/`.
 
 ## Next steps
 
-1. Compare agent models (such as Terra and Sol) on the 150-question `pdf_only` baseline with the same review protocol.
-2. Step 10: Dagster orchestration and incremental loading (Valet, N-PORT).
+1. Step 10: add Dagster orchestration for Bank of Canada Valet rates and SEC N-PORT holdings.
+2. Compare additional agent models (such as Terra and Sol) on the 150-question `pdf_only` baseline with the same review protocol.
