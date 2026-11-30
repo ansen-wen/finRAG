@@ -13,7 +13,8 @@ import psycopg
 from psycopg import sql
 from psycopg.rows import DictRow
 
-from .db import connect
+from .access import Principal, sql_access_params
+from .db import connect_as, principal_scope
 from .embed import Vector, embed_query
 
 RRF_K = 60  # Reciprocal Rank Fusion constant commonly used in the literature
@@ -23,7 +24,10 @@ MODES = ("keyword_and", "keyword_or", "vector", "hybrid_and", "hybrid_or")
 
 _FILTER = sql.SQL(
     "(%(company)s::text is null or f.company ilike %(company)s::text) "
-    "and (%(fy)s::int is null or f.fiscal_year = %(fy)s::int)"
+    "and (%(fy)s::int is null or f.fiscal_year = %(fy)s::int) "
+    "and f.access_tier = any(%(tiers)s::text[]) "
+    "and (not %(company_restricted)s::bool "
+    "or lower(f.company) = any(%(allowed_companies)s::text[]))"
 )
 _TSQUERY = {
     "and": sql.SQL("websearch_to_tsquery('english', %(q)s)"),
@@ -105,6 +109,19 @@ limit %(pool)s""").format(
 )
 
 
+def _run_query(
+    query_sql: sql.Composed,
+    params: dict[str, Any],
+    conn: psycopg.Connection[DictRow] | None,
+    principal: Principal | None,
+) -> list[dict[str, Any]]:
+    if conn is not None:
+        with principal_scope(conn, principal) as scoped:
+            return scoped.execute(query_sql, params).fetchall()
+    with connect_as(principal) as own:
+        return own.execute(query_sql, params).fetchall()
+
+
 def search_chunks(
     query: str,
     mode: str,
@@ -113,6 +130,7 @@ def search_chunks(
     k: int = 5,
     conn: psycopg.Connection[DictRow] | None = None,
     query_vector: Vector | None = None,
+    principal: Principal | None = None,
 ) -> list[dict[str, Any]]:
     """Return up to k chunks for query, best first, with filing, page and score.
 
@@ -133,11 +151,8 @@ def search_chunks(
         "pool": POOL,
         "k": max(1, min(int(k), MAX_K)),
         "rrf_k": RRF_K,
-    }
-    if conn is not None:
-        return conn.execute(SQL[mode], params).fetchall()
-    with connect() as own:
-        return own.execute(SQL[mode], params).fetchall()
+    } | sql_access_params(principal)
+    return _run_query(SQL[mode], params, conn, principal)
 
 
 def vector_candidates(
@@ -145,6 +160,7 @@ def vector_candidates(
     company: str | None = None,
     fiscal_year: int | None = None,
     conn: psycopg.Connection[DictRow] | None = None,
+    principal: Principal | None = None,
 ) -> list[dict[str, Any]]:
     """Return up to POOL chunks in vector order, with their context line, for reranking.
 
@@ -155,11 +171,8 @@ def vector_candidates(
         "company": f"%{company}%" if company else None,
         "fy": fiscal_year,
         "pool": POOL,
-    }
-    if conn is not None:
-        return conn.execute(CANDIDATE_SQL, params).fetchall()
-    with connect() as own:
-        return own.execute(CANDIDATE_SQL, params).fetchall()
+    } | sql_access_params(principal)
+    return _run_query(CANDIDATE_SQL, params, conn, principal)
 
 
 def hybrid_or_candidates(
@@ -168,6 +181,7 @@ def hybrid_or_candidates(
     company: str | None = None,
     fiscal_year: int | None = None,
     conn: psycopg.Connection[DictRow] | None = None,
+    principal: Principal | None = None,
 ) -> list[dict[str, Any]]:
     """Return up to POOL chunks in hybrid_or RRF order, with their context line, for reranking.
 
@@ -180,8 +194,5 @@ def hybrid_or_candidates(
         "fy": fiscal_year,
         "pool": POOL,
         "rrf_k": RRF_K,
-    }
-    if conn is not None:
-        return conn.execute(HYBRID_OR_CANDIDATE_SQL, params).fetchall()
-    with connect() as own:
-        return own.execute(HYBRID_OR_CANDIDATE_SQL, params).fetchall()
+    } | sql_access_params(principal)
+    return _run_query(HYBRID_OR_CANDIDATE_SQL, params, conn, principal)

@@ -47,3 +47,4 @@ and that the vector dimension in the schema, the config, and an accepted ADR agr
 | [0014](0014-full-financebench-evaluation.md) | Full FinanceBench open sample (150 questions) and a single review protocol | accepted | 2026-11-29 |
 | [0015](0015-cross-encoder-reranking.md) | Cross-encoder reranking of vector candidates (opt-in via RERANK_MODEL) | accepted | 2026-11-29 |
 | [0016](0016-contextual-retrieval-pilot.md) | Contextual retrieval pilot on 39 questions (not adopted) | accepted | 2026-11-29 |
+| [0017](0017-guardrails-review-queue-and-access-control.md) | Guardrails, human review queue, and two-layer RBAC (keeping `get_fact`) | accepted | 2026-11-29 |

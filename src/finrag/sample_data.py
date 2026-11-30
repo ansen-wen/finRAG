@@ -75,3 +75,4 @@ def delete_sample_data(
     conn.execute("delete from filings where filing_id = %s", (filing_id,))
     conn.execute("delete from concept_aliases where raw_tag = %s", (SAMPLE_ALIAS_TAG,))
     conn.execute("delete from audit_log where question = %s", (audit_question,))
+    conn.execute("delete from review_queue where question = %s", (audit_question,))
