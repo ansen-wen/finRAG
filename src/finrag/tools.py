@@ -9,9 +9,12 @@ from typing import Any
 import psycopg
 from psycopg.rows import DictRow
 
+from .config import RERANK_MODEL
 from .db import connect
+from .embed import embed_query
 from .query_filters import parse_company
-from .retrieval import search_chunks
+from .rerank import model_scorer, rerank
+from .retrieval import MAX_K, search_chunks, vector_candidates
 
 SEARCH_MODE = "vector"  # retrieval mode used by the agent (ADR 0009)
 TEXT_LIMIT = 1500  # characters of chunk text returned to the model
@@ -75,15 +78,30 @@ def get_fact(company: str, concept: str, fiscal_year: int) -> dict[str, Any]:
         }
 
 
+def reranked_chunks(
+    query: str, model: str, company: str | None, fiscal_year: int | None, k: int
+) -> list[dict[str, Any]]:
+    """Return the top k vector candidates after reranking, without the context line."""
+    candidates = vector_candidates(embed_query(query), company=company, fiscal_year=fiscal_year)
+    ordered = rerank(query, candidates, model_scorer(model))[: max(1, min(int(k), MAX_K))]
+    return [{key: v for key, v in row.items() if key != "context"} for row in ordered]
+
+
 def search_filings(
     query: str,
     company: str | None = None,
     fiscal_year: int | None = None,
     k: int = 5,
 ) -> dict[str, Any]:
-    """Search document chunks (SEARCH_MODE). Returns the top k chunks with sources."""
+    """Search document chunks (SEARCH_MODE). Returns the top k chunks with sources.
+
+    With RERANK_MODEL set, the vector candidates are reordered by that cross-encoder.
+    """
     name = canonical_company(company) if company else None
-    rows = search_chunks(query, SEARCH_MODE, company=name, fiscal_year=fiscal_year, k=k)
+    if RERANK_MODEL:
+        rows = reranked_chunks(query, RERANK_MODEL, name, fiscal_year, k)
+    else:
+        rows = search_chunks(query, SEARCH_MODE, company=name, fiscal_year=fiscal_year, k=k)
     for r in rows:
         r["text"] = r["text"][:TEXT_LIMIT]
         r["score"] = float(r["score"])

@@ -15,6 +15,9 @@ EMBED_MODEL_DIMS = {"BAAI/bge-small-en-v1.5": 384, "Qwen/Qwen3-Embedding-0.6B": 
 if EMBED_MODEL not in EMBED_MODEL_DIMS:
     raise ValueError(f"Unknown EMBED_MODEL {EMBED_MODEL!r}; known: {sorted(EMBED_MODEL_DIMS)}")
 EMBED_DIM = EMBED_MODEL_DIMS[EMBED_MODEL]
+# Optional cross-encoder that reorders vector candidates in search_filings (step 8).
+# Empty means no reranking; the evaluated models are listed in finrag.rerank.RERANK_MODELS.
+RERANK_MODEL = os.environ.get("RERANK_MODEL", "")
 EMBED_BACKEND = os.environ.get("EMBED_BACKEND", "fastembed")  # "hash" is for offline tests only
 # Model providers (ADR 0012). The model name carries the provider as a prefix:
 #   azure:<deployment>  OpenAI Responses API of an Azure OpenAI resource (default)

@@ -45,3 +45,5 @@ and that the vector dimension in the schema, the config, and an accepted ADR agr
 | [0012](0012-azure-openai-agent-model.md) | Agent model on Azure OpenAI (gpt-6-luna, Responses API) beside the AMD backend | accepted | 2026-11-28 |
 | [0013](0013-qwen3-answer-evaluation.md) | Answer evaluation with Qwen3-Embedding-0.6B on a separate database branch | accepted | 2026-11-28 |
 | [0014](0014-full-financebench-evaluation.md) | Full FinanceBench open sample (150 questions) and a single review protocol | accepted | 2026-11-29 |
+| [0015](0015-cross-encoder-reranking.md) | Cross-encoder reranking of vector candidates (opt-in via RERANK_MODEL) | accepted | 2026-11-29 |
+| [0016](0016-contextual-retrieval-pilot.md) | Contextual retrieval pilot on 39 questions (not adopted) | accepted | 2026-11-29 |

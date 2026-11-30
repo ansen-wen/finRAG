@@ -45,6 +45,10 @@ A change is done only when `make check` passes.
 - If a check could not be run (for example no database), say so explicitly.
 - Before finishing, state whether the change needs an ADR or a `docs/decision-log.md` entry
   (criteria in `docs/adr/README.md`), and write it in the same change if so.
+- Every development session updates and maintains the progress records in the same change:
+  the Status table in `README.md`, and the private plan and progress page described in
+  `CLAUDE.local.md` (step status, results, ADRs, risks and log). If the page cannot be
+  reached, say so and print the update for the user, as `CLAUDE.local.md` describes.
 
 ## Evaluation integrity
 - Every input that an evaluation gives to the system under test must be available when a
