@@ -11,9 +11,10 @@ from psycopg import sql
 from psycopg.rows import DictRow
 
 from .access import Principal, sql_access_params
-from .config import RERANK_MODEL
+from .config import PAGE_WINDOW, RERANK_MODEL
 from .db import connect_as
 from .embed import embed_query
+from .page_expand import expand_pages
 from .query_filters import parse_company
 from .rerank import model_scorer, rerank
 from .retrieval import MAX_K, search_chunks, vector_candidates
@@ -128,6 +129,8 @@ def search_filings(
         rows = search_chunks(
             query, SEARCH_MODE, company=name, fiscal_year=fiscal_year, k=k, principal=principal
         )
+    if PAGE_WINDOW is not None:
+        return {"chunks": expand_pages(rows, PAGE_WINDOW, principal=principal)}
     for r in rows:
         r["text"] = r["text"][:TEXT_LIMIT]
         r["score"] = float(r["score"])

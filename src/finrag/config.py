@@ -18,6 +18,24 @@ EMBED_DIM = EMBED_MODEL_DIMS[EMBED_MODEL]
 # Optional cross-encoder that reorders vector candidates in search_filings (step 8).
 # Empty means no reranking; the evaluated models are listed in finrag.rerank.RERANK_MODELS.
 RERANK_MODEL = os.environ.get("RERANK_MODEL", "")
+
+
+def parse_page_window(raw: str) -> int | None:
+    """Parse PAGE_WINDOW: empty disables expansion; 0..3 expands hit pages by +/- N."""
+    value = raw.strip()
+    if not value:
+        return None
+    try:
+        window = int(value)
+    except ValueError as exc:
+        raise ValueError(f"Invalid PAGE_WINDOW {raw!r}; expected an integer 0..3") from exc
+    if window < 0 or window > 3:
+        raise ValueError(f"Invalid PAGE_WINDOW {window}; expected 0..3")
+    return window
+
+
+# Optional page expansion for search_filings: None (off), 0 (full hit page), 1 (+/- 1 page).
+PAGE_WINDOW = parse_page_window(os.environ.get("PAGE_WINDOW", ""))
 EMBED_BACKEND = os.environ.get("EMBED_BACKEND", "fastembed")  # "hash" is for offline tests only
 # Model providers (ADR 0012). The model name carries the provider as a prefix:
 #   azure:<deployment>  OpenAI Responses API of an Azure OpenAI resource (default)
