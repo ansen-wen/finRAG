@@ -1,0 +1,19 @@
+.git
+.venv
+.venv*
+__pycache__
+*.pyc
+*.pyo
+.mypy_cache
+.pytest_cache
+.ruff_cache
+.coverage
+coverage.xml
+.env
+.env.*
+!.env.example
+data/
+results/
+docs/finRAG 计划与进度.html
+CLAUDE.local.md
+.DS_Store
