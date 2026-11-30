@@ -30,6 +30,7 @@ written to an audit table.
 | 150-question evaluation | 84 filings (33,236 chunks) and 7,473 XBRL facts for 32 companies in `development` (2026-11-29); retrieval `parsed`/`vector` R@5 0.473, R@20 0.720; `pdf_only` accuracy 0.873 after human review of all 18 judge disagreements (judge only 0.793); `both` 0.813 and 0.787 judge only, no gain over `pdf_only`; 12 disputed reference answers listed ([ADR 0014](docs/adr/0014-full-financebench-evaluation.md)) |
 | Cross-encoder reranking (`src/finrag/rerank.py`, `scripts/evaluate_rerank.py`) | 150-question `parsed` retrieval compared 3 CPU models (2026-11-29): `BAAI/bge-reranker-v2-m3-int8` R@5 0.473 → 0.593, R@20 0.720 → 0.833 (12.7 s/q CPU); `pdf_only` accuracy 0.900 vs 0.873 after human review of 16 disagreements (diff +0.027, within run-to-run variation; median 9.3 s → 23.4 s); opt-in via `RERANK_MODEL` ([ADR 0015](docs/adr/0015-cross-encoder-reranking.md)); 13 disputed reference answers listed |
 | Contextual retrieval pilot (`src/finrag/contextual.py`, `scripts/contextualize.py`) | 39-question pilot on 17 filings (8,717 chunks, ~USD 1.67) on Neon branch `ctx-pilot` (2026-11-29): `parsed`/`vector` R@5 0.385 → 0.385, MRR 0.276 → 0.324 (CI crosses zero); 2×2 rerank check with `hybrid_or` and `v2-m3-int8` did not beat baseline; not adopted ([ADR 0016](docs/adr/0016-contextual-retrieval-pilot.md)) |
+| Governance: guardrails, review queue, and RBAC (`src/finrag/guardrails.py`, `src/finrag/review_queue.py`, `src/finrag/access.py`, `scripts/review_queue.py`) | `get_fact` kept; pre/post guardrails, operational `review_queue` with local HTML review UI, and two-layer RBAC (fixed SQL filters + PostgreSQL RLS via `finrag_app` and `SET LOCAL ROLE`); `check_setup.py` 11 of 11 checks on `development` ([ADR 0017](docs/adr/0017-guardrails-review-queue-and-access-control.md)) |
 
 ## Setup
 
@@ -213,11 +214,12 @@ Design decisions are recorded in `docs/adr/`.
 
 | Table | Purpose |
 |---|---|
-| `filings` | One row per source document |
+| `filings` | One row per source document, with `access_tier` (`public`, `internal`, `restricted`) |
 | `facts` | Structured numbers, with `source` (`xbrl` or `pdf_table`), page, and confidence |
 | `concept_aliases` | Maps raw tags to one normalized concept name |
 | `chunks` | Text chunks with a vector (`embedding`) and a keyword index (`tsv`) |
-| `audit_log` | One row per tool call: input, output summary, and time taken |
+| `audit_log` | One row per tool call or blocked input: `principal`, `role`, input, output summary, and time taken |
+| `review_queue` | Flagged or refused answers awaiting human review (`pending`, `approved`, `rejected`, `edited`) |
 
 ## Design notes
 
@@ -232,4 +234,4 @@ Design decisions are recorded in `docs/adr/`.
 ## Next steps
 
 1. Compare agent models (such as Terra and Sol) on the 150-question `pdf_only` baseline with the same review protocol.
-2. Step 9: add guardrails, human review queue, and access control, and decide whether to keep `get_fact`.
+2. Step 10: Dagster orchestration and incremental loading (Valet, N-PORT).

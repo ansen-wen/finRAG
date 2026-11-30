@@ -68,3 +68,84 @@ create table if not exists audit_log (
   output_summary jsonb,
   latency_ms     int
 );
+
+-- Governance (ADR 0017) ---------------------------------------------------------------
+
+-- Document access tier. The default keeps every loaded filing public.
+alter table filings add column if not exists access_tier text not null default 'public'
+  check (access_tier in ('public', 'internal', 'restricted'));
+
+-- Who made each tool call.
+alter table audit_log add column if not exists principal text;
+alter table audit_log add column if not exists role text;
+
+-- Answers that a person must check before they are trusted.
+create table if not exists review_queue (
+  review_id        bigserial primary key,
+  created_at       timestamptz not null default now(),
+  principal        text not null default 'anonymous',
+  role             text not null default 'public',
+  question         text not null,
+  answer           text not null,
+  status           text not null default 'pending'
+                   check (status in ('pending', 'approved', 'rejected', 'edited')),
+  reasons          text[] not null,
+  evidence_summary jsonb not null,
+  reviewer         text,
+  reviewed_at      timestamptz,
+  corrected_answer text,
+  reviewer_note    text
+);
+create index if not exists review_queue_pending on review_queue (created_at, review_id)
+  where status = 'pending';
+
+-- Row-level security. The application sets three transaction-local settings
+-- (finrag.tiers, finrag.company_scope, finrag.companies) with set_config(..., true).
+-- Without them only public filings are visible.
+create or replace function finrag_filing_visible(tier text, company_name text)
+returns boolean language sql stable as $$
+  select tier = any(string_to_array(
+           coalesce(nullif(current_setting('finrag.tiers', true), ''), 'public'), ','))
+     and (coalesce(nullif(current_setting('finrag.company_scope', true), ''), 'all') = 'all'
+          or exists (
+            select 1 from jsonb_array_elements_text(
+              coalesce(nullif(current_setting('finrag.companies', true), ''), '[]')::jsonb
+            ) as allowed(name) where allowed.name = lower(company_name)))
+$$;
+
+alter table filings enable row level security;
+alter table chunks enable row level security;
+alter table facts enable row level security;
+
+do $$
+begin
+  if not exists (select 1 from pg_roles where rolname = 'finrag_app') then
+    create role finrag_app nologin nobypassrls;
+  end if;
+end $$;
+grant finrag_app to current_user;
+grant usage on schema public to finrag_app;
+grant select on filings, chunks, facts, concept_aliases to finrag_app;
+grant execute on function finrag_filing_visible(text, text) to finrag_app;
+
+do $$
+begin
+  if not exists (select 1 from pg_policies
+                 where schemaname = 'public' and tablename = 'filings'
+                   and policyname = 'filings_select') then
+    create policy filings_select on filings for select to finrag_app
+      using (finrag_filing_visible(access_tier, company));
+  end if;
+  if not exists (select 1 from pg_policies
+                 where schemaname = 'public' and tablename = 'chunks'
+                   and policyname = 'chunks_select') then
+    create policy chunks_select on chunks for select to finrag_app
+      using (exists (select 1 from filings f where f.filing_id = chunks.filing_id));
+  end if;
+  if not exists (select 1 from pg_policies
+                 where schemaname = 'public' and tablename = 'facts'
+                   and policyname = 'facts_select') then
+    create policy facts_select on facts for select to finrag_app
+      using (exists (select 1 from filings f where f.filing_id = facts.filing_id));
+  end if;
+end $$;

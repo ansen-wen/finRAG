@@ -123,7 +123,7 @@ def evaluate_one(question: dict[str, Any], tools: tuple[str, ...], client: Any) 
         "question_type": question["question_type"],
     }
     try:
-        result = answer(question["question"], tools=tools, client=client)
+        result = answer(question["question"], tools=tools, client=client, enqueue_reviews=False)
     except Exception as exc:  # record the failure and continue with the next question
         record["error"] = f"{type(exc).__name__}: {exc}"[:300]
         return record

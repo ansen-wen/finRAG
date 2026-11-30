@@ -15,9 +15,11 @@ from psycopg.rows import DictRow
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from finrag.agent import run_tool  # noqa: E402
+from finrag.access import PUBLIC_PRINCIPAL, Principal  # noqa: E402
+from finrag.agent import answer, run_tool  # noqa: E402
 from finrag.config import database_url, describe_database  # noqa: E402
 from finrag.db import apply_schema, connect  # noqa: E402
+from finrag.guardrails import check_question  # noqa: E402
 from finrag.sample_data import (  # noqa: E402
     SAMPLE_ALIAS_TAG,
     SAMPLE_REVENUE,
@@ -28,8 +30,9 @@ from finrag.sample_data import (  # noqa: E402
 from finrag.tools import get_fact, search_filings  # noqa: E402
 
 FILING_ID = "SAMPLE-0001"
+RESTRICTED_FILING_ID = "SAMPLE-RESTRICTED-0001"
 QUESTION_TAG = "check_setup"
-REQUIRED_TABLES = {"filings", "facts", "chunks", "audit_log"}
+REQUIRED_TABLES = {"filings", "facts", "chunks", "audit_log", "review_queue"}
 
 results: list[tuple[str, bool, str]] = []
 
@@ -100,6 +103,34 @@ def check_audit_log(conn: psycopg.Connection[DictRow]) -> None:
     check("audit_log records each tool call", count == 2, f"{count} rows")
 
 
+def check_governance(conn: psycopg.Connection[DictRow]) -> None:
+    """Check RBAC tier isolation and pre-flight guardrail refusal."""
+    conn.execute(
+        "insert into filings (filing_id, company, form, fiscal_year, access_tier) "
+        "values (%s, 'RestrictedSampleCo (synthetic)', '10-K', %s, 'restricted') "
+        "on conflict (filing_id) do nothing",
+        (RESTRICTED_FILING_ID, SAMPLE_YEAR),
+    )
+    conn.execute(
+        "insert into facts (filing_id, concept, value, source) values (%s, 'revenue', 42, 'xbrl')",
+        (RESTRICTED_FILING_ID,),
+    )
+    pub_rows = get_fact("RestrictedSampleCo", "revenue", SAMPLE_YEAR, principal=PUBLIC_PRINCIPAL)
+    rev_rows = get_fact(
+        "RestrictedSampleCo", "revenue", SAMPLE_YEAR, principal=Principal("rev", "reviewer")
+    )
+    check(
+        "RBAC blocks restricted filing for public and allows reviewer",
+        pub_rows["rows"] == [] and len(rev_rows["rows"]) == 1,
+    )
+    pre = check_question("Should I buy SampleCo stock?")
+    blocked = answer("Should I buy SampleCo stock?", client=object(), enqueue_reviews=False)
+    check(
+        "guardrail blocks investment advice without model call",
+        pre.blocked and blocked.refused and blocked.model_calls == 0,
+    )
+
+
 def main() -> int:
     """Run all checks against DATABASE_URL. Return 0 if every check passed, else 1."""
     print(f"Target: {describe_database(database_url())}")
@@ -108,13 +139,19 @@ def main() -> int:
     with connect() as conn:
         check_database(conn)
         delete_sample_data(conn, FILING_ID, QUESTION_TAG)  # leftovers from an interrupted run
+        conn.execute("delete from filings where filing_id = %s", (RESTRICTED_FILING_ID,))
         try:
             insert_sample_data(conn, FILING_ID)
             check_get_fact()
             check_search()
             check_audit_log(conn)
+            check_governance(conn)
         finally:
             delete_sample_data(conn, FILING_ID, QUESTION_TAG)
+            conn.execute("delete from filings where filing_id = %s", (RESTRICTED_FILING_ID,))
+            conn.execute(
+                "delete from audit_log where question = %s", ("Should I buy SampleCo stock?",)
+            )
     failed = [name for name, ok, _ in results if not ok]
     print(f"\n{len(results) - len(failed)} of {len(results)} checks passed.")
     return 1 if failed else 0
