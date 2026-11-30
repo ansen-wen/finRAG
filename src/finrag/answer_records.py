@@ -151,11 +151,12 @@ def new_run_data(
     embedding_model: str | None = None,
     database: str | None = None,
     rerank_model: str | None = None,
+    page_window: int | None = None,
 ) -> dict[str, Any]:
     """Build the initial result structure for a new evaluation run.
 
-    embedding_model, database and rerank_model record which retrieval setup produced the
-    answers.
+    embedding_model, database, rerank_model and page_window record which retrieval setup
+    produced the answers.
     """
     temperature: dict[str, float] | str = (
         {"agent": amd_temperature, "judge": amd_temperature}
@@ -174,6 +175,7 @@ def new_run_data(
             **({"embedding_model": embedding_model} if embedding_model else {}),
             **({"database": database} if database else {}),
             **({"rerank_model": rerank_model} if rerank_model else {}),
+            **({"page_window": page_window} if page_window is not None else {}),
         },
         "used_today_usd": {"before": before_usd},
         "records": [],

@@ -49,3 +49,4 @@ and that the vector dimension in the schema, the config, and an accepted ADR agr
 | [0016](0016-contextual-retrieval-pilot.md) | Contextual retrieval pilot on 39 questions (not adopted) | accepted | 2026-11-29 |
 | [0017](0017-guardrails-review-queue-and-access-control.md) | Guardrails, human review queue, and two-layer RBAC (keeping `get_fact`) | accepted | 2026-11-29 |
 | [0018](0018-deployment-docker-and-static-replay-demo.md) | Local Docker packaging and static interactive replay demo | accepted | 2026-11-29 |
+| [0019](0019-page-expansion-pilot.md) | Opt-in page expansion (`PAGE_WINDOW`) and 39-question pilot | accepted | 2026-11-30 |

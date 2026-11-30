@@ -54,6 +54,7 @@ from finrag.config import (  # noqa: E402
     AMD_BASE_URL,
     AMD_TEMPERATURE,
     EMBED_MODEL,
+    PAGE_WINDOW,
     RERANK_MODEL,
     api_model_id,
     database_url,
@@ -73,9 +74,9 @@ REVIEW = ROOT / "data" / "review"
 QUOTA_HEADER = "x-ratelimit-used-user-daily-usd"
 
 
-def subset_questions() -> list[dict[str, Any]]:
+def subset_questions(manifest: Path = MANIFEST) -> list[dict[str, Any]]:
     """Return the full FinanceBench records of the subset questions, in manifest order."""
-    ids = [q["financebench_id"] for q in json.loads(MANIFEST.read_text())["questions"]]
+    ids = [q["financebench_id"] for q in json.loads(manifest.read_text())["questions"]]
     by_id = {q["financebench_id"]: q for q in parse_jsonl(QUESTIONS.read_text())}
     return [by_id[i] for i in ids]
 
@@ -288,7 +289,7 @@ def save(path: Path, data: dict[str, Any]) -> None:
     write_atomic(path, (json.dumps(data, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
 
 
-def run(config: str, limit: int | None, out: Path | None) -> Path:
+def run(config: str, limit: int | None, out: Path | None, manifest: Path = MANIFEST) -> Path:
     """Run or continue one configuration and return the result file."""
     date = datetime.now(UTC).date().isoformat()
     path = out or RESULTS / f"{date}-{AGENT_MODEL.replace(':', '-')}-{config}.json"
@@ -299,10 +300,10 @@ def run(config: str, limit: int | None, out: Path | None) -> Path:
         data.setdefault("continued_runs", []).append({"before": used_today_usd()})
     else:
         started = datetime.now(UTC).isoformat(timespec="seconds")
-        setup = (EMBED_MODEL, describe_database(database_url()), RERANK_MODEL)
+        setup = (EMBED_MODEL, describe_database(database_url()), RERANK_MODEL, PAGE_WINDOW)
         data = new_run_data(config, AGENT_MODEL, AMD_TEMPERATURE, started, used_today_usd(), *setup)
     rejudge(data, client, path)
-    todo = pending_questions(data, subset_questions(), limit)
+    todo = pending_questions(data, subset_questions(manifest), limit)
     for n, question in enumerate(todo, start=1):
         start = time.perf_counter()
         record = evaluate_one(question, CONFIGS[config], client)
@@ -363,6 +364,7 @@ def main() -> int:
     go.add_argument("--config", choices=sorted(CONFIGS), default="both")
     go.add_argument("--limit", type=int, help="answer at most this many new questions")
     go.add_argument("--out", type=Path, help="result file (default: dated name)")
+    go.add_argument("--manifest", type=Path, default=MANIFEST, help="question manifest JSON")
     for name in ("review", "report", "rescore"):
         commands.add_parser(name).add_argument("results", type=Path)
     second = commands.add_parser("second-judge", help="grade with another model through agy")
@@ -374,8 +376,9 @@ def main() -> int:
     grade.add_argument("--judge-model", help="grade with another model; writes a copy")
     args = parser.parse_args()
     if args.command == "run":
-        print(f"Target: {describe_database(database_url())}; {EMBED_MODEL}; model {AGENT_MODEL}")
-        print(f"-> {run(args.config, args.limit, args.out)}")
+        pw = f"; page_window={PAGE_WINDOW}" if PAGE_WINDOW is not None else ""
+        print(f"Target: {describe_database(database_url())}; {EMBED_MODEL}; {AGENT_MODEL}{pw}")
+        print(f"-> {run(args.config, args.limit, args.out, args.manifest)}")
     elif args.command == "second-judge":
         second_judge(args.results, args.model, args.include_reviewed)
     elif args.command == "judge":

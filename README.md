@@ -50,6 +50,7 @@ flowchart LR
 | Contextual retrieval pilot (`src/finrag/contextual.py`, `scripts/contextualize.py`) | 39-question pilot on 17 filings (8,717 chunks, ~USD 1.67) on Neon branch `ctx-pilot` (2026-11-29): `parsed`/`vector` R@5 0.385 → 0.385, MRR CI crosses zero; not adopted ([ADR 0016](docs/adr/0016-contextual-retrieval-pilot.md)) |
 | Governance: guardrails, review queue, and RBAC (`src/finrag/guardrails.py`, `src/finrag/review_queue.py`, `src/finrag/access.py`, `scripts/review_queue.py`) | `get_fact` kept; pre/post guardrails, operational `review_queue` with local HTML review UI, and two-layer RBAC (fixed SQL filters + PostgreSQL RLS via `finrag_app` and `SET LOCAL ROLE`); `check_setup.py` 11 of 11 checks on `development` ([ADR 0017](docs/adr/0017-guardrails-review-queue-and-access-control.md)) |
 | Deployment & documentation | Local `Dockerfile` + `.dockerignore`, static interactive replay page (`docs/demo/index.html`), and 150q README ([ADR 0018](docs/adr/0018-deployment-docker-and-static-replay-demo.md)) |
+| Page expansion pilot (`src/finrag/page_expand.py`, `PAGE_WINDOW`) | Opt-in full/adjacent page expansion tested on 39 `pdf_only` questions (2026-11-30): `vector + PAGE_WINDOW=1` 0.872 vs 0.846 baseline (input tokens 2.1×); `v2-m3-int8 + PAGE_WINDOW=0` 0.897 (identical to `v2-m3-int8` chunk-only, fewer calls 2.77 → 2.46/q, same 4 non-retrieval misses); kept off by default ([ADR 0019](docs/adr/0019-page-expansion-pilot.md)) |
 
 ## Setup
 
