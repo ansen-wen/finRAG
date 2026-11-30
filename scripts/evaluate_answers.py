@@ -54,6 +54,7 @@ from finrag.config import (  # noqa: E402
     AMD_BASE_URL,
     AMD_TEMPERATURE,
     EMBED_MODEL,
+    RERANK_MODEL,
     api_model_id,
     database_url,
     describe_database,
@@ -298,15 +299,8 @@ def run(config: str, limit: int | None, out: Path | None) -> Path:
         data.setdefault("continued_runs", []).append({"before": used_today_usd()})
     else:
         started = datetime.now(UTC).isoformat(timespec="seconds")
-        data = new_run_data(
-            config,
-            AGENT_MODEL,
-            AMD_TEMPERATURE,
-            started,
-            used_today_usd(),
-            EMBED_MODEL,
-            describe_database(database_url()),
-        )
+        setup = (EMBED_MODEL, describe_database(database_url()), RERANK_MODEL)
+        data = new_run_data(config, AGENT_MODEL, AMD_TEMPERATURE, started, used_today_usd(), *setup)
     rejudge(data, client, path)
     todo = pending_questions(data, subset_questions(), limit)
     for n, question in enumerate(todo, start=1):

@@ -168,6 +168,7 @@ def test_run_data_records_the_retrieval_setup_only_when_given():
     plain = new_run_data("both", "azure:gpt-6-luna", 0.2, "2026-11-28T00:00:00Z", None)
     assert "embedding_model" not in plain["run"]
     assert "database" not in plain["run"]
+    assert "rerank_model" not in plain["run"]
     recorded = new_run_data(
         "both",
         "azure:gpt-6-luna",
@@ -176,6 +177,8 @@ def test_run_data_records_the_retrieval_setup_only_when_given():
         None,
         "Qwen/Qwen3-Embedding-0.6B",
         "ep-example, database neondb",
+        "BAAI/bge-reranker-v2-m3-int8",
     )
+    assert recorded["run"]["rerank_model"] == "BAAI/bge-reranker-v2-m3-int8"
     assert recorded["run"]["embedding_model"] == "Qwen/Qwen3-Embedding-0.6B"
     assert recorded["run"]["database"] == "ep-example, database neondb"

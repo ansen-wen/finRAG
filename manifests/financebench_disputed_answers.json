@@ -2,6 +2,9 @@
   "description": "FinanceBench questions whose reference answer is wrong, or narrower than the question, as found in the human review of answer evaluation runs. Holds question ids and short reasons only; no question or answer text.",
   "method": "Candidates are answers on which the two judges disagreed and the human verdict differed from the first judge (which grades against the reference answer). An entry is listed when the second judge's reason states that the reference answer is wrong, uses a narrower or non-standard definition than the question asks for, or is rounded or formatted so that a correct answer does not match. The project owner confirmed each verdict through the review page. Reasons are summaries of the second judge's reasons.",
   "source_run": "results/answers/2026-11-29-azure-gpt-6-luna-150-pdf_only.json",
+  "additional_source_runs": [
+    "results/answers/2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.json"
+  ],
   "second_judge": "gemini-4-neon-medium",
   "review_date": "2026-11-29",
   "limitation": "Only answers on which the two judges disagreed were reviewed. A wrong reference answer is not found when both judges follow it.",
@@ -20,6 +23,7 @@
     {"financebench_id": "financebench_id_00799", "category": "narrower_definition", "reason": "Reference quick ratio includes prepaid expenses and assets held for sale in quick assets."},
     {"financebench_id": "financebench_id_00807", "category": "narrower_definition", "reason": "Reference quick ratio includes prepaid and other current assets in quick assets."},
     {"financebench_id": "financebench_id_01328", "category": "reference_error", "reason": "Reference treats restructuring costs as outlined on the income statement; they are embedded in other line items."},
+    {"financebench_id": "financebench_id_01911", "category": "narrower_definition", "reason": "Reference floors a negative Adjusted EBIT to interest expense ratio to zero instead of reporting the negative ratio asked for by the formula."},
     {"financebench_id": "financebench_id_02419", "category": "reference_error", "reason": "Reference reads separation costs of an earlier spin-off as a spin-off in the quarter asked about."},
     {"financebench_id": "financebench_id_03473", "category": "rounding_or_format", "reason": "Reference gives the ratio as a decimal rounded to two places, so the exact percentage does not match."},
     {"financebench_id": "financebench_id_05718", "category": "rounding_or_format", "reason": "Reference rounds the dividend amount so that the exact figure from the cash flow statement does not match."}
