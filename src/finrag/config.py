@@ -9,11 +9,11 @@ from .answer_rules import parse_answer_rules
 
 load_dotenv()
 
-# Embedding model (ADR 0013). The default and sql/schema.sql use BAAI/bge-small-en-v1.5 with
-# vector(384). A model with another dimension needs its own database branch (see
-# scripts/load_embeddings.py); the schema file changes only when a new default is adopted.
+# Embedding model (ADR 0002). sql/schema.sql uses BAAI/bge-small-en-v1.5 with vector(384).
+# Another model needs its own database branch and loader; the Qwen3 loader of ADR 0013 is
+# kept only in tag experiment/embedding-comparison-2026-11-28.
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
-EMBED_MODEL_DIMS = {"BAAI/bge-small-en-v1.5": 384, "Qwen/Qwen3-Embedding-0.6B": 1024}
+EMBED_MODEL_DIMS = {"BAAI/bge-small-en-v1.5": 384}
 if EMBED_MODEL not in EMBED_MODEL_DIMS:
     raise ValueError(f"Unknown EMBED_MODEL {EMBED_MODEL!r}; known: {sorted(EMBED_MODEL_DIMS)}")
 EMBED_DIM = EMBED_MODEL_DIMS[EMBED_MODEL]

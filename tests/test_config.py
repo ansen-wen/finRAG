@@ -34,9 +34,7 @@ def test_embedding_dimension_follows_the_model(monkeypatch):
     import finrag.config as config
 
     try:
-        monkeypatch.setenv("EMBED_MODEL", "Qwen/Qwen3-Embedding-0.6B")
-        assert importlib.reload(config).EMBED_DIM == 1024
-        monkeypatch.delenv("EMBED_MODEL")
+        monkeypatch.delenv("EMBED_MODEL", raising=False)
         assert importlib.reload(config).EMBED_DIM == 384
         monkeypatch.setenv("EMBED_MODEL", "unknown/model")
         with pytest.raises(ValueError, match="Unknown EMBED_MODEL"):

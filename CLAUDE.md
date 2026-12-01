@@ -105,6 +105,9 @@ Not checked by tools:
 - Tests must not use the network or real API keys. Use `EMBED_BACKEND=hash` and fake model clients.
 - Do not use real company data in tests.
 - A significant design decision gets a short ADR in `docs/adr/`.
+- Experiment code stays on its feature branch. Merge code into `main` only when the result is
+  adopted, or kept as an opt-in setting with tests. Otherwise merge only the ADR, the result
+  files and the documentation, and tag the branch as `experiment/<name>-<date>`.
 
 ## Never
 - Commit `.env`, connection strings, API keys, or downloaded filings (`data/`).

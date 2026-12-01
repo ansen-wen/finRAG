@@ -47,3 +47,6 @@ None of the three alternatives beats `development / vector + v2-m3-int8` on R@5 
 - `development` and `production` chunks, embeddings, and ingestion pipeline remain unchanged.
 - `src/finrag/contextual.py` and `scripts/contextualize.py` stay in the repository as a reproducible record of the pilot.
 - The `ctx-pilot` Neon branch can be deleted once the project owner confirms, freeing storage.
+
+## Note (2026-12-01)
+The code for this experiment was removed from `main` to keep the code base small; it is kept in tag `experiment/contextual-retrieval-2026-11-29`. Result files stay in `results/`.
