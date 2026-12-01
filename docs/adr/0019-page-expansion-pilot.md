@@ -44,3 +44,6 @@ Result files:
 ## Consequences
 - `PAGE_WINDOW` stays available as an opt-in environment variable (`0..3`) with unit and database test coverage in `tests/test_page_expand.py`, while default production behavior remains unchanged.
 - On the 39-question subset, retrieval has effectively reached its ceiling at 0.897; next accuracy improvements should focus on agent model comparison (e.g., stronger reasoning models) or general prompt guidance for reporting alternative definitions when questions are ambiguous.
+
+## Note (2026-11-30)
+ADR 0020 made vector search exact and added a window-level retrieval metric. On 150 questions with page window ±1, v2-m3 R@5 rises from 0.567 to 0.613 at about 12 pages for the top 5. On the 15 failed questions, `PAGE_WINDOW=1` gave 4 correct or partial answers against 7 with chunks only, at 40% more input tokens. `PAGE_WINDOW` stays off by default.

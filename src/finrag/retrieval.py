@@ -7,6 +7,7 @@ The SQL is composed once from constant fragments with psycopg.sql; inputs are al
 parameters.
 """
 
+from collections.abc import Sequence
 from typing import Any
 
 import psycopg
@@ -109,17 +110,52 @@ limit %(pool)s""").format(
 )
 
 
+# Vector search must be exact: the planner may otherwise answer from the approximate HNSW
+# index (chunks_embedding), which loses candidates removed by the filters. The setting is
+# local to the scoped transaction. Keyword search keeps its GIN index (bitmap scan).
+EXACT_SCAN = "set local enable_indexscan = off"
+
+
+def _execute_in_scope(
+    scoped: psycopg.Connection[DictRow],
+    statement: sql.Composed,
+    params: dict[str, Any],
+    pre_statements: Sequence[str],
+) -> list[dict[str, Any]]:
+    """Run statement inside the open scoped transaction and return all rows."""
+    for pre in (*pre_statements, EXACT_SCAN):
+        scoped.execute(pre)
+    return scoped.execute(statement, params).fetchall()
+
+
 def _run_query(
     query_sql: sql.Composed,
     params: dict[str, Any],
     conn: psycopg.Connection[DictRow] | None,
     principal: Principal | None,
+    pre_statements: Sequence[str] = (),
 ) -> list[dict[str, Any]]:
     if conn is not None:
         with principal_scope(conn, principal) as scoped:
-            return scoped.execute(query_sql, params).fetchall()
+            return _execute_in_scope(scoped, query_sql, params, pre_statements)
     with connect_as(principal) as own:
-        return own.execute(query_sql, params).fetchall()
+        return _execute_in_scope(own, query_sql, params, pre_statements)
+
+
+def query_plan(
+    query_sql: sql.Composed,
+    params: dict[str, Any],
+    conn: psycopg.Connection[DictRow] | None = None,
+    principal: Principal | None = None,
+    pre_statements: Sequence[str] = (),
+) -> str:
+    """Return the EXPLAIN text of query_sql as _run_query would run it (for tests).
+
+    pre_statements run first in the same transaction, for example to force a planner setting.
+    """
+    explain = sql.SQL("explain {}").format(query_sql)
+    rows = _run_query(explain, params, conn, principal, pre_statements)
+    return "\n".join(str(row["QUERY PLAN"]) for row in rows)
 
 
 def search_chunks(
