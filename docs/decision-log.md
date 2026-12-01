@@ -57,3 +57,8 @@ Add new entries at the bottom. Do not edit old entries; add a new entry that rep
 | 2026-11-30 | Error categories are proposed by the main session and confirmed by the project owner on a local HTML page | Categories guide design decisions, so a human confirms each one | feat/eval-reporting |
 | 2026-11-30 | Review pages show the evidence page as FinanceBench `evidence_page_num` + 1 (the PDF page) | The owner saw page 18 for evidence on page 19 of the PDF | feat/eval-reporting |
 | 2026-11-30 | Human verdict for `00299` in the 2026-11-28 `both` run revised from correct to incorrect | The project owner judged that Corporate, the lowest line in the segment results table, is the answer | feat/eval-reporting |
+| 2026-11-30 | `ANSWER_RULES` defaults to off; rule text v1 is frozen | Rules were written after reading failed answers; a change needs a new version and its own screening | feat/answer-rules |
+| 2026-11-30 | `JUDGE_MODEL` empty means the judge is the agent model | Earlier runs stay reproducible; comparisons of agent models set it to `azure:gpt-6-luna` | feat/answer-rules |
+| 2026-11-30 | Price of `azure:gpt-6.1-terra`: USD 1.00 input, 5.00 output per million tokens (short context, Global) | Given by the project owner; cached input not modelled | feat/answer-rules |
+| 2026-11-30 | `financebench_id_00790` reason in the disputed list extended: capital intensity has no standard threshold | The project owner judged answers that conclude otherwise correct | feat/answer-rules |
+| 2026-11-30 | The 150-question comparison of answer rules and Terra is deferred until the Docling comparison | Project owner's decision | feat/answer-rules |

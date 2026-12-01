@@ -14,7 +14,8 @@ from typing import Any
 from psycopg.types.json import Jsonb
 
 from .access import PUBLIC_PRINCIPAL, Principal, principal_from_env
-from .config import AGENT_MODEL, MAX_TOOL_ROUNDS
+from .answer_rules import RULE_VERSIONS
+from .config import AGENT_MODEL, ANSWER_RULES, MAX_TOOL_ROUNDS
 from .db import connect
 from .guardrails import check_answer, check_question
 from .llm import ToolCall, has_foreign_script, make_client, start_conversation
@@ -36,6 +37,12 @@ SYSTEM = (
     "6. The filings cover these companies: " + ", ".join(COMPANY_ALIASES) + ". If the "
     "question does not name a company, search all filings without a company filter."
 )
+
+
+def system_prompt(rules: str | None) -> str:
+    """Return the system prompt: SYSTEM, plus the chosen answer-rule version when set."""
+    return SYSTEM if rules is None else SYSTEM + "\n" + RULE_VERSIONS[rules]
+
 
 TOOLS: list[dict[str, Any]] = [
     {
@@ -256,7 +263,7 @@ def answer(
             guardrail_flags=[pre.reason or "blocked"],
         )
     conversation = start_conversation(
-        client or make_client(model), model, SYSTEM, offered, question
+        client or make_client(model), model, system_prompt(ANSWER_RULES), offered, question
     )
     result = AnswerResult(text="", model=model)
     _run_loop(conversation, question, result, active, max_rewrites)
