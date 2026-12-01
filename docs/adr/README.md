@@ -55,3 +55,4 @@ and that the vector dimension in the schema, the config, and an accepted ADR agr
 | [0022](0022-answer-rules-and-agent-model-screening.md) | Opt-in answer rules, a separate judge model, and a 2x2 screening of rules and agent model | accepted | 2026-11-30 |
 | [0023](0023-docling-table-pages-comparison.md) | Docling on table pages, offline retrieval comparison (not adopted) | accepted | 2026-12-01 |
 | [0024](0024-dagster-orchestration.md) | Dagster orchestration for incremental loads (SEC facts, Valet rates, N-PORT) | accepted | 2026-12-01 |
+| [0025](0025-local-console-and-pages-demo.md) | Local chat console with a PDF evidence viewer, and the replay demo on GitHub Pages | accepted | 2026-12-01 |
