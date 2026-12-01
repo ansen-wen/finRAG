@@ -54,3 +54,6 @@ The test also showed that FinanceBench page numbers are 0-based, and that only 4
   Storage stays far below the 1 GB Neon limit.
 - Changing the parser, the chunk sizes or the model changes `pipeline_version`, and the
   next run reloads every filing.
+
+## Note (2026-12-01)
+ADR 0023 compared Docling Markdown on table-like pages with pypdfium2 text on 150 questions. No retrieval measure improved beyond chance, so pypdfium2 stays.

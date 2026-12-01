@@ -62,3 +62,5 @@ Add new entries at the bottom. Do not edit old entries; add a new entry that rep
 | 2026-11-30 | Price of `azure:gpt-6.1-terra`: USD 1.00 input, 5.00 output per million tokens (short context, Global) | Given by the project owner; cached input not modelled | feat/answer-rules |
 | 2026-11-30 | `financebench_id_00790` reason in the disputed list extended: capital intensity has no standard threshold | The project owner judged answers that conclude otherwise correct | feat/answer-rules |
 | 2026-11-30 | The 150-question comparison of answer rules and Terra is deferred until the Docling comparison | Project owner's decision | feat/answer-rules |
+| 2026-12-01 | Table-like page rule: at least 20 numeric tokens, numeric share at least 0.25, at least 6 lines with two or more numeric tokens (pypdfium2 text) | Fixed before reading any question, so the Docling subset does not depend on labels | feat/docling-pilot |
+| 2026-12-01 | The Docling comparison uses vector retrieval only, without reranking | Isolates the parser effect; reranking left for a later test if needed | feat/docling-pilot |
