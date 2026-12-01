@@ -16,7 +16,6 @@ import argparse
 import json
 import os
 import sys
-import time
 from datetime import UTC, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -25,26 +24,16 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from finrag.config import database_url, describe_database  # noqa: E402
-from finrag.db import apply_schema, connect  # noqa: E402
+from finrag.db import apply_schema  # noqa: E402
 from finrag.fileio import write_atomic  # noqa: E402
-from finrag.financebench import fetch_url, parse_jsonl, sha256_hex  # noqa: E402
-from finrag.ingest import needs_load, stored_state  # noqa: E402
+from finrag.financebench import parse_jsonl, sha256_hex  # noqa: E402
 from finrag.sec_facts import (  # noqa: E402
-    COMPANIES,
     FACT_CHECKS,
     FactCheck,
-    build_manifest,
-    company_by_name,
-    filing_row,
-    load_annual_filing,
-    manifest_entry,
     parse_answer,
-    pipeline_version,
-    sec_user_agent,
-    select_annual_facts,
-    sync_aliases,
     within_tolerance,
 )
+from finrag.sec_facts_pipeline import load_snapshot, sec_download, take_snapshot  # noqa: E402
 from finrag.tools import get_fact  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -52,28 +41,6 @@ DEFAULT_MANIFEST = ROOT / "manifests" / "sec_companyfacts.json"
 DEFAULT_DEST = ROOT / "data" / "sec"
 QUESTIONS = ROOT / "data" / "financebench" / "data" / "financebench_open_source.jsonl"
 TARGET_VARIABLES = {"development": "DATABASE_URL", "production": "PRODUCTION_DATABASE_URL"}
-PAUSE_SECONDS = 0.5
-
-
-def download(url: str) -> bytes:
-    """Download one SEC file with the configured User-Agent."""
-    data = fetch_url(url, user_agent=sec_user_agent())
-    time.sleep(PAUSE_SECONDS)
-    return data
-
-
-def take_snapshot(manifest_path: Path, dest: Path) -> None:
-    """Download every company file and write a new manifest."""
-    entries = []
-    for company in COMPANIES:
-        data = download(company.url)
-        entry = manifest_entry(company, data)
-        write_atomic(dest / company.file_name, data)
-        entries.append(entry)
-        print(f"downloaded {company.name}: {entry['entity_name']}, {len(data):,} bytes")
-    manifest = build_manifest(entries, datetime.now(UTC).date().isoformat())
-    write_atomic(manifest_path, (json.dumps(manifest, indent=2) + "\n").encode("utf-8"))
-    print(f"manifest written -> {manifest_path}")
 
 
 def fetch_missing(manifest_path: Path, dest: Path) -> int:
@@ -84,7 +51,7 @@ def fetch_missing(manifest_path: Path, dest: Path) -> int:
         if path.is_file() and sha256_hex(path.read_bytes()) == entry["sha256"]:
             print(f"up to date {entry['company']}")
             continue
-        data = download(entry["url"])
+        data = sec_download(entry["url"])
         if sha256_hex(data) != entry["sha256"]:
             print(
                 f"{entry['company']}: the SEC data changed after the snapshot of "
@@ -104,43 +71,6 @@ def select_target(target: str) -> None:
     if not url:
         sys.exit(f"{variable} is not set; it is needed for --target {target}.")
     os.environ["DATABASE_URL"] = url
-
-
-def load(manifest_path: Path, dest: Path) -> int:
-    """Load the current-period facts of every 10-K in the snapshot."""
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    version = pipeline_version()
-    status = 0
-    with connect() as conn:
-        added = sync_aliases(conn)
-        print(f"concept aliases: {len(added)} added")
-        for entry in manifest["companies"]:
-            data = (dest / entry["path"]).read_bytes()
-            if sha256_hex(data) != entry["sha256"]:
-                sys.exit(f"{entry['path']} does not match the manifest; run `fetch` first.")
-            company = company_by_name(entry["company"])
-            counts = {"loaded": 0, "unchanged": 0, "facts": 0}
-            for filing in select_annual_facts(json.loads(data)):
-                row = filing_row(company, filing, entry["sha256"])
-                if filing.fiscal_year != filing.sec_fiscal_year:
-                    print(
-                        f"  note: {filing.accession} ends {filing.period_end}; stored as "
-                        f"FY{filing.fiscal_year}, the SEC fy field says {filing.sec_fiscal_year}"
-                    )
-                for conflict in filing.conflicts:
-                    print(f"  skipped in FY{filing.fiscal_year}: {conflict}")
-                    status = 1
-                if not needs_load(stored_state(conn, row["filing_id"]), entry["sha256"], version):
-                    counts["unchanged"] += 1
-                    continue
-                load_annual_filing(conn, row, filing.facts, version)
-                counts["loaded"] += 1
-                counts["facts"] += len(filing.facts)
-            print(
-                f"{company.name}: {counts['loaded']} filings loaded ({counts['facts']} facts), "
-                f"{counts['unchanged']} unchanged"
-            )
-    return status
 
 
 def _check_case(case: FactCheck, answer_text: str) -> dict[str, Any]:
@@ -206,14 +136,16 @@ def main() -> int:
     args = parser.parse_args()
     if args.command == "fetch":
         if args.refresh or not args.manifest.is_file():
-            take_snapshot(args.manifest, args.dest)
+            today = datetime.now(UTC).date().isoformat()
+            take_snapshot(args.manifest, args.dest, today, sec_download)
             return 0
         return fetch_missing(args.manifest, args.dest)
     if args.command == "load":
         select_target(args.target)
         print(f"Target: {args.target}, {describe_database(database_url())}")
         apply_schema()
-        return load(args.manifest, args.dest)
+        report = load_snapshot(args.manifest, args.dest)
+        return 1 if report.conflicts else 0
     print(f"Target: development, {describe_database(database_url())}")
     return check(ROOT / "results" / "xbrl_check")
 
