@@ -4,6 +4,9 @@ get_fact       looks up a stored number (structured data).
 search_filings searches document text (vector search, ADR 0009).
 """
 
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
 from typing import Any
 
 import psycopg
@@ -16,7 +19,7 @@ from .db import connect_as
 from .embed import embed_query
 from .page_expand import expand_pages
 from .query_filters import parse_company
-from .rerank import model_scorer, rerank
+from .rerank import RERANK_MODELS, model_scorer, rerank
 from .retrieval import MAX_K, search_chunks, vector_candidates
 from .year_fallback import (
     ACCESS_PREDICATE,
@@ -28,6 +31,31 @@ from .year_fallback import (
 
 SEARCH_MODE = "vector"  # retrieval mode used by the agent (ADR 0009)
 TEXT_LIMIT = 1500  # characters of chunk text returned to the model
+# Per-request reranker choice; None means "use RERANK_MODEL" (see rerank_override).
+_RERANK_OVERRIDE: ContextVar[str | None] = ContextVar("rerank_override", default=None)
+
+
+@contextmanager
+def rerank_override(model: str | None) -> Iterator[None]:
+    """Use model for search_filings calls made in this context.
+
+    model is a name in RERANK_MODELS, "" for no reranking, or None to keep RERANK_MODEL.
+    Raises ValueError for any other name. The setting is local to the current thread
+    or task, so concurrent requests do not affect each other.
+    """
+    if model and model not in RERANK_MODELS:
+        raise ValueError(f"Unknown rerank model {model!r}; expected one of {RERANK_MODELS}")
+    token = _RERANK_OVERRIDE.set(model)
+    try:
+        yield
+    finally:
+        _RERANK_OVERRIDE.reset(token)
+
+
+def active_rerank_model() -> str:
+    """Return the reranker search_filings uses now: the override if set, else RERANK_MODEL."""
+    override = _RERANK_OVERRIDE.get()
+    return RERANK_MODEL if override is None else override
 
 
 def _normalize_concept(conn: psycopg.Connection[DictRow], concept: str) -> str:
@@ -118,8 +146,9 @@ def _search(
     query: str, name: str | None, year: int | None, k: int, principal: Principal | None
 ) -> list[dict[str, Any]]:
     """Run the configured search (reranked, page-expanded or plain) and shape the rows."""
-    if RERANK_MODEL:
-        rows = reranked_chunks(query, RERANK_MODEL, name, year, k, principal=principal)
+    model = active_rerank_model()
+    if model:
+        rows = reranked_chunks(query, model, name, year, k, principal=principal)
     else:
         rows = search_chunks(
             query, SEARCH_MODE, company=name, fiscal_year=year, k=k, principal=principal
@@ -145,7 +174,8 @@ def search_filings(
     ValueError. With a company and a year but no filing for that year, a filing up to
     YEAR_FALLBACK years later is searched instead ("fiscal_year_used", "note"); if there is
     none, the result lists "available_fiscal_years" and has no chunks.
-    With RERANK_MODEL set, the vector candidates are reordered by that cross-encoder.
+    With a reranker active (RERANK_MODEL or rerank_override), the vector candidates are
+    reordered by that cross-encoder.
     """
     company, year = normalize_filters(company, fiscal_year)
     name = canonical_company(company) if company else None

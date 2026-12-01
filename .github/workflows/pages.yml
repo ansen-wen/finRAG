@@ -1,0 +1,33 @@
+name: Pages
+
+# Publishes the static replay demo (docs/demo/index.html, ADR 0018) to GitHub Pages.
+# tests/test_demo_page.py in the CI workflow checks that the page matches results/.
+on:
+  push:
+    branches: [main]
+    paths: ["docs/demo/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/demo
+      - id: deployment
+        uses: actions/deploy-pages@v4

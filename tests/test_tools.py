@@ -234,3 +234,20 @@ def test_only_a_facts_only_filing_in_range_reports_available_years(facts_only_db
     result = search_filings("supply chain risk", company="SampleCo", fiscal_year=2096)
     assert result["chunks"] == []
     assert result["available_fiscal_years"] == [2099]
+
+
+def test_rerank_override_reorders_search_results(sample_db, monkeypatch):
+    monkeypatch.setattr(tools, "RERANK_MODEL", "")
+    used = []
+
+    def scorer(name):
+        used.append(name)
+        return lambda query, docs: [float(i) for i in range(len(docs))]
+
+    monkeypatch.setattr(tools, "model_scorer", scorer)
+    plain = search_filings("supply chain risk", company="SampleCo", fiscal_year=2099, k=2)
+    assert used == []
+    with tools.rerank_override("BAAI/bge-reranker-v2-m3-int8"):
+        reranked = search_filings("supply chain risk", company="SampleCo", fiscal_year=2099, k=2)
+    assert used == ["BAAI/bge-reranker-v2-m3-int8"]
+    assert len(plain["chunks"]) == len(reranked["chunks"]) == 2
