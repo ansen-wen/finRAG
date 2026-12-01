@@ -1,0 +1,3502 @@
+{
+  "run": {
+    "model": "azure:gpt-6.1-terra",
+    "judge_model": "azure:gpt-6-luna",
+    "config": "pdf_only",
+    "tools": [
+      "search_filings"
+    ],
+    "temperature": "provider default",
+    "started": "2026-12-01T03:09:35+00:00",
+    "label_use": "The agent receives only the question text. Gold answers and evidence pages are used only for scoring (numeric_match, evidence_hit, judge).",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "database": "ep-dawn-pond-behjjail (pooled), database neondb",
+    "rerank_model": "BAAI/bge-reranker-v2-m3-int8",
+    "answer_rules": null
+  },
+  "used_today_usd": {
+    "before": null,
+    "after": null
+  },
+  "records": [
+    {
+      "question_id": "financebench_id_00283",
+      "company": "Pfizer",
+      "question_type": "novel-generated",
+      "answer": "As of the second quarter of fiscal 2023, Pfizer expected approximately **$70 million in Upjohn separation costs** remained to be incurred.\n\nPfizer estimated total costs of $700 million, of which approximately 90% had already been incurred: $700 million × (100% − 90%) = **$70 million**. These are costs to be incurred, not necessarily cash payments. (Pfizer, 2023 second-quarter Form 10-Q, PDF p. 41.)",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "expected to pay future costs spin-off Upjohn separation transaction costs million",
+            "company": "Pfizer",
+            "fiscal_year": 2020,
+            "k": 8
+          },
+          "result": [
+            [
+              "PFIZER_2021_10K",
+              32,
+              29888
+            ],
+            [
+              "PFIZER_2021_10K",
+              71,
+              30043
+            ],
+            [
+              "PFIZER_2021_10K",
+              7,
+              29767
+            ],
+            [
+              "PFIZER_2021_10K",
+              71,
+              30042
+            ],
+            [
+              "PFIZER_2021_10K",
+              76,
+              30066
+            ],
+            [
+              "PFIZER_2021_10K",
+              32,
+              29889
+            ],
+            [
+              "PFIZER_2021_10K",
+              26,
+              29866
+            ],
+            [
+              "PFIZER_2021_10K",
+              50,
+              29962
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "expect to incur future costs spin-off Upjohn separation million",
+            "company": "Pfizer",
+            "fiscal_year": 2019,
+            "k": 8
+          },
+          "result": [
+            [
+              "PFIZER_2021_10K",
+              32,
+              29888
+            ],
+            [
+              "PFIZER_2021_10K",
+              71,
+              30043
+            ],
+            [
+              "PFIZER_2021_10K",
+              76,
+              30066
+            ],
+            [
+              "PFIZER_2021_10K",
+              7,
+              29767
+            ],
+            [
+              "PFIZER_2021_10K",
+              71,
+              30042
+            ],
+            [
+              "PFIZER_2021_10K",
+              32,
+              29889
+            ],
+            [
+              "PFIZER_2021_10K",
+              26,
+              29866
+            ],
+            [
+              "PFIZER_2021_10K",
+              50,
+              29962
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "expect to pay spin off Upjohn future payments million",
+            "company": "Pfizer",
+            "fiscal_year": 2021,
+            "k": 6
+          },
+          "result": [
+            [
+              "PFIZER_2021_10K",
+              32,
+              29888
+            ],
+            [
+              "PFIZER_2021_10K",
+              7,
+              29767
+            ],
+            [
+              "PFIZER_2021_10K",
+              76,
+              30066
+            ],
+            [
+              "PFIZER_2021_10K",
+              71,
+              30042
+            ],
+            [
+              "PFIZER_2021_10K",
+              50,
+              29962
+            ],
+            [
+              "PFIZER_2021_10K",
+              71,
+              30043
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"We expect to incur costs of approximately $700 million\" spin-off Upjohn cumulative charges incurred December 31 2021",
+            "company": "Pfizer",
+            "fiscal_year": 2021,
+            "k": 8
+          },
+          "result": [
+            [
+              "PFIZER_2021_10K",
+              32,
+              29888
+            ],
+            [
+              "PFIZER_2021_10K",
+              71,
+              30043
+            ],
+            [
+              "PFIZER_2021_10K",
+              32,
+              29889
+            ],
+            [
+              "PFIZER_2021_10K",
+              76,
+              30066
+            ],
+            [
+              "PFIZER_2021_10K",
+              7,
+              29767
+            ],
+            [
+              "PFIZER_2021_10K",
+              71,
+              30042
+            ],
+            [
+              "PFIZER_2021_10K",
+              92,
+              30128
+            ],
+            [
+              "PFIZER_2021_10K",
+              50,
+              29962
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"Upjohn\" \"$700 million\" \"incurred\" charges separation transaction costs",
+            "company": "Pfizer",
+            "fiscal_year": 2022,
+            "k": 12
+          },
+          "result": [
+            [
+              "Pfizer_2023Q2_10Q",
+              41,
+              30440
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              14,
+              30342
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              37,
+              30422
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              17,
+              30351
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              31,
+              30396
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              58,
+              30507
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              16,
+              30348
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              35,
+              30415
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              58,
+              30508
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              16,
+              30349
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              64,
+              30530
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              15,
+              30346
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"costs of approximately $700 million\" \"separating Upjohn\" \"incurred\"",
+            "company": "Pfizer",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "Pfizer_2023Q2_10Q",
+              41,
+              30440
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              14,
+              30342
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              37,
+              30422
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              51,
+              30478
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              31,
+              30396
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              16,
+              30348
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              58,
+              30507
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              29,
+              30387
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              64,
+              30530
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              58,
+              30508
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": false,
+      "ungrounded": [
+        "100%"
+      ],
+      "model_calls": 5,
+      "input_tokens": 58114,
+      "output_tokens": 628,
+      "seconds": 184.3,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate gives an estimated future cost of $70 million, rather than the reference amount of $77.78 million.",
+        "input_tokens": 287,
+        "output_tokens": 126
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly calculates $70 million (10% of the $700 million total expected costs) remaining to be incurred based on the evidence passage, whereas the reference answer of 77.78 erroneously treats $700 million as the 90% already incurred.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 17321,
+        "output_tokens": 1675
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through review-err15-2x2.html (2026-11-30)"
+    },
+    {
+      "question_id": "financebench_id_00299",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "JPMorgan’s **Corporate segment** had the lowest net revenue in Q1 2021, at **negative $473 million**.\n\nAmong its four major reportable business segments, **Commercial Banking** was lowest, at **$2,393 million**. The figures are on a managed basis. (JPMorgan, Q1 2021 Form 10-Q, pp. 18–19.)",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2021 first quarter Q1 net revenue business segments corporate investment bank consumer community banking asset wealth management commercial banking",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              160,
+              3542
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              160,
+              3541
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              39,
+              3176
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              19,
+              3118
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              6,
+              3087
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              30,
+              3150
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              6,
+              3088
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              43,
+              3190
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              30,
+              3149
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              20,
+              3120
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2021 quarterly results business segment net revenue first quarter 2021 corporate consumer community banking commercial banking asset wealth management",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              160,
+              3542
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              30,
+              3150
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              18,
+              3116
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              19,
+              3118
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              160,
+              3541
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              30,
+              3149
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              20,
+              3120
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              6,
+              3088
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              6,
+              3087
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              9,
+              3096
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 9947,
+      "output_tokens": 325,
+      "seconds": 31.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate identifies Corporate as the lowest, with net revenue of negative $473 million, matching the reference; its additional note distinguishes the reportable segments.",
+        "input_tokens": 276,
+        "output_tokens": 234
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately identifies the Corporate segment as having the lowest net revenue in Q1 2021 at -$473 million, matching both the reference answer and the filing evidence, and also correctly notes Commercial Banking at $2,393 million among the four major business segments.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18089,
+        "output_tokens": 1255
+      }
+    },
+    {
+      "question_id": "financebench_id_00499",
+      "company": "3M",
+      "question_type": "domain-relevant",
+      "answer": "**Yes—3M’s FY2022 data indicate a meaningful need for physical capital**, though whether it is highly capital-intensive depends on the comparison group.\n\n- **Capital spending relative to sales:** 3M spent $1,749 million on property, plant and equipment against net sales of $34,229 million. That is **$1,749 million ÷ $34,229 million = 5.1%** of sales. (3M FY2022 Form 10-K, pp. 48 and 52.)\n- **Physical assets:** Net property, plant and equipment were $9,178 million out of $46,455 million in total assets: **$9,178 million ÷ $46,455 million = 19.8%**. (3M FY2022 Form 10-K, p. 50.)\n- **Cash commitment:** Capital spending was **$1,749 million ÷ $5,591 million = 31.3%** of operating cash flow. (3M FY2022 Form 10-K, p. 52.)\n\nThese figures support describing 3M as capital-intensive in the sense that it invests substantially in manufacturing assets. A stronger judgment about *how* capital-intensive it is would require comparisons with peers or other industries.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 capital expenditures property plant equipment purchases net sales cash flows depreciation",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 6
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              123,
+              871
+            ],
+            [
+              "3M_2022_10K",
+              34,
+              586
+            ],
+            [
+              "3M_2022_10K",
+              39,
+              604
+            ],
+            [
+              "3M_2022_10K",
+              47,
+              627
+            ],
+            [
+              "3M_2022_10K",
+              39,
+              603
+            ],
+            [
+              "3M_2022_10K",
+              68,
+              685
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 consolidated balance sheet property plant equipment net total assets December 31 2022",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              47,
+              626
+            ],
+            [
+              "3M_2022_10K",
+              50,
+              632
+            ],
+            [
+              "3M_2022_10K",
+              68,
+              685
+            ],
+            [
+              "3M_2022_10K",
+              34,
+              586
+            ],
+            [
+              "3M_2022_10K",
+              124,
+              874
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "consolidated statement income 2022 net sales 2022 cash flows operating activities",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 6
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              39,
+              602
+            ],
+            [
+              "3M_2022_10K",
+              52,
+              637
+            ],
+            [
+              "3M_2022_10K",
+              39,
+              603
+            ],
+            [
+              "3M_2022_10K",
+              45,
+              619
+            ],
+            [
+              "3M_2022_10K",
+              90,
+              748
+            ],
+            [
+              "3M_2022_10K",
+              70,
+              691
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statement of Income net sales 2022 2021 34,229",
+            "company": "3M",
+            "fiscal_year": 2022,
+            "k": 4
+          },
+          "result": [
+            [
+              "3M_2022_10K",
+              48,
+              629
+            ],
+            [
+              "3M_2022_10K",
+              25,
+              561
+            ],
+            [
+              "3M_2022_10K",
+              123,
+              870
+            ],
+            [
+              "3M_2022_10K",
+              60,
+              667
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [
+        "5.1%"
+      ],
+      "model_calls": 4,
+      "input_tokens": 22080,
+      "output_tokens": 514,
+      "seconds": 63.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate concludes that 3M is capital-intensive, opposite to the reference’s conclusion that it is not, and omits the cited 12.4% return on assets.",
+        "input_tokens": 494,
+        "output_tokens": 91
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "Although the candidate accurately calculates the underlying FY2022 ratios from the filing (5.1% CAPEX/sales and 19.8% net PP&E/total assets), it reaches the opposite main conclusion ('Yes') from the reference answer ('No').",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 5978,
+        "output_tokens": 3324
+      }
+    },
+    {
+      "question_id": "financebench_id_00601",
+      "company": "Ulta Beauty",
+      "question_type": "novel-generated",
+      "answer": "If you mean **Amcor**, SG&A expense fell from **8.8% of net sales in FY2022 to 8.5% in FY2023**. Amcor said the decrease in the dollar amount of SG&A was primarily driven by exchange-rate movements; it did not separately explain the change in the percentage. [Amcor FY2023 Form 10-K, p. 33]\n\nIf you meant another company, please let me know which one.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"SG&A\" \"as a percentage of net sales\" \"2023\" decrease driven",
+            "company": "",
+            "fiscal_year": 2023,
+            "k": 15
+          },
+          "result": [
+            [
+              "AMCOR_2023_10K",
+              33,
+              12652
+            ],
+            [
+              "BESTBUY_2023_10K",
+              27,
+              2851
+            ],
+            [
+              "BESTBUY_2023_10K",
+              26,
+              2848
+            ],
+            [
+              "BESTBUY_2023_10K",
+              25,
+              2845
+            ],
+            [
+              "3M_2023Q2_10Q",
+              62,
+              1424
+            ],
+            [
+              "AMCOR_2023Q2_10Q",
+              40,
+              12486
+            ],
+            [
+              "ULTABEAUTY_2023Q4_EARNINGS",
+              2,
+              30554
+            ],
+            [
+              "ULTABEAUTY_2023Q4_EARNINGS",
+              2,
+              30552
+            ],
+            [
+              "3M_2023Q2_10Q",
+              63,
+              1425
+            ],
+            [
+              "AMCOR_2023_10K",
+              33,
+              12651
+            ],
+            [
+              "BESTBUY_2023_10K",
+              25,
+              2844
+            ],
+            [
+              "AMCOR_2023Q2_10Q",
+              37,
+              12478
+            ],
+            [
+              "BESTBUY_2023_10K",
+              25,
+              2843
+            ],
+            [
+              "ULTABEAUTY_2023_10K",
+              38,
+              30679
+            ],
+            [
+              "3M_2023Q2_10Q",
+              62,
+              1422
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"selling, general and administrative\" \"percentage of net sales\" \"2023\" decrease",
+            "company": "",
+            "fiscal_year": 2023,
+            "k": 15
+          },
+          "result": [
+            [
+              "AMCOR_2023_10K",
+              33,
+              12652
+            ],
+            [
+              "AMCOR_2023Q2_10Q",
+              37,
+              12479
+            ],
+            [
+              "AMCOR_2023_10K",
+              33,
+              12651
+            ],
+            [
+              "3M_2023Q2_10Q",
+              62,
+              1422
+            ],
+            [
+              "BESTBUY_2023_10K",
+              27,
+              2851
+            ],
+            [
+              "3M_2023Q2_10Q",
+              61,
+              1419
+            ],
+            [
+              "AMCOR_2023Q2_10Q",
+              33,
+              12468
+            ],
+            [
+              "BESTBUY_2023_10K",
+              26,
+              2848
+            ],
+            [
+              "AMCOR_2023Q2_10Q",
+              40,
+              12486
+            ],
+            [
+              "MICROSOFT_2023_10K",
+              47,
+              27625
+            ],
+            [
+              "3M_2023Q2_10Q",
+              63,
+              1425
+            ],
+            [
+              "3M_2023Q2_10Q",
+              62,
+              1424
+            ],
+            [
+              "AMCOR_2023Q2_10Q",
+              33,
+              12467
+            ],
+            [
+              "3M_2023Q2_10Q",
+              12,
+              1246
+            ],
+            [
+              "BESTBUY_2023_10K",
+              25,
+              2845
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 12682,
+      "output_tokens": 326,
+      "seconds": 30.6,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate discusses Amcor and attributes the change to exchange rates, while the reference attributes the reduction to lower marketing expenses and incentive-compensation leverage from higher sales.",
+        "input_tokens": 329,
+        "output_tokens": 197
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate answered for the wrong company (Amcor) and cited exchange-rate movements instead of the filing's drivers of lower marketing expenses and leverage of incentive compensation due to higher sales.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18578,
+        "output_tokens": 1973
+      }
+    },
+    {
+      "question_id": "financebench_id_00651",
+      "company": "Johnson & Johnson",
+      "question_type": "novel-generated",
+      "answer": "**Yes, based on Johnson & Johnson’s July guidance.** It projected FY2023 adjusted EPS growth of **6.0% at the midpoint**, compared with **3.6% growth in FY2022**—an acceleration of **2.4 percentage points** (6.0% − 3.6%).\n\n- FY2022 actual: adjusted EPS was **$10.15**. Source: J&J FY2022 earnings release, p. 1.\n- FY2023 outlook: adjusted EPS was projected at **$10.70–$10.80**, with a **$10.75** midpoint. Source: J&J FY2023 second-quarter earnings release, p. 5.\n\nJ&J later revised its FY2023 midpoint growth guidance to **12.5%** following the Kenvue separation. That outlook is not directly comparable with the July outlook, which included Consumer Health results. Source: J&J FY2023 Form 8-K, pp. 4 and 6.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "adjusted earnings per share growth guidance 2023 2022 expected accelerate outlook adjusted EPS",
+            "company": "Johnson & Johnson",
+            "fiscal_year": 2023,
+            "k": 8
+          },
+          "result": [
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              4,
+              23664
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              1,
+              23596
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              12,
+              23618
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              5,
+              23604
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              13,
+              23687
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              7,
+              23671
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              14,
+              23691
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              6,
+              23668
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2023 adjusted earnings per share guidance growth compared 2022 earnings 2021",
+            "company": "Johnson & Johnson",
+            "fiscal_year": 2023,
+            "k": 8
+          },
+          "result": [
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              4,
+              23664
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              1,
+              23596
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              12,
+              23618
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              5,
+              23604
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              1,
+              23597
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              13,
+              23622
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              14,
+              23624
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              6,
+              23668
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 2021 adjusted net earnings per share 2023 projected growth 2022 percentage",
+            "company": "Johnson & Johnson",
+            "fiscal_year": 2023,
+            "k": 15
+          },
+          "result": [
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              4,
+              23664
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              1,
+              23596
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              1,
+              23597
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              12,
+              23618
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              13,
+              23622
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              6,
+              23668
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              14,
+              23690
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              14,
+              23624
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              13,
+              23686
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              17,
+              23694
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              20,
+              23645
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              23,
+              23654
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              15,
+              23692
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              22,
+              23652
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              5,
+              23604
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 2021 adjusted EPS continuing operations Kenvue 2023 restated 2022 adjusted earnings per share change",
+            "company": "Johnson & Johnson",
+            "fiscal_year": 2023,
+            "k": 15
+          },
+          "result": [
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              1,
+              23596
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              6,
+              23668
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              4,
+              23664
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              10,
+              23615
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              11,
+              23617
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              4,
+              23665
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              6,
+              23669
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              2,
+              23662
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              16,
+              23693
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              12,
+              23682
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              14,
+              23690
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              13,
+              23686
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              24,
+              23707
+            ],
+            [
+              "JOHNSON_JOHNSON_2023Q2_EARNINGS",
+              12,
+              23618
+            ],
+            [
+              "JOHNSON_JOHNSON_2023_8K_dated-2023-08-30",
+              22,
+              23703
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2023 financial outlook adjusted earnings per share 2022 2021 2022 increase",
+            "company": "Johnson & Johnson",
+            "fiscal_year": 2022,
+            "k": 10
+          },
+          "result": [
+            [
+              "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+              1,
+              23095
+            ],
+            [
+              "JOHNSON_JOHNSON_2022_10K",
+              78,
+              23385
+            ],
+            [
+              "JOHNSON_JOHNSON_2022_10K",
+              40,
+              23282
+            ],
+            [
+              "JOHNSON_JOHNSON_2022_10K",
+              79,
+              23389
+            ],
+            [
+              "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+              12,
+              23117
+            ],
+            [
+              "JOHNSON_JOHNSON_2022_10K",
+              46,
+              23300
+            ],
+            [
+              "JOHNSON_JOHNSON_2022_10K",
+              109,
+              23505
+            ],
+            [
+              "JOHNSON_JOHNSON_2022_10K",
+              64,
+              23346
+            ],
+            [
+              "JOHNSON_JOHNSON_2022_10K",
+              34,
+              23263
+            ],
+            [
+              "JOHNSON_JOHNSON_2022Q4_EARNINGS",
+              10,
+              23114
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 30068,
+      "output_tokens": 697,
+      "seconds": 76.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate says growth is expected to accelerate to 6.0%, while the reference says it is expected to decelerate slightly from 3.6% to 3.5%.",
+        "input_tokens": 429,
+        "output_tokens": 151
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate answers yes based on later Q2 2023 guidance (6.0% growth), contradicting the reference answer and evidence passage, which show FY2023 adjusted EPS growth decelerating slightly from 3.6% in FY2022 to 3.5%.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 17745,
+        "output_tokens": 2446
+      }
+    },
+    {
+      "question_id": "financebench_id_00702",
+      "company": "Pfizer",
+      "question_type": "novel-generated",
+      "answer": "Yes. Pfizer’s fiscal 2019 net income was increased by two significant events outside its ordinary operations:\n\n- **Consumer Healthcare joint venture:** Pfizer combined its consumer healthcare business with GSK’s and received a 32% stake in the joint venture. It recognized an **$8.1 billion pre-tax gain**, or **$5.4 billion after tax**, on the transaction. (Pfizer, fiscal 2019 results, reported in the 2021 Form 10-K, p. 73.)\n- **Tax audit settlement:** A favorable IRS audit settlement produced **$1.4 billion in tax and interest benefits**. Pfizer identified this as a benefit that did not recur in the following year. (Pfizer, fiscal 2019 results, reported in the 2021 Form 10-K, p. 79.)\n\nFor context, Pfizer reported fiscal 2019 net income attributable to common shareholders of **$16.026 billion** in its later filing. (Pfizer 2021 Form 10-K, p. 57.)",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2019 net income significant gain divestiture discontinued operations exceptional unusual nonrecurring increased income",
+            "company": "Pfizer",
+            "fiscal_year": 2019,
+            "k": 10
+          },
+          "result": [
+            [
+              "PFIZER_2021_10K",
+              61,
+              29996
+            ],
+            [
+              "PFIZER_2021_10K",
+              48,
+              29955
+            ],
+            [
+              "PFIZER_2021_10K",
+              72,
+              30047
+            ],
+            [
+              "PFIZER_2021_10K",
+              108,
+              30201
+            ],
+            [
+              "PFIZER_2021_10K",
+              50,
+              29960
+            ],
+            [
+              "PFIZER_2021_10K",
+              48,
+              29954
+            ],
+            [
+              "PFIZER_2021_10K",
+              51,
+              29965
+            ],
+            [
+              "PFIZER_2021_10K",
+              57,
+              29986
+            ],
+            [
+              "PFIZER_2021_10K",
+              48,
+              29956
+            ],
+            [
+              "PFIZER_2021_10K",
+              72,
+              30046
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2019 net income increase 2019 gain consumer healthcare joint venture GSK transaction tax benefits",
+            "company": "Pfizer",
+            "fiscal_year": 2019,
+            "k": 10
+          },
+          "result": [
+            [
+              "PFIZER_2021_10K",
+              79,
+              30080
+            ],
+            [
+              "PFIZER_2021_10K",
+              73,
+              30049
+            ],
+            [
+              "PFIZER_2021_10K",
+              64,
+              30005
+            ],
+            [
+              "PFIZER_2021_10K",
+              79,
+              30078
+            ],
+            [
+              "PFIZER_2021_10K",
+              44,
+              29934
+            ],
+            [
+              "PFIZER_2021_10K",
+              26,
+              29867
+            ],
+            [
+              "PFIZER_2021_10K",
+              50,
+              29963
+            ],
+            [
+              "PFIZER_2021_10K",
+              73,
+              30052
+            ],
+            [
+              "PFIZER_2021_10K",
+              80,
+              30082
+            ],
+            [
+              "PFIZER_2021_10K",
+              74,
+              30054
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 9248,
+      "output_tokens": 540,
+      "seconds": 34.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The answer identifies the Consumer Healthcare JV transaction gain cited in the reference; the additional tax-settlement detail does not change that correct result.",
+        "input_tokens": 413,
+        "output_tokens": 320
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly answers yes and identifies the $8.1 billion pre-tax gain on the Consumer Healthcare JV transaction (matching the $8,107 million gain in the filing), along with accurate net income context and an additional non-recurring tax audit settlement.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18635,
+        "output_tokens": 1581
+      }
+    },
+    {
+      "question_id": "financebench_id_00790",
+      "company": "CVS Health",
+      "question_type": "domain-relevant",
+      "answer": "**CVS Health does not appear highly capital-intensive based on FY2022 data**, although a definitive comparison would require peer data.\n\n- CVS spent **$2.727 billion** on property and equipment against **$322.467 billion** in revenue: $2.727 billion ÷ $322.467 billion = **0.85%**. That is a small capital outlay relative to revenue. (CVS Health FY2022 Form 10-K, PDF pp. 111 and 179.)\n- The same spending was **16.9%** of operating cash flow: $2.727 billion ÷ $16.177 billion. (CVS Health FY2022 Form 10-K, PDF p. 111.)\n- CVS said approximately **73%** of its capital expenditures went to technology, digital and other strategic initiatives, rather than facilities. (CVS Health FY2022 Form 10-K, PDF p. 89.)\n\nThe qualification is that purchases of property and equipment do not capture all facility commitments: CVS also reported **$17.872 billion** in operating lease right-of-use assets at year-end. (CVS Health FY2022 Form 10-K, PDF p. 110.)",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "capital expenditures purchases property equipment 2022 2021 net revenues cash flows capital spending",
+            "company": "CVS Health",
+            "fiscal_year": 2022,
+            "k": 6
+          },
+          "result": [
+            [
+              "CVSHEALTH_2022_10K",
+              111,
+              21640
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              119,
+              21664
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              89,
+              21577
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              89,
+              21575
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              89,
+              21576
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              110,
+              21638
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 total revenues total assets property equipment net depreciation amortization capital intensity retail pharmacy stores",
+            "company": "CVS Health",
+            "fiscal_year": 2022,
+            "k": 6
+          },
+          "result": [
+            [
+              "CVSHEALTH_2022_10K",
+              85,
+              21566
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              179,
+              21840
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              86,
+              21568
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              179,
+              21839
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              84,
+              21560
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              83,
+              21556
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [
+        "0.85%",
+        "179"
+      ],
+      "model_calls": 2,
+      "input_tokens": 5918,
+      "output_tokens": 529,
+      "seconds": 33.5,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate concludes CVS is not highly capital-intensive, contradicting the reference’s conclusion that its low FY2022 ROA indicates an extensive asset base.",
+        "input_tokens": 504,
+        "output_tokens": 120
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The reference answer's 'Yes' conclusion is inconsistent with the passages because it relies on a low ROA (depressed by goodwill and one-time charges) despite fixed assets being only 5.6% of total assets and revenues exceeding total assets, whereas the candidate appropriately concludes CVS Health does not appear highly capital-intensive using accurate FY2022 metrics including revenue, capital expenditure intensity, and operating lease right-of-use assets.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 4750,
+        "output_tokens": 5101
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through review-err15-2x2.html (2026-11-30); reviewer note: 难以定义 capital-intensive"
+    },
+    {
+      "question_id": "financebench_id_00822",
+      "company": "Foot Locker",
+      "question_type": "novel-generated",
+      "answer": "Yes. Two examples in the filings show nominees receiving substantially more votes against than some or all of their peers:\n\n- **Foot Locker, fiscal 2022:** Richard A. Johnson received **16,105,005 votes against**, the most of any nominee. Dona D. Young had the next-highest total, **6,074,467**. Johnson’s total was about **2.7 times** hers: 16,105,005 ÷ 6,074,467. All nominees were elected. The filing also reports substantially more abstentions for the other nominees than for Johnson. *Source: Foot Locker Form 8-K, page 2.*\n- **PepsiCo, fiscal 2023:** Ramon L. Laguarta received **69,085,058 votes against** and Daniel Vasella received **61,979,746**. By comparison, Jennifer Bailey received **4,200,722**. All were elected. *Source: PepsiCo Form 8-K, page 3.*\n\nIf you had a particular company or meeting in mind, please specify it.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "election directors nominees votes against director nominees vote totals annual meeting significantly more votes against",
+            "company": "",
+            "fiscal_year": 2024,
+            "k": 20
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              25,
+              3056
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              25,
+              3055
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              1,
+              2986
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              2,
+              2988
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              28,
+              3063
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              28,
+              3064
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              1,
+              2987
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              8,
+              2999
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              27,
+              3060
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              23,
+              3048
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              14,
+              3016
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              23,
+              3047
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              27,
+              3061
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              3,
+              2990
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              4,
+              2992
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              12,
+              3011
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              22,
+              3043
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              14,
+              3017
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              7,
+              2996
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              24,
+              3053
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "nominees directors votes against withheld election annual stockholder meeting voting results",
+            "company": "",
+            "fiscal_year": 2023,
+            "k": 20
+          },
+          "result": [
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8275
+            ],
+            [
+              "ULTABEAUTY_2023_10K",
+              28,
+              30655
+            ],
+            [
+              "ULTABEAUTY_2023_10K",
+              47,
+              30703
+            ],
+            [
+              "AMCOR_2023_10K",
+              124,
+              12854
+            ],
+            [
+              "ULTABEAUTY_2023_10K",
+              97,
+              30815
+            ],
+            [
+              "AMCOR_2023_10K",
+              121,
+              12846
+            ],
+            [
+              "AMCOR_2023_10K",
+              121,
+              12845
+            ],
+            [
+              "AMCOR_2023_10K",
+              120,
+              12843
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              4,
+              8278
+            ],
+            [
+              "AMCOR_2023_10K",
+              127,
+              12861
+            ],
+            [
+              "NIKE_2023_10K",
+              96,
+              29344
+            ],
+            [
+              "AMCOR_2023_10K",
+              121,
+              12847
+            ],
+            [
+              "NIKE_2023_10K",
+              27,
+              29168
+            ],
+            [
+              "AMCOR_2023_10K",
+              120,
+              12844
+            ],
+            [
+              "AMCOR_2023_10K",
+              125,
+              12857
+            ],
+            [
+              "AMCOR_2023_10K",
+              119,
+              12839
+            ],
+            [
+              "NIKE_2023_10K",
+              96,
+              29345
+            ],
+            [
+              "AMCOR_2023_10K",
+              131,
+              12871
+            ],
+            [
+              "AMCOR_2023_10K",
+              126,
+              12858
+            ],
+            [
+              "BESTBUY_2023_10K",
+              66,
+              2969
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "director nominees votes against election voting results annual meeting director",
+            "company": "",
+            "fiscal_year": 2022,
+            "k": 20
+          },
+          "result": [
+            [
+              "AMD_2022_10K",
+              100,
+              13849
+            ],
+            [
+              "PEPSICO_2022_10K",
+              133,
+              7530
+            ],
+            [
+              "FOOTLOCKER_2022_8K_dated-2022-05-20",
+              2,
+              21931
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              311,
+              5199
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              225,
+              2113
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              180,
+              1990
+            ],
+            [
+              "AMERICANWATERWORKS_2022_10K",
+              138,
+              15320
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              248,
+              2164
+            ],
+            [
+              "CORNING_2022_10K",
+              122,
+              19859
+            ],
+            [
+              "AMD_2022_10K",
+              115,
+              13885
+            ],
+            [
+              "CORNING_2022_10K",
+              140,
+              19897
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              176,
+              1979
+            ],
+            [
+              "AMERICANWATERWORKS_2022_10K",
+              137,
+              15319
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              359,
+              5385
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              359,
+              5386
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              337,
+              5304
+            ],
+            [
+              "AMERICANEXPRESS_2022_10K",
+              178,
+              1983
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              347,
+              5343
+            ],
+            [
+              "JPMORGAN_2022_10K",
+              371,
+              5435
+            ],
+            [
+              "AMERICANWATERWORKS_2022_10K",
+              145,
+              15353
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Nominee For Against Abstain Broker Non-Votes election directors final voting results",
+            "company": "",
+            "fiscal_year": 2023,
+            "k": 15
+          },
+          "result": [
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8275
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              4,
+              8278
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8277
+            ],
+            [
+              "BESTBUY_2023_10K",
+              1,
+              2761
+            ],
+            [
+              "AMCOR_2023_10K",
+              127,
+              12861
+            ],
+            [
+              "AMCOR_2023_10K",
+              125,
+              12857
+            ],
+            [
+              "NIKE_2023_10K",
+              27,
+              29168
+            ],
+            [
+              "JPMORGAN_2023Q2_10Q",
+              190,
+              6055
+            ],
+            [
+              "AMCOR_2023_10K",
+              121,
+              12847
+            ],
+            [
+              "ULTABEAUTY_2023_10K",
+              47,
+              30703
+            ],
+            [
+              "AMCOR_2023_10K",
+              121,
+              12846
+            ],
+            [
+              "NIKE_2023_10K",
+              103,
+              29359
+            ],
+            [
+              "MICROSOFT_2023_10K",
+              101,
+              27748
+            ],
+            [
+              "AMCOR_2023_10K",
+              131,
+              12871
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              155,
+              8703
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Ian Cook Dina Dublon nominees votes against Ramon Laguarta",
+            "company": "PepsiCo",
+            "fiscal_year": 2023,
+            "k": 8
+          },
+          "result": [
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8275
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8276
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              4,
+              8278
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              76,
+              8485
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              156,
+              8704
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              157,
+              8705
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-30",
+              155,
+              8703
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8277
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Proposal 1 Name Votes For Votes Against Abstentions Johnson Feldman Drosos board",
+            "company": "Foot Locker",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "FOOTLOCKER_2022_8K_dated-2022-05-20",
+              2,
+              21931
+            ],
+            [
+              "FOOTLOCKER_2022_8K_dated-2022-05-20",
+              2,
+              21932
+            ],
+            [
+              "FOOTLOCKER_2022_8K_dated-2022-05-20",
+              2,
+              21933
+            ],
+            [
+              "FOOTLOCKER_2022_8K_dated_2022-08-19",
+              2,
+              21940
+            ],
+            [
+              "FOOTLOCKER_2022_8K_dated_2022-08-19",
+              28,
+              22000
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Nominee votes against for election directors annual meeting final voting results",
+            "company": "",
+            "fiscal_year": 2021,
+            "k": 10
+          },
+          "result": [
+            [
+              "LOCKHEEDMARTIN_2021_10K",
+              116,
+              24937
+            ],
+            [
+              "COCACOLA_2021_10K",
+              144,
+              18270
+            ],
+            [
+              "COCACOLA_2021_10K",
+              144,
+              18271
+            ],
+            [
+              "PFIZER_2021_10K",
+              116,
+              30228
+            ],
+            [
+              "COSTCO_2021_10K",
+              66,
+              20100
+            ],
+            [
+              "LOCKHEEDMARTIN_2021_10K",
+              119,
+              24947
+            ],
+            [
+              "AMERICANWATERWORKS_2021_10K",
+              149,
+              14839
+            ],
+            [
+              "VERIZON_2021_10K",
+              105,
+              31176
+            ],
+            [
+              "LOCKHEEDMARTIN_2021_10K",
+              118,
+              24944
+            ],
+            [
+              "AMERICANWATERWORKS_2021_10K",
+              141,
+              14802
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "annual meeting of shareholders election of directors nominees votes for votes against abstentions broker non votes",
+            "company": "",
+            "fiscal_year": 0,
+            "k": 10
+          },
+          "result": [
+            [
+              "FOOTLOCKER_2022_8K_dated-2022-05-20",
+              2,
+              21931
+            ],
+            [
+              "FOOTLOCKER_2022_8K_dated-2022-05-20",
+              2,
+              21933
+            ],
+            [
+              "MGMRESORTS_2020_10K",
+              119,
+              26326
+            ],
+            [
+              "PEPSICO_2023_8K_dated-2023-05-05",
+              3,
+              8275
+            ],
+            [
+              "MGMRESORTS_2020_10K",
+              121,
+              26329
+            ],
+            [
+              "PEPSICO_2022_10K",
+              133,
+              7530
+            ],
+            [
+              "AMD_2015_10K",
+              97,
+              13261
+            ],
+            [
+              "AMD_2022_10K",
+              100,
+              13849
+            ],
+            [
+              "AMCOR_2023_10K",
+              124,
+              12854
+            ],
+            [
+              "AMCOR_2023_10K",
+              121,
+              12846
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [
+        "2.7"
+      ],
+      "model_calls": 4,
+      "input_tokens": 101902,
+      "output_tokens": 770,
+      "seconds": 135.4,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate identifies Richard A. Johnson as receiving substantially more votes against than the other nominees.",
+        "input_tokens": 412,
+        "output_tokens": 150
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly answers yes and identifies Richard A. Johnson with accurate vote counts from the Foot Locker evidence passage, while reasonably noting another filing because the question did not specify a company.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18294,
+        "output_tokens": 2130
+      }
+    },
+    {
+      "question_id": "financebench_id_01107",
+      "company": "CVS Health",
+      "question_type": "domain-relevant",
+      "answer": "Yes. CVS Health disclosed significant legal matters spanning those years. Its **fiscal 2022 Form 10-K** describes developments from the earlier years as well, though it does not establish their current status.\n\n- **Opioid litigation:** CVS faced numerous federal and state claims concerning prescription opioids. In **2021**, an Ohio jury found CVS and other pharmacy chains liable; in **2022**, the court entered a **$651 million judgment jointly against the defendants**. CVS said it was appealing. It also reported **$5.8 billion in opioid litigation charges for 2022** and a proposed settlement with states and political subdivisions that would not resolve private plaintiffs’ claims. *(CVS Health, fiscal 2022 Form 10-K, PDF pp. 88 and 174–175.)*\n- **Aetna retirement-plan litigation:** Class actions filed in **2020** alleged fiduciary breaches and prohibited transactions involving the Aetna retirement plan’s investment in company stock. The consolidated case was dismissed in **2021**, then dismissed with prejudice in **2022** after an amended complaint. Plaintiffs appealed, and CVS said it was defending the claims. *(CVS Health, fiscal 2022 Form 10-K, PDF p. 177.)*\n- **Federal controlled-substances investigation:** CVS received a DEA administrative subpoena in **2020** concerning potential controlled-substances and false-claims violations, followed by a Justice Department information demand on similar subjects in **2022**. CVS said it was providing information; this was an investigation, not a disclosed finding of liability. *(CVS Health, fiscal 2022 Form 10-K, PDF p. 175.)*\n\nCVS cautioned that outcomes of its opioid matters could materially affect its business, financial condition, results or cash flows. The available source for the earlier years was the later filing, so this is **not a separate review of the fiscal 2020 and 2021 filings**. *(CVS Health, fiscal 2022 Form 10-K, PDF p. 175.)*",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "material legal proceedings ongoing litigation opioid government investigations lawsuits legal proceedings",
+            "company": "CVS Health",
+            "fiscal_year": 2022,
+            "k": 8
+          },
+          "result": [
+            [
+              "CVSHEALTH_2022_10K",
+              175,
+              21823
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21834
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21833
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              172,
+              21814
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              173,
+              21815
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              20,
+              21327
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              50,
+              21446
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              49,
+              21445
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "material legal proceedings ongoing litigation opioid government investigations lawsuits legal proceedings",
+            "company": "CVS Health",
+            "fiscal_year": 2021,
+            "k": 8
+          },
+          "result": [
+            [
+              "CVSHEALTH_2022_10K",
+              175,
+              21823
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21834
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21833
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              172,
+              21814
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              173,
+              21815
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              20,
+              21327
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              50,
+              21446
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              49,
+              21445
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "material legal proceedings ongoing litigation opioid government investigations lawsuits legal proceedings",
+            "company": "CVS Health",
+            "fiscal_year": 2020,
+            "k": 8
+          },
+          "result": [
+            [
+              "CVSHEALTH_2022_10K",
+              175,
+              21823
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21834
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21833
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              172,
+              21814
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              173,
+              21815
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              20,
+              21327
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              50,
+              21446
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              49,
+              21445
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Litigation and Regulatory Proceedings Opioid Litigation multidistrict 2020 2021 2022 trial verdict settlement",
+            "company": "CVS Health",
+            "fiscal_year": 2022,
+            "k": 12
+          },
+          "result": [
+            [
+              "CVSHEALTH_2022_10K",
+              175,
+              21823
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              174,
+              21819
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21833
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              174,
+              21821
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              174,
+              21820
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              172,
+              21814
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21834
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              49,
+              21445
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              93,
+              21590
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              174,
+              21822
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              50,
+              21446
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              88,
+              21573
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "legal proceedings securities litigation 2020 2021 2022 Aetna Medicare qui tam claims complaint pending",
+            "company": "CVS Health",
+            "fiscal_year": 2022,
+            "k": 12
+          },
+          "result": [
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21833
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21832
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              50,
+              21446
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              49,
+              21442
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              49,
+              21445
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              173,
+              21815
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              172,
+              21814
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              180,
+              21846
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              175,
+              21824
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              185,
+              21861
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              80,
+              21546
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              178,
+              21835
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2020 lawsuit filed federal complaint litigation 2021 case court 2022 litigation Aetna",
+            "company": "CVS Health",
+            "fiscal_year": 2022,
+            "k": 12
+          },
+          "result": [
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21833
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              177,
+              21832
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              64,
+              21501
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              180,
+              21846
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              80,
+              21546
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              175,
+              21823
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              185,
+              21861
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              101,
+              21617
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              168,
+              21802
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              174,
+              21819
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              51,
+              21453
+            ],
+            [
+              "CVSHEALTH_2022_10K",
+              164,
+              21790
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 30946,
+      "output_tokens": 954,
+      "seconds": 97.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "It correctly identifies significant ongoing legal matters, especially opioid litigation, but omits the reference’s usual-and-customary pricing and PBM litigation and investigations, as well as the cited opioid settlement amounts.",
+        "input_tokens": 729,
+        "output_tokens": 216
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate reaches the same affirmative conclusion as the reference and accurately supports it with material ongoing legal matters spanning 2020–2022 from the 2022 Form 10-K, including the opioid litigation and proposed settlement with states and political subdivisions described in the evidence passages, even though it cites different additional examples instead of the usual-and-customary pricing and PBM rebate lawsuits.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 18933,
+        "output_tokens": 6027
+      },
+      "human_verdict": "partially_correct",
+      "human_note": "entered by the project owner through review-err15-2x2.html (2026-11-30)"
+    },
+    {
+      "question_id": "financebench_id_01902",
+      "company": "Best Buy",
+      "question_type": "novel-generated",
+      "answer": "**Computing and Mobile Phones** was Best Buy’s top domestic product category by revenue in Q2 FY2024, generating **$3.674 billion**. It accounted for **41%** of domestic revenue.\n\nSource: Best Buy, Q2 FY2024 Form 10-Q, pp. 13 and 17.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Q2 fiscal 2024 domestic revenue product category computing mobile phones consumer electronics appliances second quarter category",
+            "company": "Best Buy",
+            "fiscal_year": 2024,
+            "k": 8
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3031
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              19,
+              3035
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              13,
+              3014
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              19,
+              3034
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3030
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3029
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              16,
+              3025
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              16,
+              3026
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "three months ended July 29 2023 domestic revenue product category computing mobile phones consumer electronics",
+            "company": "Best Buy",
+            "fiscal_year": 2024,
+            "k": 8
+          },
+          "result": [
+            [
+              "BESTBUY_2024Q2_10Q",
+              13,
+              3014
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              19,
+              3034
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3030
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              18,
+              3031
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              16,
+              3023
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              17,
+              3028
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              13,
+              3015
+            ],
+            [
+              "BESTBUY_2024Q2_10Q",
+              4,
+              2992
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 7622,
+      "output_tokens": 197,
+      "seconds": 35.1,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The reference identifies Entertainment as the best-performing category by growth at 9%, while the candidate names Computing and Mobile Phones based on revenue.",
+        "input_tokens": 282,
+        "output_tokens": 95
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate identifies Computing and Mobile Phones by total revenue size rather than top-line performance, whereas the reference and evidence passage show Entertainment performed best with 9.0% comparable sales growth while Computing and Mobile Phones declined 6.4%.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 17517,
+        "output_tokens": 2436
+      }
+    },
+    {
+      "question_id": "financebench_id_02119",
+      "company": "JPMorgan",
+      "question_type": "novel-generated",
+      "answer": "On a **book-value basis**, a JPMorgan Chase common shareholder could receive approximately **$82.31 per share**. That is not a prediction of what a bankruptcy liquidation would actually pay.\n\nAt March 31, 2021, JPMorgan reported:\n\n- Assets of **$3,689,336 million** and liabilities of **$3,408,622 million**. (Fiscal 2021 first-quarter report, pp. 12 and 81.)\n- Preferred stock of **$31,563 million** and **3,027.1 million** common shares outstanding. (Same report, pp. 81 and 3.)\n\nAssuming assets sold for their book values, liabilities were paid in full, and preferred shareholders received the recorded preferred-stock amount, the calculation is:\n\n**($3,689,336 million − $3,408,622 million − $31,563 million) ÷ 3,027.1 million shares ≈ $82.31 per common share.**\n\nJPMorgan also reported book value of **$82.31 per share** directly. (Fiscal 2021 first-quarter report, p. 3.)\n\nAn individual shareholder’s amount would depend on how many shares they owned. Actual liquidation proceeds could differ because asset sale prices, liquidation costs, and preferred shareholders’ contractual claims may differ from the book-value assumptions.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "March 31 2021 total assets total liabilities stockholders equity common shares outstanding book value per share JPMorgan Chase quarterly 10-Q",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 8
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              81,
+              3307
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              3,
+              3076
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              3,
+              3074
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              81,
+              3308
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              81,
+              3305
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              82,
+              3309
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              21,
+              3123
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              86,
+              3318
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "March 31 2021 common stockholders equity book value per share preferred stock shares outstanding",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 8
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              17,
+              3115
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              38,
+              3169
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              40,
+              3178
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              82,
+              3309
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              148,
+              3499
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              81,
+              3307
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              147,
+              3494
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              39,
+              3176
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"Total assets\" \"3,689,336\" \"3,408,622\" 2021 consolidated balance sheets",
+            "company": "JPMorgan",
+            "fiscal_year": 2021,
+            "k": 5
+          },
+          "result": [
+            [
+              "JPMORGAN_2021Q1_10Q",
+              12,
+              3103
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              3,
+              3076
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              12,
+              3104
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              81,
+              3307
+            ],
+            [
+              "JPMORGAN_2021Q1_10Q",
+              119,
+              3415
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 17804,
+      "output_tokens": 580,
+      "seconds": 54.2,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate gives $82.31 per share, whereas the reference answer is $66.56 per share.",
+        "input_tokens": 483,
+        "output_tokens": 69
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate reports book value per share ($82.31) instead of tangible book value per share ($66.56), which is the bankruptcy liquidation value per share supported by the reference answer and evidence passage.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 17584,
+        "output_tokens": 2147
+      }
+    },
+    {
+      "question_id": "financebench_id_02416",
+      "company": "Pfizer",
+      "question_type": "novel-generated",
+      "answer": "I don’t have the specific Form 10-K or its fiscal year. Pfizer’s **2023 second-quarter Form 10-Q, page 14**, identifies these acquisitions:\n\n- **GBT** — a biopharmaceutical company focused on underserved patient communities, including people with sickle cell disease.\n- **Biohaven** — the maker of the migraine treatment Nurtec ODT/Vydura.\n- **Arena** — a clinical-stage company developing therapies in gastroenterology, dermatology and cardiology.\n\nIf you share the Form 10-K or its fiscal year, I can check whether these are the companies mentioned in that report.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "three main companies acquired by Pfizer acquisitions acquired company business acquisition",
+            "company": "Pfizer",
+            "fiscal_year": 2023,
+            "k": 10
+          },
+          "result": [
+            [
+              "Pfizer_2023Q2_10Q",
+              14,
+              30340
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              14,
+              30341
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              16,
+              30349
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              62,
+              30521
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              61,
+              30520
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              17,
+              30354
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              37,
+              30422
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              41,
+              30440
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              50,
+              30476
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              17,
+              30353
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "acquisitions Pfizer acquired acquisition 10-K GBT Biohaven Arena",
+            "company": "Pfizer",
+            "fiscal_year": 2022,
+            "k": 12
+          },
+          "result": [
+            [
+              "Pfizer_2023Q2_10Q",
+              14,
+              30340
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              14,
+              30341
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              16,
+              30349
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              50,
+              30476
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              37,
+              30422
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              59,
+              30509
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              49,
+              30470
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              64,
+              30531
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              62,
+              30521
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              61,
+              30520
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              41,
+              30441
+            ],
+            [
+              "Pfizer_2023Q2_10Q",
+              41,
+              30440
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": false,
+      "numeric_match": null,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 13501,
+      "output_tokens": 448,
+      "seconds": 36.5,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate names GBT, Biohaven, and Arena instead of the companies in the reference: Trillium, Array, and Therachon.",
+        "input_tokens": 318,
+        "output_tokens": 70
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate cites a different filing (the 2023 Q2 Form 10-Q) and lists GBT, Biohaven, and Arena instead of the three acquired companies mentioned in the 10-K passages (Trillium, Array, and Therachon).",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 17888,
+        "output_tokens": 1624
+      }
+    },
+    {
+      "question_id": "financebench_id_04458",
+      "company": "Netflix",
+      "question_type": "metrics-generated",
+      "answer": "Netflix’s **FY2015 unadjusted EBITDA margin was approximately 5.43%**, using the cash-flow statement’s depreciation and amortization line for property, equipment and intangibles.\n\n| Input | Amount ($ thousands) | Source |\n|---|---:|---|\n| Operating income | 305,826 | Netflix FY2015 Form 10-K, statement of operations, PDF p. 40 |\n| Depreciation and amortization | 62,283 | Netflix FY2015 Form 10-K, statement of cash flows, PDF p. 42 |\n| Revenue | 6,779,511 | Netflix FY2015 Form 10-K, statement of operations, PDF p. 40 |\n\nEBITDA = 305,826 + 62,283 = **$368,109 thousand**\n\nEBITDA margin = 368,109 ÷ 6,779,511 × 100 = **5.43%**\n\nThis calculation excludes streaming and DVD content amortization, which Netflix reports separately in its cash-flow statement.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2015 consolidated statements of operations revenues operating income 2015",
+            "company": "Netflix",
+            "fiscal_year": 2015,
+            "k": 5
+          },
+          "result": [
+            [
+              "NETFLIX_2015_10K",
+              40,
+              27888
+            ],
+            [
+              "NETFLIX_2015_10K",
+              39,
+              27886
+            ],
+            [
+              "NETFLIX_2015_10K",
+              17,
+              27824
+            ],
+            [
+              "NETFLIX_2015_10K",
+              19,
+              27829
+            ],
+            [
+              "NETFLIX_2015_10K",
+              42,
+              27890
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2015 consolidated statements of cash flows depreciation and amortization 2015",
+            "company": "Netflix",
+            "fiscal_year": 2015,
+            "k": 5
+          },
+          "result": [
+            [
+              "NETFLIX_2015_10K",
+              42,
+              27890
+            ],
+            [
+              "NETFLIX_2015_10K",
+              59,
+              27939
+            ],
+            [
+              "NETFLIX_2015_10K",
+              17,
+              27825
+            ],
+            [
+              "NETFLIX_2015_10K",
+              30,
+              27866
+            ],
+            [
+              "NETFLIX_2015_10K",
+              39,
+              27886
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 2,
+      "input_tokens": 5102,
+      "output_tokens": 486,
+      "seconds": 34.0,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate calculates EBITDA margin as operating income plus cash-flow-statement depreciation and amortization divided by revenue, yielding 5.43%, which rounds to the reference 5.4%.",
+        "input_tokens": 453,
+        "output_tokens": 184
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately computes Netflix's FY2015 unadjusted EBITDA margin as 5.43% (matching the 5.4% reference answer within rounding) using the correct operating income, D&A, and revenue figures from the filing.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 5914,
+        "output_tokens": 1487
+      }
+    },
+    {
+      "question_id": "financebench_id_06741",
+      "company": "Walmart",
+      "question_type": "metrics-generated",
+      "answer": "Walmart’s **FY2018–FY2020 average unadjusted EBITDA margin was 6.2%**.\n\nUsing total revenue as the denominator and dollars in millions:\n\n| Fiscal year | Operating income | Depreciation & amortization | Total revenue | EBITDA margin |\n|---|---:|---:|---:|---:|\n| 2018 | 20,437 | 10,529 | 500,343 | 6.2% |\n| 2019 | 21,957 | 10,678 | 514,405 | 6.3% |\n| 2020 | 20,568 | 10,987 | 523,964 | 6.0% |\n\nThe simple average, calculated before rounding, is:\n\n\\[\n\\frac{\\frac{20,437+10,529}{500,343}+\\frac{21,957+10,678}{514,405}+\\frac{20,568+10,987}{523,964}}{3}\\times100=\\mathbf{6.2\\%}\n\\]\n\nSource: Walmart FY2020 Form 10-K, consolidated statements of income, p. 51, and consolidated statements of cash flows, p. 56.",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Walmart consolidated statements of income 2020 2019 2018 total revenues operating income",
+            "company": "Walmart",
+            "fiscal_year": 2020,
+            "k": 5
+          },
+          "result": [
+            [
+              "WALMART_2020_10K",
+              51,
+              32916
+            ],
+            [
+              "WALMART_2020_10K",
+              36,
+              32863
+            ],
+            [
+              "WALMART_2020_10K",
+              56,
+              32924
+            ],
+            [
+              "WALMART_2020_10K",
+              82,
+              33005
+            ],
+            [
+              "WALMART_2020_10K",
+              52,
+              32918
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Walmart consolidated statements of cash flows 2020 2019 2018 depreciation and amortization",
+            "company": "Walmart",
+            "fiscal_year": 2020,
+            "k": 5
+          },
+          "result": [
+            [
+              "WALMART_2020_10K",
+              56,
+              32924
+            ],
+            [
+              "WALMART_2020_10K",
+              35,
+              32859
+            ],
+            [
+              "WALMART_2020_10K",
+              81,
+              33004
+            ],
+            [
+              "WALMART_2020_10K",
+              51,
+              32916
+            ],
+            [
+              "WALMART_2020_10K",
+              81,
+              33003
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "Consolidated Statements of Cash Flows 2020 2019 2018 depreciation 10,987 cash flows fiscal years See accompanying notes",
+            "company": "Walmart",
+            "fiscal_year": 2020,
+            "k": 4
+          },
+          "result": [
+            [
+              "WALMART_2020_10K",
+              56,
+              32924
+            ],
+            [
+              "WALMART_2020_10K",
+              48,
+              32907
+            ],
+            [
+              "WALMART_2020_10K",
+              35,
+              32861
+            ],
+            [
+              "WALMART_2020_10K",
+              58,
+              32928
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": true,
+      "ungrounded": [],
+      "model_calls": 3,
+      "input_tokens": 11846,
+      "output_tokens": 616,
+      "seconds": 48.8,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate uses operating income plus cash-flow-statement depreciation and amortization over revenue, and its three-year average rounds to the reference result of 6.2%.",
+        "input_tokens": 506,
+        "output_tokens": 173
+      },
+      "second_judge": {
+        "verdict": "correct",
+        "reason": "The candidate accurately extracts operating income, depreciation and amortization, and total revenues for FY2018–FY2020 from the filing and correctly computes the 3-year average unadjusted EBITDA margin as 6.2%, matching the reference answer.",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 20427,
+        "output_tokens": 1865
+      }
+    },
+    {
+      "question_id": "financebench_id_10420",
+      "company": "AES Corporation",
+      "question_type": "metrics-generated",
+      "answer": "AES Corporation’s FY2022 **return on assets was −1.42%**.\n\n- FY2022 net loss: **$505 million** (FY2022 Form 10-K, consolidated statement of operations, p. 129).\n- Total assets: **$38,363 million** at FY2022 year-end and **$32,963 million** at FY2021 year-end (FY2022 Form 10-K, consolidated balance sheets, p. 128).\n\n\\[\n\\text{ROA}=\\frac{-\\$505\\text{ million}}{(\\$38{,}363\\text{ million}+\\$32{,}963\\text{ million})/2}\n=\\boxed{-1.42\\%}\n\\]",
+      "tool_calls": [
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 consolidated statements of operations net income 2022 2021 AES",
+            "company": "AES Corporation",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AES_2022_10K",
+              132,
+              11065
+            ],
+            [
+              "AES_2022_10K",
+              111,
+              11010
+            ],
+            [
+              "AES_2022_10K",
+              94,
+              10953
+            ],
+            [
+              "AES_2022_10K",
+              135,
+              11074
+            ],
+            [
+              "AES_2022_10K",
+              209,
+              11318
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "2022 consolidated balance sheets total assets December 31 2022 2021",
+            "company": "AES Corporation",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AES_2022_10K",
+              130,
+              11062
+            ],
+            [
+              "AES_2022_10K",
+              161,
+              11166
+            ],
+            [
+              "AES_2022_10K",
+              183,
+              11235
+            ],
+            [
+              "AES_2022_10K",
+              171,
+              11194
+            ],
+            [
+              "AES_2022_10K",
+              209,
+              11318
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"TOTAL ASSETS\" \"38,363\" \"32,963\"",
+            "company": "AES Corporation",
+            "fiscal_year": 2022,
+            "k": 3
+          },
+          "result": [
+            [
+              "AES_2022_10K",
+              84,
+              10924
+            ],
+            [
+              "AES_2022_10K",
+              130,
+              11063
+            ],
+            [
+              "AES_2022_10K",
+              183,
+              11235
+            ]
+          ]
+        },
+        {
+          "tool": "search_filings",
+          "input": {
+            "query": "\"NET LOSS\" \"(505)\" \"(546)\" consolidated statements operations",
+            "company": "AES Corporation",
+            "fiscal_year": 2022,
+            "k": 5
+          },
+          "result": [
+            [
+              "AES_2022_10K",
+              86,
+              10930
+            ],
+            [
+              "AES_2022_10K",
+              84,
+              10922
+            ],
+            [
+              "AES_2022_10K",
+              132,
+              11066
+            ],
+            [
+              "AES_2022_10K",
+              180,
+              11226
+            ],
+            [
+              "AES_2022_10K",
+              199,
+              11290
+            ]
+          ]
+        }
+      ],
+      "evidence_hit": true,
+      "numeric_match": false,
+      "ungrounded": [
+        "-1.42\\%"
+      ],
+      "model_calls": 3,
+      "input_tokens": 14351,
+      "output_tokens": 457,
+      "seconds": 66.9,
+      "rewrites": 0,
+      "foreign_script": false,
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly identifies a negative ROA, but its −1.42% result does not match the reference value of −0.02 (−2%).",
+        "input_tokens": 389,
+        "output_tokens": 1339
+      },
+      "second_judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate used consolidated net loss of -$505 million instead of net loss attributable to The AES Corporation of -$546 million, yielding -1.42% (-0.0142) rather than the reference answer of -0.02 (-1.53%).",
+        "model": "gemini-4-neon-medium",
+        "input_tokens": 6681,
+        "output_tokens": 6398
+      },
+      "human_verdict": "incorrect",
+      "human_note": "entered by the project owner through review-err15-2x2.html (2026-11-30)"
+    }
+  ],
+  "summary": {
+    "questions": 15,
+    "errors": 0,
+    "no_verdict": 0,
+    "accuracy": 0.467,
+    "correct_or_partial": 0.533,
+    "refusal_rate": 0.0,
+    "numeric_match": 0.5,
+    "numeric_questions": 4,
+    "all_figures_found": 0.667,
+    "figures_found_share": 0.95,
+    "evidence_hit": 0.867,
+    "rewritten": 0,
+    "foreign_script": 0,
+    "second_judged": 15,
+    "second_judge_agreement": 0.733,
+    "human_reviewed": 4,
+    "judge_agreement": 0.25,
+    "model_calls": 43,
+    "input_tokens": 351131,
+    "output_tokens": 8067,
+    "median_seconds": 48.8,
+    "judge_input_tokens": 6304,
+    "judge_output_tokens": 3535,
+    "agent_cost_usd": 0.3915,
+    "judge_cost_usd": 0.0024
+  }
+}

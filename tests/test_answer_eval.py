@@ -237,6 +237,7 @@ def test_cost_from_tokens():
     from finrag.answer_eval import token_cost
 
     assert token_cost("azure:gpt-6-luna", 1_000_000, 200_000) == 0.2
+    assert token_cost("azure:gpt-6.1-terra", 1_000_000, 1_000_000) == 6.0
     assert token_cost("unknown:model", 1, 1) is None
     records = [
         {

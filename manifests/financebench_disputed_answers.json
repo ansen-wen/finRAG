@@ -3,7 +3,9 @@
   "method": "Candidates are answers on which the two judges disagreed and the human verdict differed from the first judge (which grades against the reference answer). An entry is listed when the second judge's reason states that the reference answer is wrong, uses a narrower or non-standard definition than the question asks for, or is rounded or formatted so that a correct answer does not match. The project owner confirmed each verdict through the review page. Reasons are summaries of the second judge's reasons.",
   "source_run": "results/answers/2026-11-29-azure-gpt-6-luna-150-pdf_only.json",
   "additional_source_runs": [
-    "results/answers/2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.json"
+    "results/answers/2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.json",
+    "results/answers/2026-11-30-azure-gpt-6.1-terra-err15-rerank-v2m3-pdf_only.json",
+    "results/answers/2026-11-30-azure-gpt-6.1-terra-err15-rerank-v2m3-rules-v1-pdf_only.json"
   ],
   "second_judge": "gemini-4-neon-medium",
   "review_date": "2026-11-29",
@@ -19,7 +21,7 @@
     {"financebench_id": "financebench_id_00460", "category": "narrower_definition", "reason": "Reference counts domestic stores only; the question does not restrict to domestic stores."},
     {"financebench_id": "financebench_id_00540", "category": "narrower_definition", "reason": "Reference divides by ending inventory; the standard inventory turnover uses average inventory."},
     {"financebench_id": "financebench_id_00585", "category": "reference_error", "reason": "Reference inverts the sign of the tax line when computing the effective tax rate on a pre-tax loss."},
-    {"financebench_id": "financebench_id_00790", "category": "reference_error", "reason": "Reference conclusion on capital intensity is not supported by the evidence; the answer was still judged incorrect for a wrong figure."},
+    {"financebench_id": "financebench_id_00790", "category": "reference_error", "reason": "Reference conclusion on capital intensity is not supported by the evidence, and the term has no standard threshold; the project owner judged answers that conclude otherwise correct in the 2026-11-30 runs."},
     {"financebench_id": "financebench_id_00799", "category": "narrower_definition", "reason": "Reference quick ratio includes prepaid expenses and assets held for sale in quick assets."},
     {"financebench_id": "financebench_id_00807", "category": "narrower_definition", "reason": "Reference quick ratio includes prepaid and other current assets in quick assets."},
     {"financebench_id": "financebench_id_01328", "category": "reference_error", "reason": "Reference treats restructuring costs as outlined on the income statement; they are embedded in other line items."},

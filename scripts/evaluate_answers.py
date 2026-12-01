@@ -42,18 +42,22 @@ from finrag.answer_records import (  # noqa: E402
     apply_human_verdicts,
     count_human_verdicts,
     new_run_data,
+    page_texts,
     parse_agy_reply,
     pending_questions,
     record_quota_after,
     rescore_record,
     review_rows,
     score_answer_result,
+    target_line,
 )
 from finrag.config import (  # noqa: E402
     AGENT_MODEL,
     AMD_BASE_URL,
     AMD_TEMPERATURE,
+    ANSWER_RULES,
     EMBED_MODEL,
+    JUDGE_MODEL,
     PAGE_WINDOW,
     RERANK_MODEL,
     api_model_id,
@@ -116,8 +120,10 @@ def used_today_usd() -> float | None:
     return float(value) if value is not None else None
 
 
-def evaluate_one(question: dict[str, Any], tools: tuple[str, ...], client: Any) -> dict[str, Any]:
-    """Answer and score one question."""
+def evaluate_one(
+    question: dict[str, Any], tools: tuple[str, ...], client: Any, judge: tuple[Any, str]
+) -> dict[str, Any]:
+    """Answer one question with client and grade it with judge (client, model)."""
     record: dict[str, Any] = {
         "question_id": question["financebench_id"],
         "company": question["company"],
@@ -131,14 +137,14 @@ def evaluate_one(question: dict[str, Any], tools: tuple[str, ...], client: Any) 
     record |= score_answer_result(question, result)
     try:
         record["judge"] = judge_answer(
-            client, AGENT_MODEL, question["question"], question["answer"], result.text
+            judge[0], judge[1], question["question"], question["answer"], result.text
         )
     except Exception as exc:  # keep the answer; the judge can be rerun or replaced by review
         record["judge"] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
     return record
 
 
-def rejudge(data: dict[str, Any], client: Any, path: Path) -> None:
+def rejudge(data: dict[str, Any], judge: tuple[Any, str], path: Path) -> None:
     """Ask the judge again for answers whose verdict failed (for example HTTP 429)."""
     questions = {q["financebench_id"]: q for q in subset_questions()}
     for r in data["records"]:
@@ -146,7 +152,7 @@ def rejudge(data: dict[str, Any], client: Any, path: Path) -> None:
             continue
         q = questions[r["question_id"]]
         try:
-            r["judge"] = judge_answer(client, AGENT_MODEL, q["question"], q["answer"], r["answer"])
+            r["judge"] = judge_answer(judge[0], judge[1], q["question"], q["answer"], r["answer"])
         except Exception as exc:  # keep the error; the next run tries again
             r["judge"] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
         save(path, data)
@@ -243,24 +249,6 @@ def second_judge(path: Path, model: str, include_reviewed: bool) -> None:
     print(json.dumps(data["summary"], indent=2))
 
 
-def page_texts(conn: Any, call: dict[str, Any]) -> list[str]:
-    """Return the chunk text a stored search_filings call returned.
-
-    Calls stored with chunk ids give the exact chunks; older calls stored only
-    (filing_id, page), so every chunk of those pages is used.
-    """
-    texts: list[str] = []
-    for item in call["result"]:
-        if len(item) == 3:
-            rows = conn.execute("select text from chunks where chunk_id = %s", (item[2],))
-        else:
-            rows = conn.execute(
-                "select text from chunks where filing_id = %s and page = %s", (item[0], item[1])
-            )
-        texts.extend(row["text"] for row in rows.fetchall())
-    return texts
-
-
 def rescore(path: Path) -> None:
     """Recompute the automatic measures from the stored answers and tool calls."""
     from finrag.db import connect
@@ -301,12 +289,16 @@ def run(config: str, limit: int | None, out: Path | None, manifest: Path = MANIF
     else:
         started = datetime.now(UTC).isoformat(timespec="seconds")
         setup = (EMBED_MODEL, describe_database(database_url()), RERANK_MODEL, PAGE_WINDOW)
-        data = new_run_data(config, AGENT_MODEL, AMD_TEMPERATURE, started, used_today_usd(), *setup)
-    rejudge(data, client, path)
+        data = new_run_data(
+            config, AGENT_MODEL, AMD_TEMPERATURE, started, used_today_usd(), *setup, ANSWER_RULES
+        )
+    judge_model = data["run"]["judge_model"]
+    judge = (client if judge_model == AGENT_MODEL else make_client(judge_model), judge_model)
+    rejudge(data, judge, path)
     todo = pending_questions(data, subset_questions(manifest), limit)
     for n, question in enumerate(todo, start=1):
         start = time.perf_counter()
-        record = evaluate_one(question, CONFIGS[config], client)
+        record = evaluate_one(question, CONFIGS[config], client, judge)
         data["records"].append(record)
         save(path, data)
         verdict = record.get("judge", {}).get("verdict") or record.get("error", "no verdict")
@@ -376,8 +368,7 @@ def main() -> int:
     grade.add_argument("--judge-model", help="grade with another model; writes a copy")
     args = parser.parse_args()
     if args.command == "run":
-        pw = f"; page_window={PAGE_WINDOW}" if PAGE_WINDOW is not None else ""
-        print(f"Target: {describe_database(database_url())}; {EMBED_MODEL}; {AGENT_MODEL}{pw}")
+        print(target_line(database_url(), AGENT_MODEL, PAGE_WINDOW, ANSWER_RULES, JUDGE_MODEL))
         print(f"-> {run(args.config, args.limit, args.out, args.manifest)}")
     elif args.command == "second-judge":
         second_judge(args.results, args.model, args.include_reviewed)

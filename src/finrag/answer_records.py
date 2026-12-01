@@ -15,7 +15,7 @@ from .answer_eval import (
     retrieved_pages,
     ungrounded_figures,
 )
-from .config import provider_of
+from .config import EMBED_MODEL, JUDGE_MODEL, describe_database, provider_of
 from .evaluation import evidence_pages
 
 __all__ = [
@@ -26,12 +26,14 @@ __all__ = [
     "apply_human_verdicts",
     "count_human_verdicts",
     "new_run_data",
+    "page_texts",
     "parse_agy_reply",
     "pending_questions",
     "record_quota_after",
     "rescore_record",
     "review_rows",
     "score_answer_result",
+    "target_line",
     "tool_calls",
 ]
 
@@ -142,6 +144,42 @@ def parse_agy_reply(stdout: str, model: str) -> dict[str, Any]:
     }
 
 
+def page_texts(conn: Any, call: dict[str, Any]) -> list[str]:
+    """Return the chunk text a stored search_filings call returned.
+
+    Calls stored with chunk ids give the exact chunks; older calls stored only
+    (filing_id, page), so every chunk of those pages is used.
+    """
+    texts: list[str] = []
+    for item in call["result"]:
+        if len(item) == 3:
+            rows = conn.execute("select text from chunks where chunk_id = %s", (item[2],))
+        else:
+            rows = conn.execute(
+                "select text from chunks where filing_id = %s and page = %s", (item[0], item[1])
+            )
+        texts.extend(row["text"] for row in rows.fetchall())
+    return texts
+
+
+def target_line(
+    url: str,
+    model: str,
+    page_window: int | None,
+    answer_rules: str | None,
+    judge_model: str | None = None,
+) -> str:
+    """Return the "Target:" line of a run: database, embedding model, agent model, options.
+
+    page_window and answer_rules are added only when they are on, and judge only when
+    it differs from the agent model.
+    """
+    line = f"Target: {describe_database(url)}; {EMBED_MODEL}; {model}"
+    judge = judge_model if judge_model and judge_model != model else None
+    options = {"page_window": page_window, "answer_rules": answer_rules, "judge": judge}
+    return line + "".join(f"; {k}={v}" for k, v in options.items() if v is not None)
+
+
 def new_run_data(
     config: str,
     model: str,
@@ -152,11 +190,12 @@ def new_run_data(
     database: str | None = None,
     rerank_model: str | None = None,
     page_window: int | None = None,
+    answer_rules: str | None = None,
 ) -> dict[str, Any]:
     """Build the initial result structure for a new evaluation run.
 
-    embedding_model, database, rerank_model and page_window record which retrieval setup
-    produced the answers.
+    embedding_model, database, rerank_model, page_window and answer_rules (None when off)
+    record the setup. The judge is JUDGE_MODEL, or the agent model when that is empty.
     """
     temperature: dict[str, float] | str = (
         {"agent": amd_temperature, "judge": amd_temperature}
@@ -166,7 +205,7 @@ def new_run_data(
     return {
         "run": {
             "model": model,
-            "judge_model": model,
+            "judge_model": JUDGE_MODEL or model,
             "config": config,
             "tools": list(CONFIGS[config]),
             "temperature": temperature,
@@ -176,6 +215,7 @@ def new_run_data(
             **({"database": database} if database else {}),
             **({"rerank_model": rerank_model} if rerank_model else {}),
             **({"page_window": page_window} if page_window is not None else {}),
+            "answer_rules": answer_rules,
         },
         "used_today_usd": {"before": before_usd},
         "records": [],
