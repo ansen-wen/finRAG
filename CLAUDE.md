@@ -7,6 +7,8 @@ in one PostgreSQL + pgvector database. See README.md for setup.
 - `sql/schema.sql`: tables and indexes. It must stay safe to run more than once.
 - `src/finrag/`: library code (config, db, embed, tools, agent).
 - `scripts/`: command-line entry points.
+- `src/finrag/orchestration/`: Dagster assets, jobs, schedules and sensor (ADR 0024). Assets call
+  library functions; they never duplicate script logic, and they write only to `development`.
 - `tests/`: pytest tests. Database tests use synthetic data only (company "SampleCo", fiscal year 2099).
 - `docs/adr/`: architecture decision records.
 - `manifests/`: data manifests (ids, links, SHA-256). Downloaded files go to `data/`, never committed.

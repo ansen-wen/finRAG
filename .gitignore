@@ -11,3 +11,4 @@ data/
 node_modules/
 CLAUDE.local.md
 .coverage
+.dagster_home/

@@ -113,6 +113,52 @@ returns boolean language sql stable as $$
             ) as allowed(name) where allowed.name = lower(company_name)))
 $$;
 
+-- Bank of Canada Valet time series (one row per series and date).
+create table if not exists rate_observations (
+  series_id  text not null,
+  obs_date   date not null,
+  value      numeric not null,
+  fetched_at timestamptz not null default now(),
+  primary key (series_id, obs_date)
+);
+
+-- SEC Form N-PORT: one row per fund report in a quarterly data set, then its holdings of
+-- FinanceBench companies only.
+create table if not exists nport_funds (
+  accession_number  text primary key,
+  quarter           text not null,       -- data set key, for example 2026q3
+  series_id         text not null,
+  series_name       text,
+  registrant_name   text,
+  submission_type   text,
+  report_date       date,                -- date the holdings are reported as of
+  fiscal_year_end   date,
+  filing_date       date,
+  total_assets      numeric,
+  net_assets        numeric,
+  loaded_at         timestamptz not null default now()
+);
+create index if not exists nport_funds_series on nport_funds (series_id, report_date);
+
+create table if not exists nport_holdings (
+  accession_number   text not null references nport_funds (accession_number) on delete cascade,
+  holding_id         text not null,
+  company            text not null,      -- FinanceBench company, matched by CUSIP
+  issuer_name        text,
+  issuer_lei         text,
+  issuer_cusip       text,
+  issuer_title       text,
+  balance            numeric,
+  unit               text,
+  currency_code      text,
+  value_usd          numeric,
+  pct_net_assets     numeric,
+  asset_category     text,
+  investment_country text,
+  primary key (accession_number, holding_id)
+);
+create index if not exists nport_holdings_company on nport_holdings (company);
+
 alter table filings enable row level security;
 alter table chunks enable row level security;
 alter table facts enable row level security;
@@ -126,6 +172,7 @@ end $$;
 grant finrag_app to current_user;
 grant usage on schema public to finrag_app;
 grant select on filings, chunks, facts, concept_aliases to finrag_app;
+grant select on rate_observations, nport_funds, nport_holdings to finrag_app;
 grant execute on function finrag_filing_visible(text, text) to finrag_app;
 
 do $$

@@ -9,27 +9,20 @@ Run `python scripts/financebench.py fetch` first.
 """
 
 import argparse
-import json
 import os
 import sys
-import time
 from pathlib import Path
-from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from finrag.config import database_url, describe_database  # noqa: E402
-from finrag.db import apply_schema, connect  # noqa: E402
-from finrag.embed import MODEL_MAX_TOKENS, count_tokens, embed_documents  # noqa: E402
+from finrag.db import apply_schema  # noqa: E402
+from finrag.embed import MODEL_MAX_TOKENS  # noqa: E402
 from finrag.ingest import (  # noqa: E402
-    build_chunks,
-    filing_row,
-    load_filing,
-    needs_load,
     pipeline_version,
-    stored_state,
 )
-from finrag.pdf_text import extract_pages, library_version  # noqa: E402
+from finrag.ingest_pipeline import ingest, load_documents  # noqa: E402
+from finrag.pdf_text import library_version  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET_VARIABLES = {"development": "DATABASE_URL", "production": "PRODUCTION_DATABASE_URL"}
@@ -44,30 +37,6 @@ def select_target(target: str) -> None:
     os.environ["DATABASE_URL"] = url
 
 
-def ingest(documents: list[dict[str, Any]], pdf_dir: Path, version: str) -> dict[str, int]:
-    """Load every changed document. Return counts of loaded and skipped filings and chunks."""
-    stats = {"loaded": 0, "skipped": 0, "chunks": 0, "max_tokens": 0}
-    with connect() as conn:
-        for document in documents:
-            row = filing_row(document)
-            if not needs_load(stored_state(conn, row["filing_id"]), row["source_sha256"], version):
-                stats["skipped"] += 1
-                continue
-            start = time.perf_counter()
-            pages = extract_pages(pdf_dir / f"{row['filing_id']}.pdf")
-            chunks = build_chunks(row, pages, count_tokens)
-            load_filing(conn, row, chunks, embed_documents, version)
-            longest = max((count_tokens(c.embedding_input()) for c in chunks), default=0)
-            stats["max_tokens"] = max(stats["max_tokens"], longest)
-            stats["loaded"] += 1
-            stats["chunks"] += len(chunks)
-            print(
-                f"loaded {row['filing_id']}: {len(pages)} pages, {len(chunks)} chunks, "
-                f"longest {longest} tokens, {time.perf_counter() - start:.1f}s"
-            )
-    return stats
-
-
 def main() -> int:
     """Parse arguments, apply the schema, and load the manifest documents."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -80,7 +49,7 @@ def main() -> int:
     select_target(args.target)
     print(f"Target: {args.target}, {describe_database(database_url())}")
     apply_schema()
-    documents = json.loads(args.manifest.read_text(encoding="utf-8"))["documents"]
+    documents = load_documents(args.manifest)
     version = pipeline_version(library_version())
     stats = ingest(documents, args.pdf_dir, version)
     print(

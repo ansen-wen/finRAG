@@ -1,0 +1,9 @@
+{
+  "source": "SEC EDGAR series and class information for Vanguard Index Funds (CIK 0000036405), https://www.sec.gov/Archives/edgar/data/34066/000168386324004643/0001683863-24-004643-index.html",
+  "note": "Large US equity index funds, chosen because they hold most of the FinanceBench companies. Only these series are loaded, to stay within the Neon storage limit.",
+  "series": [
+    {"series_id": "S000002839", "name": "Vanguard 500 Index Fund"},
+    {"series_id": "S000002840", "name": "Vanguard Value Index Fund"},
+    {"series_id": "S000002842", "name": "Vanguard Growth Index Fund"}
+  ]
+}
