@@ -112,3 +112,6 @@ bge `both`, 3.0 and 3.2 for Qwen3 `both`.
   agreement of the query vectors was checked.
 - **Change the agent model at the same time** (Terra or Sol). Rejected: two changed
   factors cannot be separated.
+
+## Note (2026-11-30)
+The human verdict for `00299` in the bge `both` run 1 was revised from correct to incorrect (ADR 0021). That row becomes 0.795 accuracy after review and 0.897 correct or partial, instead of 0.821 and 0.923.

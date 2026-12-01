@@ -11,7 +11,33 @@
     "label_use": "The agent receives only the question text. Gold answers and evidence pages are used only for scoring (numeric_match, evidence_hit, judge).",
     "embedding_model": "BAAI/bge-small-en-v1.5",
     "database": "ep-dawn-pond-behjjail (pooled), database neondb",
-    "rerank_model": "BAAI/bge-reranker-v2-m3-int8"
+    "rerank_model": "BAAI/bge-reranker-v2-m3-int8",
+    "audit_sample": {
+      "ids": [
+        "financebench_id_00070",
+        "financebench_id_00302",
+        "financebench_id_00517",
+        "financebench_id_00566",
+        "financebench_id_00606",
+        "financebench_id_00669",
+        "financebench_id_00735",
+        "financebench_id_00917",
+        "financebench_id_01091",
+        "financebench_id_01107",
+        "financebench_id_01279",
+        "financebench_id_01484",
+        "financebench_id_01930",
+        "financebench_id_01964",
+        "financebench_id_02608",
+        "financebench_id_02987",
+        "financebench_id_03031",
+        "financebench_id_03718",
+        "financebench_id_04080",
+        "financebench_id_10420"
+      ],
+      "seed": 20261130,
+      "n": 20
+    }
   },
   "used_today_usd": {
     "before": null,
@@ -211,7 +237,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18677,
         "output_tokens": 909
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_00080",
@@ -696,7 +725,9 @@
       "question_id": "financebench_id_00283",
       "company": "Pfizer",
       "question_type": "novel-generated",
-      "error": "RuntimeError: No final answer after 8 tool rounds."
+      "error": "RuntimeError: No final answer after 8 tool rounds.",
+      "error_category": "run_error",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00288",
@@ -933,7 +964,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18719,
         "output_tokens": 2469
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00302",
@@ -1012,7 +1045,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18051,
         "output_tokens": 959
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_00382",
@@ -2014,7 +2050,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 5148,
         "output_tokens": 2417
-      }
+      },
+      "error_category": "subjective_threshold",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00517",
@@ -2205,7 +2243,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18389,
         "output_tokens": 1451
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_00521",
@@ -2810,7 +2851,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18248,
         "output_tokens": 1103
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_00585",
@@ -3068,7 +3112,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18479,
         "output_tokens": 1751
-      }
+      },
+      "error_category": "ambiguous_question",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00603",
@@ -3513,7 +3559,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18732,
         "output_tokens": 2113
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_00651",
@@ -3587,7 +3636,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4693,
         "output_tokens": 2999
-      }
+      },
+      "error_category": "unsupported_figure",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00669",
@@ -3714,7 +3765,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18131,
         "output_tokens": 985
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_00678",
@@ -4148,7 +4202,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4652,
         "output_tokens": 1459
-      }
+      },
+      "error_category": "retrieval_miss",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00705",
@@ -5298,7 +5354,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18251,
         "output_tokens": 1261
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_00746",
@@ -5519,7 +5578,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 19811,
         "output_tokens": 3773
-      }
+      },
+      "error_category": "subjective_threshold",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00799",
@@ -5739,7 +5800,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4462,
         "output_tokens": 1579
-      }
+      },
+      "error_category": "ambiguous_question",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00839",
@@ -6108,7 +6171,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4198,
         "output_tokens": 1085
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_00941",
@@ -7868,7 +7934,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4963,
         "output_tokens": 1655
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_01107",
@@ -8116,7 +8185,12 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18049,
         "output_tokens": 1893
-      }
+      },
+      "human_verdict": "partially_correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true,
+      "error_category": "incomplete",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_01148",
@@ -8790,7 +8864,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4271,
         "output_tokens": 883
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_01290",
@@ -9693,7 +9770,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18123,
         "output_tokens": 859
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_01487",
@@ -10240,7 +10320,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 17722,
         "output_tokens": 3573
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_01911",
@@ -10814,7 +10896,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 17823,
         "output_tokens": 2291
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_01935",
@@ -11134,7 +11219,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18727,
         "output_tokens": 957
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_01981",
@@ -11516,7 +11604,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18394,
         "output_tokens": 1677
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_02416",
@@ -11831,7 +11921,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4275,
         "output_tokens": 1341
-      }
+      },
+      "error_category": "ambiguous_question",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_02419",
@@ -12113,7 +12205,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4625,
         "output_tokens": 1433
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_02981",
@@ -12315,7 +12410,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 5114,
         "output_tokens": 1091
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_03029",
@@ -12450,7 +12548,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18485,
         "output_tokens": 1027
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_03069",
@@ -13145,7 +13246,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18123,
         "output_tokens": 1232
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_03838",
@@ -13742,7 +13846,10 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4505,
         "output_tokens": 1147
-      }
+      },
+      "human_verdict": "correct",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true
     },
     {
       "question_id": "financebench_id_04103",
@@ -14418,7 +14525,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 5977,
         "output_tokens": 1976
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_04481",
@@ -15851,7 +15960,9 @@
         "output_tokens": 5140
       },
       "human_verdict": "partially_correct",
-      "human_note": "entered by the project owner through review-rerank-v2m3-150.html (2026-11-29)"
+      "human_note": "entered by the project owner through review-rerank-v2m3-150.html (2026-11-29)",
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_07507",
@@ -16844,7 +16955,12 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 7642,
         "output_tokens": 8738
-      }
+      },
+      "human_verdict": "incorrect",
+      "human_note": "entered by the project owner through audit-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30)",
+      "audit": true,
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_10499",
@@ -17041,8 +17157,8 @@
     "foreign_script": 0,
     "second_judged": 149,
     "second_judge_agreement": 0.893,
-    "human_reviewed": 16,
-    "judge_agreement": 0.0,
+    "human_reviewed": 36,
+    "judge_agreement": 0.556,
     "model_calls": 407,
     "input_tokens": 1570506,
     "output_tokens": 83593,

@@ -112,3 +112,6 @@ that the judge alone cannot be trusted. The files are kept in `results/answers/`
   design; the reviewer checks those calculations.
 - Revisit in step 7 (150 questions), where questions with several documents and more
   metric questions may show whether `get_fact` adds accuracy.
+
+## Note (2026-11-30)
+The project owner revised the human verdict for `00299` from correct to incorrect (ADR 0021). With the 11 human verdicts, `both` now has accuracy 0.795 and correct or partial 0.897, instead of 0.821 and 0.923.

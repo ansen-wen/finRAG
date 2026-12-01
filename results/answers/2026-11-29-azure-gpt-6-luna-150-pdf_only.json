@@ -1234,7 +1234,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 19498,
         "output_tokens": 2090
-      }
+      },
+      "error_category": "wrong_document_or_period",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00288",
@@ -1414,7 +1416,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4955,
         "output_tokens": 2741
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00302",
@@ -2438,7 +2442,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 5464,
         "output_tokens": 2995
-      }
+      },
+      "error_category": "subjective_threshold",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00517",
@@ -3092,7 +3098,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4953,
         "output_tokens": 2799
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00585",
@@ -3515,7 +3523,9 @@
         "output_tokens": 1483
       },
       "human_verdict": "incorrect",
-      "human_note": "entered by the project owner through review-pdf-150.html (2026-11-29)"
+      "human_note": "entered by the project owner through review-pdf-150.html (2026-11-29)",
+      "error_category": "ambiguous_question",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00603",
@@ -4134,7 +4144,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 19372,
         "output_tokens": 3702
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00669",
@@ -4775,7 +4787,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 19320,
         "output_tokens": 919
-      }
+      },
+      "error_category": "retrieval_miss",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00705",
@@ -5425,7 +5439,9 @@
       "question_id": "financebench_id_00735",
       "company": "PepsiCo",
       "question_type": "domain-relevant",
-      "error": "RuntimeError: No final answer after 8 tool rounds."
+      "error": "RuntimeError: No final answer after 8 tool rounds.",
+      "error_category": "run_error",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00746",
@@ -5740,7 +5756,9 @@
         "output_tokens": 7641
       },
       "human_verdict": "incorrect",
-      "human_note": "entered by the project owner through review-pdf-150.html (2026-11-29)"
+      "human_note": "entered by the project owner through review-pdf-150.html (2026-11-29)",
+      "error_category": "subjective_threshold",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00799",
@@ -6012,7 +6030,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4594,
         "output_tokens": 1173
-      }
+      },
+      "error_category": "ambiguous_question",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_00839",
@@ -8314,7 +8334,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4730,
         "output_tokens": 2321
-      }
+      },
+      "error_category": "incomplete",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_01148",
@@ -10892,7 +10914,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18565,
         "output_tokens": 4016
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_01911",
@@ -11191,7 +11215,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 5195,
         "output_tokens": 2119
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_01912",
@@ -12234,7 +12260,9 @@
         "output_tokens": 1831
       },
       "human_verdict": "partially_correct",
-      "human_note": "entered by the project owner through review-pdf-150.html (2026-11-29)"
+      "human_note": "entered by the project owner through review-pdf-150.html (2026-11-29)",
+      "error_category": "incomplete",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_02024",
@@ -12610,7 +12638,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 18889,
         "output_tokens": 2084
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_02416",
@@ -12823,7 +12853,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 4188,
         "output_tokens": 1279
-      }
+      },
+      "error_category": "ambiguous_question",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_02419",
@@ -15618,7 +15650,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 21819,
         "output_tokens": 2106
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_04481",
@@ -17233,7 +17267,9 @@
         "output_tokens": 5755
       },
       "human_verdict": "partially_correct",
-      "human_note": "entered by the project owner through review-pdf-150.html (2026-11-29)"
+      "human_note": "entered by the project owner through review-pdf-150.html (2026-11-29)",
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_07507",
@@ -18396,7 +18432,9 @@
         "model": "gemini-4-neon-medium",
         "input_tokens": 5850,
         "output_tokens": 4984
-      }
+      },
+      "error_category": "definition_choice",
+      "error_note": "confirmed by the project owner through errors-2026-11-29-azure-gpt-6-luna-150-pdf_only.html (2026-11-30); proposed by the main session"
     },
     {
       "question_id": "financebench_id_10499",
