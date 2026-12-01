@@ -180,3 +180,17 @@ def test_summary_records_the_year_fallback_keys():
         "available_fiscal_years": [2021],
     }
     assert agent._summarize("search_filings", {"chunks": [{"chunk_id": 1}]}) == {"chunks": [1]}
+
+
+def test_rules_reach_the_model_only_when_the_setting_is_on(sample_db, monkeypatch):
+    from finrag.answer_rules import ANSWER_RULES_V1
+
+    monkeypatch.setattr(agent, "ANSWER_RULES", "v1")
+    on = FakeResponses()
+    agent.answer(AUDIT_TAG, model="azure:gpt-6-luna", client=SimpleNamespace(responses=on))
+    assert on.kwargs[0]["instructions"] == agent.SYSTEM + "\n" + ANSWER_RULES_V1
+    monkeypatch.setattr(agent, "ANSWER_RULES", None)
+    off = FakeResponses()
+    agent.answer(AUDIT_TAG, model="azure:gpt-6-luna", client=SimpleNamespace(responses=off))
+    assert off.kwargs[0]["instructions"] == agent.SYSTEM
+    assert "Definitions and conventions" not in off.kwargs[0]["instructions"]

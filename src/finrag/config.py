@@ -5,6 +5,8 @@ from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 
+from .answer_rules import parse_answer_rules
+
 load_dotenv()
 
 # Embedding model (ADR 0013). The default and sql/schema.sql use BAAI/bge-small-en-v1.5 with
@@ -36,12 +38,16 @@ def parse_page_window(raw: str) -> int | None:
 
 # Optional page expansion for search_filings: None (off), 0 (full hit page), 1 (+/- 1 page).
 PAGE_WINDOW = parse_page_window(os.environ.get("PAGE_WINDOW", ""))
+# Optional answer rules appended to the agent system prompt: None (off) or a version ("v1").
+ANSWER_RULES = parse_answer_rules(os.environ.get("ANSWER_RULES", ""))
 EMBED_BACKEND = os.environ.get("EMBED_BACKEND", "fastembed")  # "hash" is for offline tests only
 # Model providers (ADR 0012). The model name carries the provider as a prefix:
 #   azure:<deployment>  OpenAI Responses API of an Azure OpenAI resource (default)
 #   amd:<model>         Anthropic Messages API at AMD Radeon Cloud (ADR 0008)
 # The prefix is kept in logs and results and removed before the API call.
 AGENT_MODEL = os.environ.get("AGENT_MODEL", "azure:gpt-6-luna")
+# Model that grades the answers of a run; empty means the agent model.
+JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "")
 AMD_BASE_URL = os.environ.get("AMD_ANTHROPIC_BASE_URL", "https://developer.amd.com.cn/radeon/api")
 PROVIDERS = ("azure", "amd")
 MODEL_TIMEOUT_SECONDS = 120.0
