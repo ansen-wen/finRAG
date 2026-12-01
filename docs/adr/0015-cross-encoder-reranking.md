@@ -54,3 +54,6 @@ Comparing `results/answers/2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.
 ## Consequences
 - Default agent behavior (`RERANK_MODEL=""`) stays fast (`9.3 s` median); setting `RERANK_MODEL=BAAI/bge-reranker-v2-m3-int8` enables cross-encoder reranking when higher recall or fewer tool rounds matter more than CPU latency (or when a GPU is available).
 - `search_filings` behavior with and without `RERANK_MODEL` is covered by unit and database tests in `tests/test_rerank.py`.
+
+## Note (2026-11-30)
+ADR 0020 found that the candidate pool could come from the approximate HNSW index (`hnsw.ef_search = 40` for a pool of 50). With exact search, `BAAI/bge-reranker-v2-m3-int8` gives R@5 0.567, R@20 0.827, MRR 0.379 against vector 0.467, 0.720, 0.341 (`results/rerank/2026-11-30-no-fallback.json`), so the R@5 gain is +0.100 rather than +0.120. The answer accuracy of 0.900 was measured with the retrieval of 2026-11-29 and was not rerun.

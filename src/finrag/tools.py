@@ -18,6 +18,13 @@ from .page_expand import expand_pages
 from .query_filters import parse_company
 from .rerank import model_scorer, rerank
 from .retrieval import MAX_K, search_chunks, vector_candidates
+from .year_fallback import (
+    ACCESS_PREDICATE,
+    FALLBACK_NOTE,
+    NO_FILING_NOTE,
+    normalize_filters,
+    resolve_year,
+)
 
 SEARCH_MODE = "vector"  # retrieval mode used by the agent (ADR 0009)
 TEXT_LIMIT = 1500  # characters of chunk text returned to the model
@@ -39,11 +46,7 @@ def canonical_company(name: str) -> str:
     return parse_company(name) or name.strip()
 
 
-_ACCESS_PREDICATE = sql.SQL(
-    "f.access_tier = any(%(tiers)s::text[]) "
-    "and (not %(company_restricted)s::bool "
-    "or lower(f.company) = any(%(allowed_companies)s::text[]))"
-)
+_ACCESS_PREDICATE = ACCESS_PREDICATE
 _FACT_SQL = sql.SQL("""
     select f.company, f.fiscal_year, fa.concept, fa.value, fa.unit,
            fa.period_start, fa.period_end, fa.source, fa.page,
@@ -111,6 +114,24 @@ def reranked_chunks(
     return [{key: v for key, v in row.items() if key != "context"} for row in ordered]
 
 
+def _search(
+    query: str, name: str | None, year: int | None, k: int, principal: Principal | None
+) -> list[dict[str, Any]]:
+    """Run the configured search (reranked, page-expanded or plain) and shape the rows."""
+    if RERANK_MODEL:
+        rows = reranked_chunks(query, RERANK_MODEL, name, year, k, principal=principal)
+    else:
+        rows = search_chunks(
+            query, SEARCH_MODE, company=name, fiscal_year=year, k=k, principal=principal
+        )
+    if PAGE_WINDOW is not None:
+        return expand_pages(rows, PAGE_WINDOW, principal=principal)
+    for r in rows:
+        r["text"] = r["text"][:TEXT_LIMIT]
+        r["score"] = float(r["score"])
+    return rows
+
+
 def search_filings(
     query: str,
     company: str | None = None,
@@ -120,18 +141,24 @@ def search_filings(
 ) -> dict[str, Any]:
     """Search document chunks (SEARCH_MODE). Returns the top k chunks with sources.
 
+    A blank company and a fiscal_year of None or 0 mean no filter; a negative year raises
+    ValueError. With a company and a year but no filing for that year, a filing up to
+    YEAR_FALLBACK years later is searched instead ("fiscal_year_used", "note"); if there is
+    none, the result lists "available_fiscal_years" and has no chunks.
     With RERANK_MODEL set, the vector candidates are reordered by that cross-encoder.
     """
+    company, year = normalize_filters(company, fiscal_year)
     name = canonical_company(company) if company else None
-    if RERANK_MODEL:
-        rows = reranked_chunks(query, RERANK_MODEL, name, fiscal_year, k, principal=principal)
-    else:
-        rows = search_chunks(
-            query, SEARCH_MODE, company=name, fiscal_year=fiscal_year, k=k, principal=principal
-        )
-    if PAGE_WINDOW is not None:
-        return {"chunks": expand_pages(rows, PAGE_WINDOW, principal=principal)}
-    for r in rows:
-        r["text"] = r["text"][:TEXT_LIMIT]
-        r["score"] = float(r["score"])
-    return {"chunks": rows}
+    extra: dict[str, Any] = {}
+    if name and year:
+        resolution = resolve_year(name, year, principal=principal)
+        if resolution.used is None:
+            return {
+                "chunks": [],
+                "available_fiscal_years": list(resolution.available),
+                "note": NO_FILING_NOTE,
+            }
+        if resolution.used != year:
+            year = resolution.used
+            extra = {"fiscal_year_used": year, "note": FALLBACK_NOTE}
+    return {"chunks": _search(query, name, year, k, principal)} | extra

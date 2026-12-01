@@ -64,7 +64,8 @@ TOOLS: list[dict[str, Any]] = [
             "Search filing text. Use it for explanations, risks, definitions, "
             "and figures that get_fact cannot return. Always pass company and "
             "fiscal_year when the question states them: results are far more precise "
-            "with both filters."
+            "with both filters. Omit fiscal_year when the question does not state a "
+            "year (do not pass 0)."
         ),
         "input_schema": {
             "type": "object",
@@ -91,7 +92,11 @@ def _summarize(tool: str, output: dict[str, Any]) -> dict[str, Any]:
             "rows": len(output["rows"]),
             "filings": sorted({r["filing_id"] for r in output["rows"]}),
         }
-    return {"chunks": [c["chunk_id"] for c in output["chunks"]]}
+    summary: dict[str, Any] = {"chunks": [c["chunk_id"] for c in output["chunks"]]}
+    for key in ("fiscal_year_used", "available_fiscal_years"):
+        if key in output:
+            summary[key] = output[key]
+    return summary
 
 
 def _log(

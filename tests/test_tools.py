@@ -2,7 +2,10 @@
 
 import pytest
 
-from finrag.sample_data import SAMPLE_ALIAS_TAG, delete_sample_data
+from finrag import tools
+from finrag.access import ADMIN_PRINCIPAL, PUBLIC_PRINCIPAL
+from finrag.embed import embed_documents
+from finrag.sample_data import SAMPLE_ALIAS_TAG, SAMPLE_COMPANY, delete_sample_data
 from finrag.tools import get_fact, search_filings
 
 pytestmark = pytest.mark.db
@@ -47,7 +50,7 @@ def test_search_ranks_matching_chunk_first(sample_db):
 @pytest.mark.parametrize(
     "kwargs",
     [
-        {"company": "SampleCo", "fiscal_year": 2098},
+        {"company": "SampleCo", "fiscal_year": 2090},
         {"company": "OtherCo"},
     ],
 )
@@ -84,3 +87,150 @@ def test_sample_cleanup_keeps_real_aliases(sample_db):
             "on conflict do nothing",
             (SAMPLE_ALIAS_TAG,),
         )
+
+
+@pytest.mark.parametrize("year", [0, None])
+def test_search_treats_missing_year_as_no_year_filter(sample_db, year):
+    chunks = search_filings("supply chain risk", company="SampleCo", fiscal_year=year)["chunks"]
+    assert chunks
+    assert chunks[0]["fiscal_year"] == 2099
+
+
+@pytest.mark.parametrize("company", ["", "   ", None])
+def test_search_treats_blank_company_as_no_company_filter(sample_db, company):
+    assert search_filings("supply chain risk", company=company, fiscal_year=0)["chunks"]
+    assert search_filings("supply chain risk", company=company, fiscal_year=2099)["chunks"]
+
+
+def test_search_rejects_a_negative_year():
+    with pytest.raises(ValueError, match="fiscal_year"):
+        search_filings("supply chain risk", company="SampleCo", fiscal_year=-1)
+
+
+def test_search_with_an_existing_year_keeps_its_output_shape(sample_db):
+    result = search_filings("supply chain risk", company="SampleCo", fiscal_year=2099)
+    assert set(result) == {"chunks"}
+
+
+def test_search_falls_back_to_a_later_filing(sample_db):
+    result = search_filings("supply chain risk", company="SampleCo", fiscal_year=2097)
+    assert result["chunks"]
+    assert {c["fiscal_year"] for c in result["chunks"]} == {2099}
+    assert result["fiscal_year_used"] == 2099
+    assert "no filing" in result["note"].lower()
+
+
+def test_search_without_a_year_in_range_lists_available_years(sample_db):
+    result = search_filings("supply chain risk", company="SampleCo", fiscal_year=2090)
+    assert result["chunks"] == []
+    assert result["available_fiscal_years"] == [2099]
+    assert "note" in result and "fiscal_year_used" not in result
+
+
+def test_search_for_an_unknown_company_lists_no_years(sample_db):
+    result = search_filings("supply chain risk", company="OtherCo", fiscal_year=2099)
+    assert result["chunks"] == []
+    assert result["available_fiscal_years"] == []
+
+
+RESTRICTED_ID = "TEST-YEAR-RES"
+RESTRICTED_YEAR = 2094
+
+
+@pytest.fixture
+def restricted_db(sample_db):
+    """Add a restricted SampleCo filing for fiscal year 2094; remove it afterwards."""
+    sample_db.execute("delete from filings where filing_id = %s", (RESTRICTED_ID,))
+    sample_db.execute(
+        "insert into filings (filing_id, company, form, fiscal_year, access_tier) "
+        "values (%s, %s, '10-K', %s, 'restricted')",
+        (RESTRICTED_ID, SAMPLE_COMPANY, RESTRICTED_YEAR),
+    )
+    text = "Restricted supply chain note."
+    sample_db.execute(
+        "insert into chunks (filing_id, page, section, text, embedding) "
+        "values (%s, 1, 'Notes', %s, %s)",
+        (RESTRICTED_ID, text, embed_documents([text])[0]),
+    )
+    try:
+        yield sample_db
+    finally:
+        sample_db.execute("delete from filings where filing_id = %s", (RESTRICTED_ID,))
+
+
+def test_restricted_filing_year_is_not_listed_for_a_public_principal(restricted_db):
+    public = search_filings(
+        "supply chain", company="SampleCo", fiscal_year=2090, principal=PUBLIC_PRINCIPAL
+    )
+    assert public["available_fiscal_years"] == [2099]
+    admin = search_filings(
+        "supply chain", company="SampleCo", fiscal_year=2090, principal=ADMIN_PRINCIPAL
+    )
+    assert admin["available_fiscal_years"] == [RESTRICTED_YEAR, 2099]
+
+
+def test_restricted_filing_is_not_a_fallback_for_a_public_principal(restricted_db):
+    request = {"company": "SampleCo", "fiscal_year": RESTRICTED_YEAR - 1}
+    public = search_filings("supply chain", principal=PUBLIC_PRINCIPAL, **request)
+    assert public["chunks"] == [] and "fiscal_year_used" not in public
+    admin = search_filings("supply chain", principal=ADMIN_PRINCIPAL, **request)
+    assert admin["fiscal_year_used"] == RESTRICTED_YEAR
+    assert {c["fiscal_year"] for c in admin["chunks"]} == {RESTRICTED_YEAR}
+
+
+def test_fallback_works_with_a_reranker(sample_db, monkeypatch):
+    monkeypatch.setattr(tools, "RERANK_MODEL", "BAAI/bge-reranker-v2-m3-int8")
+    monkeypatch.setattr(tools, "model_scorer", lambda name: lambda q, docs: list(range(len(docs))))
+    result = search_filings("supply chain risk", company="SampleCo", fiscal_year=2098, k=2)
+    assert result["fiscal_year_used"] == 2099
+    assert len(result["chunks"]) == 2
+    assert all(c["fiscal_year"] == 2099 for c in result["chunks"])
+
+
+def test_fallback_works_with_page_expansion(sample_db, monkeypatch):
+    monkeypatch.setattr(tools, "RERANK_MODEL", "")
+    monkeypatch.setattr(tools, "PAGE_WINDOW", 1)
+    result = search_filings("supply chain risk", company="SampleCo", fiscal_year=2098, k=1)
+    assert result["fiscal_year_used"] == 2099
+    assert result["chunks"] and result["chunks"][0]["page"] == 12
+
+
+FACTS_ONLY_ID = "TEST-YEAR-FACTS"
+FACTS_ONLY_YEAR = 2097
+
+
+@pytest.fixture
+def facts_only_db(sample_db):
+    """Add a SampleCo filing for fiscal year 2097 that has facts but no chunks."""
+    sample_db.execute("delete from filings where filing_id = %s", (FACTS_ONLY_ID,))
+    sample_db.execute(
+        "insert into filings (filing_id, company, form, fiscal_year) values (%s, %s, '10-K', %s)",
+        (FACTS_ONLY_ID, SAMPLE_COMPANY, FACTS_ONLY_YEAR),
+    )
+    sample_db.execute(
+        "insert into facts (filing_id, concept, value, source, confidence) "
+        "values (%s, 'revenue', 500, 'xbrl', 1.0)",
+        (FACTS_ONLY_ID,),
+    )
+    try:
+        yield sample_db
+    finally:
+        sample_db.execute("delete from filings where filing_id = %s", (FACTS_ONLY_ID,))
+
+
+def test_facts_only_filing_year_is_not_listed(facts_only_db):
+    result = search_filings("supply chain risk", company="SampleCo", fiscal_year=2090)
+    assert result["available_fiscal_years"] == [2099]
+
+
+def test_facts_only_filing_is_not_a_fallback_target(facts_only_db):
+    result = search_filings("supply chain risk", company="SampleCo", fiscal_year=FACTS_ONLY_YEAR)
+    assert result["fiscal_year_used"] == 2099
+    assert result["chunks"]
+    assert {c["fiscal_year"] for c in result["chunks"]} == {2099}
+
+
+def test_only_a_facts_only_filing_in_range_reports_available_years(facts_only_db):
+    result = search_filings("supply chain risk", company="SampleCo", fiscal_year=2096)
+    assert result["chunks"] == []
+    assert result["available_fiscal_years"] == [2099]

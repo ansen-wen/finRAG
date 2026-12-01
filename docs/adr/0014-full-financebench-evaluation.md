@@ -101,3 +101,6 @@ values of step 4 (0.385, 0.590, 0.276); the 111 new questions give 0.505, 0.766,
   little and may help questions outside FinanceBench.
 - Neon storage: `development` holds 223 MB of 1 GB. A second embedding model with 1024
   dimensions for all chunks would add about 136 MB of vectors before indexes.
+
+## Note (2026-11-30)
+ADR 0020 found that vector search could use the approximate HNSW index, depending on table statistics. Exact search gives `parsed`/`vector` R@5 0.467, R@20 0.720, MRR 0.341 (4 questions differ by small rank changes). The answer accuracies above were measured with the retrieval of 2026-11-29 and were not rerun.

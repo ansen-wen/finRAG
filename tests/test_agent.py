@@ -164,3 +164,19 @@ def test_tool_selection_rejects_unknown_or_empty(names):
 def test_empty_final_answer_is_an_error(sample_db):
     with pytest.raises(RuntimeError, match="empty answer"):
         agent.answer(AUDIT_TAG, **_amd(FakeMessages(finals=["  "])))
+
+
+def test_search_tool_tells_the_model_to_omit_an_unstated_year():
+    search = next(t for t in agent.TOOLS if t["name"] == "search_filings")
+    assert "Omit fiscal_year" in search["description"] and "do not pass 0" in search["description"]
+
+
+def test_summary_records_the_year_fallback_keys():
+    output = {"chunks": [{"chunk_id": 7}], "fiscal_year_used": 2021, "note": "n"}
+    assert agent._summarize("search_filings", output) == {"chunks": [7], "fiscal_year_used": 2021}
+    empty = {"chunks": [], "available_fiscal_years": [2021], "note": "n"}
+    assert agent._summarize("search_filings", empty) == {
+        "chunks": [],
+        "available_fiscal_years": [2021],
+    }
+    assert agent._summarize("search_filings", {"chunks": [{"chunk_id": 1}]}) == {"chunks": [1]}
