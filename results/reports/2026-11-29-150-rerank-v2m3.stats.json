@@ -1,0 +1,90 @@
+{
+  "result": "results/answers/2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.json",
+  "disputed_manifest": "manifests/financebench_disputed_answers.json",
+  "strata": {
+    "all": {
+      "n": 150,
+      "correct": {
+        "k": 135,
+        "value": 0.9,
+        "ci_low": 0.8416,
+        "ci_high": 0.9385
+      },
+      "correct_or_partial": {
+        "k": 137,
+        "value": 0.9133,
+        "ci_low": 0.8574,
+        "ci_high": 0.9487
+      }
+    },
+    "excluding_disputed": {
+      "n": 137,
+      "correct": {
+        "k": 123,
+        "value": 0.8978,
+        "ci_low": 0.8358,
+        "ci_high": 0.9381
+      },
+      "correct_or_partial": {
+        "k": 125,
+        "value": 0.9124,
+        "ci_low": 0.8531,
+        "ci_high": 0.9492
+      }
+    },
+    "type:domain-relevant": {
+      "n": 50,
+      "correct": {
+        "k": 47,
+        "value": 0.94,
+        "ci_low": 0.8378,
+        "ci_high": 0.9794
+      },
+      "correct_or_partial": {
+        "k": 48,
+        "value": 0.96,
+        "ci_low": 0.8654,
+        "ci_high": 0.989
+      }
+    },
+    "type:metrics-generated": {
+      "n": 50,
+      "correct": {
+        "k": 47,
+        "value": 0.94,
+        "ci_low": 0.8378,
+        "ci_high": 0.9794
+      },
+      "correct_or_partial": {
+        "k": 48,
+        "value": 0.96,
+        "ci_low": 0.8654,
+        "ci_high": 0.989
+      }
+    },
+    "type:novel-generated": {
+      "n": 50,
+      "correct": {
+        "k": 41,
+        "value": 0.82,
+        "ci_low": 0.692,
+        "ci_high": 0.9023
+      },
+      "correct_or_partial": {
+        "k": 41,
+        "value": 0.82,
+        "ci_low": 0.692,
+        "ci_high": 0.9023
+      }
+    }
+  },
+  "error_categories": {
+    "ambiguous_question": 3,
+    "definition_choice": 6,
+    "incomplete": 1,
+    "retrieval_miss": 1,
+    "run_error": 1,
+    "subjective_threshold": 2,
+    "unsupported_figure": 1
+  }
+}

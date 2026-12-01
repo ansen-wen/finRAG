@@ -51,3 +51,4 @@ and that the vector dimension in the schema, the config, and an accepted ADR agr
 | [0018](0018-deployment-docker-and-static-replay-demo.md) | Local Docker packaging and static interactive replay demo | accepted | 2026-11-29 |
 | [0019](0019-page-expansion-pilot.md) | Opt-in page expansion (`PAGE_WINDOW`) and 39-question pilot | accepted | 2026-11-30 |
 | [0020](0020-year-fallback-and-exact-vector-search.md) | Fiscal-year fallback in `search_filings` and exact vector search | accepted | 2026-11-30 |
+| [0021](0021-answer-evaluation-reporting.md) | Answer-evaluation reporting: intervals, paired tests, audit sample and error categories | accepted | 2026-11-30 |

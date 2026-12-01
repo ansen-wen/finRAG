@@ -531,8 +531,8 @@
         "input_tokens": 328,
         "output_tokens": 158
       },
-      "human_verdict": "correct",
-      "human_note": "Verdict given by the reviewer in chat on 2026-11-28."
+      "human_verdict": "incorrect",
+      "human_note": "Revised by the project owner on 2026-11-30 (previously correct, given in chat on 2026-11-28): the lowest net revenue in the segment results table is Corporate."
     },
     {
       "question_id": "financebench_id_00394",
@@ -6934,8 +6934,8 @@
     "questions": 39,
     "errors": 0,
     "no_verdict": 0,
-    "accuracy": 0.821,
-    "correct_or_partial": 0.923,
+    "accuracy": 0.795,
+    "correct_or_partial": 0.897,
     "refusal_rate": 0.0,
     "numeric_match": 1.0,
     "numeric_questions": 7,
@@ -6947,7 +6947,7 @@
     "second_judged": 30,
     "second_judge_agreement": 0.933,
     "human_reviewed": 11,
-    "judge_agreement": 0.364,
+    "judge_agreement": 0.455,
     "model_calls": 140,
     "input_tokens": 778239,
     "output_tokens": 33986,
