@@ -6,14 +6,15 @@ Date: 2026-12-01. Status: accepted.
 ADR 0007 chose pypdfium2 for PDF text. pypdfium2 keeps the rows of a financial table but not its header structure (the link between a column heading and its values). ADR 0007 named Docling (an MIT-licensed parser with layout and table-structure models) as a later comparison. Step 8 did other retrieval work first (ADR 0015, 0016, 0019), so the risk "table parsing quality affects numeric questions" stayed open without a measurement.
 
 ## Decision
-- **Offline comparison, no database.** `scripts/evaluate_docling.py` builds two corpora in memory and searches each with exact cosine search. Nothing is read from or written to Neon.
+- **Offline comparison, no database.** An evaluation script builds two corpora in memory and searches each with exact cosine search. Nothing is read from or written to Neon.
   - `baseline`: pypdfium2 text for every page, as in production.
   - `docling`: the same, except that each table-like page is replaced by Docling Markdown for that page.
-- **Table-like pages.** A fixed rule in `src/finrag/table_pages.py` reads only the pypdfium2 text. A page is table-like when it has at least 20 numeric tokens, numeric tokens are at least 25% of all tokens, and at least 6 lines contain two or more numeric tokens. The thresholds were fixed before any question was read.
-- **Docling settings.** Docling 2.155.0 on the Mac CPU, OCR off, TableFormer (the table-structure model) in accurate mode, 8 threads. Each page is exported with `export_to_markdown(page_no=...)`. Output is stored per page in `data/docling/pages/` (not committed). The dependency is in `requirements-docling.txt`, not in `requirements.txt`.
+- **Table-like pages.** A fixed rule reads only the pypdfium2 text. A page is table-like when it has at least 20 numeric tokens, numeric tokens are at least 25% of all tokens, and at least 6 lines contain two or more numeric tokens. The thresholds were fixed before any question was read.
+- **Docling settings.** Docling 2.155.0 on the Mac CPU, OCR off, TableFormer (the table-structure model) in accurate mode, 8 threads. Each page is exported with `export_to_markdown(page_no=...)`. Output was stored per page outside the repository. Docling was never added to `requirements.txt`.
 - **Same retrieval for both corpora.** Production chunker (page-bounded, at most 350 tokens, 50-token overlap, context line), `BAAI/bge-small-en-v1.5`, company and year read from the question text, year fallback, 50 candidates, the first 20 scored. No reranking. Embeddings are cached by SHA-256 of the chunk text.
 - **Labels.** Evidence pages are used only to score ranks and to choose the "table-like evidence" subset (a question whose evidence page is table-like by the rule). Retrieval and corpus construction never see a label.
-- **Production parser unchanged.** pypdfium2 stays. The comparison code stays in the repository as offline tooling.
+- **Production parser unchanged.** pypdfium2 stays.
+- **Code kept only under a tag.** The comparison code (table-page rule, conversion and evaluation scripts, tests, `requirements-docling.txt`) is in tag `experiment/docling-2026-12-01` and is not merged into `main`. Only this ADR and the result files are merged.
 
 ## Results (150 questions, `parsed`, vector, exact search, 2026-12-01)
 
@@ -45,5 +46,5 @@ Result files: `results/docling/2026-12-01-retrieval-baseline.{json,md}`, `result
 
 ## Consequences
 - The risk "table parsing quality affects numeric questions" now has a measurement: on this sample, Docling table Markdown does not improve page retrieval.
-- `requirements-docling.txt`, `scripts/docling_convert.py` and `scripts/evaluate_docling.py` stay available. Docling is imported only by the conversion script.
+- To reproduce: `git checkout experiment/docling-2026-12-01`, install `requirements-docling.txt`, run `scripts/docling_convert.py` and then `scripts/evaluate_docling.py`.
 - The 150-question comparison of answer rules and `gpt-6.1-terra` (ADR 0022), deferred until this comparison, can proceed.

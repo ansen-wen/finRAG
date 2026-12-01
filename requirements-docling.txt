@@ -1,4 +1,0 @@
-# Exact Docling version for scripts/docling_convert.py (offline PDF-table experiment).
-# Install in a separate virtual environment outside the repository, together with
-# requirements.txt. Not needed by src/finrag, the tests or CI.
-docling==2.155.0
