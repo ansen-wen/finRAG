@@ -14,6 +14,5 @@ coverage.xml
 !.env.example
 data/
 results/
-docs/finRAG 计划与进度.html
 CLAUDE.local.md
 .DS_Store

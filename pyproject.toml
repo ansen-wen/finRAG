@@ -32,10 +32,6 @@ module = [
   "pgvector.*",
   "fastembed.*",
   "pypdfium2.*",
-  "torch.*",
-  "sentence_transformers.*",
-  "huggingface_hub.*",
-  "transformers.*",
 ]
 ignore_missing_imports = true
 

@@ -115,3 +115,6 @@ bge `both`, 3.0 and 3.2 for Qwen3 `both`.
 
 ## Note (2026-11-30)
 The human verdict for `00299` in the bge `both` run 1 was revised from correct to incorrect (ADR 0021). That row becomes 0.795 accuracy after review and 0.897 correct or partial, instead of 0.821 and 0.923.
+
+## Note (2026-12-01)
+The code for this experiment was removed from `main` to keep the code base small; it is kept in tag `experiment/embedding-comparison-2026-11-28`. This includes the offline comparison of nine models (E1), the Colab and latency scripts, the Qwen3 loader and the Qwen3 path in `finrag.embed`; `EMBED_MODEL` now accepts only `BAAI/bge-small-en-v1.5`. Result files stay in `results/`.

@@ -44,17 +44,14 @@ flowchart LR
 | FinanceBench corpus | Manifest for all 32 companies, 150 questions, 84 PDFs; files verified by SHA-256 ([ADR 0014](docs/adr/0014-full-financebench-evaluation.md)) |
 | PDF ingestion (`scripts/ingest.py`) | 84 filings loaded into `development`: 33,236 chunks |
 | XBRL facts (`scripts/sec_facts.py`) | 84 10-K filings and 7,473 current-period facts loaded into `development`; 5 of 5 checks against FinanceBench answers pass |
-| Answer evaluation with Qwen3-Embedding-0.6B (`scripts/load_embeddings.py`, `EMBED_MODEL`) | Separate Neon branch with 1024-dimension vectors; accuracy within run-to-run variation (0.885 vs 0.846 mean); production model unchanged ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md)) |
 | 150-question evaluation | 84 filings (33,236 chunks) and 7,473 XBRL facts for 32 companies in `development` (2026-11-29); retrieval `parsed`/`vector` R@5 0.473, R@20 0.720; `pdf_only` accuracy 0.873 after human review of all 18 judge disagreements (judge only 0.793); `both` 0.813 and 0.787 judge only ([ADR 0014](docs/adr/0014-full-financebench-evaluation.md)) |
 | Cross-encoder reranking (`src/finrag/rerank.py`, `scripts/evaluate_rerank.py`) | 150-question `parsed` retrieval compared 3 CPU models (2026-11-29): `BAAI/bge-reranker-v2-m3-int8` R@5 0.473 → 0.593, R@20 0.720 → 0.833 (12.7 s/q CPU); `pdf_only` accuracy 0.900 vs 0.873 after human review of 16 disagreements (diff +0.027); opt-in via `RERANK_MODEL` ([ADR 0015](docs/adr/0015-cross-encoder-reranking.md)); 13 disputed reference answers listed |
-| Contextual retrieval pilot (`src/finrag/contextual.py`, `scripts/contextualize.py`) | 39-question pilot on 17 filings (8,717 chunks, ~USD 1.67) on Neon branch `ctx-pilot` (2026-11-29): `parsed`/`vector` R@5 0.385 → 0.385, MRR CI crosses zero; not adopted ([ADR 0016](docs/adr/0016-contextual-retrieval-pilot.md)) |
 | Governance: guardrails, review queue, and RBAC (`src/finrag/guardrails.py`, `src/finrag/review_queue.py`, `src/finrag/access.py`, `scripts/review_queue.py`) | `get_fact` kept; pre/post guardrails, operational `review_queue` with local HTML review UI, and two-layer RBAC (fixed SQL filters + PostgreSQL RLS via `finrag_app` and `SET LOCAL ROLE`); `check_setup.py` 11 of 11 checks on `development` ([ADR 0017](docs/adr/0017-guardrails-review-queue-and-access-control.md)) |
 | Deployment & documentation | Local `Dockerfile` + `.dockerignore`, static interactive replay page (`docs/demo/index.html`), and 150q README ([ADR 0018](docs/adr/0018-deployment-docker-and-static-replay-demo.md)) |
 | Page expansion pilot (`src/finrag/page_expand.py`, `PAGE_WINDOW`) | Opt-in full/adjacent page expansion tested on 39 `pdf_only` questions (2026-11-30): `vector + PAGE_WINDOW=1` 0.872 vs 0.846 baseline (input tokens 2.1×); `v2-m3-int8 + PAGE_WINDOW=0` 0.897 (identical to `v2-m3-int8` chunk-only, fewer calls 2.77 → 2.46/q, same 4 non-retrieval misses); kept off by default ([ADR 0019](docs/adr/0019-page-expansion-pilot.md)) |
 | Year fallback and exact vector search (`src/finrag/year_fallback.py`, `retrieval.EXACT_SCAN`, `--year-fallback`, `--page-window`) | `fiscal_year=0` means no filter; a missing filing year falls back up to 2 years later; vector search never uses the HNSW index, so results reproduce exactly (2026-11-30). Exact `parsed`/`vector` R@5 0.467, R@20 0.720; v2-m3 R@5 0.567, R@20 0.827. On the 15 previously failed questions, 4 correct and 7 correct or partial after the fix (one run; only `00702` attributable to it); `PAGE_WINDOW=1` gave 4 correct or partial ([ADR 0020](docs/adr/0020-year-fallback-and-exact-vector-search.md)) |
 | Answer-evaluation reporting (`src/finrag/answer_stats.py`, `scripts/answer_report.py`) | Wilson intervals by stratum, exact McNemar paired test, audit sample of agreed answers, owner-confirmed error categories (2026-11-30). 150 `pdf_only`: `vector` 0.873 [0.811, 0.917], v2-m3 0.900 [0.842, 0.939], McNemar p = 0.125; audit 20 of 20 agree with both judges; most remaining errors are definition choices (6 of 15 with rerank) ([ADR 0021](docs/adr/0021-answer-evaluation-reporting.md)) |
 | Answer rules and agent-model screening (`src/finrag/answer_rules.py`, `ANSWER_RULES`, `JUDGE_MODEL`) | Opt-in definition rules (v1, frozen) and a separate first-judge setting. Screening on the 15 previously failed questions, one run each (2026-11-30): gpt-6-luna 4 correct, + rules 5, `gpt-6.1-terra` 7, Terra + rules 9 (after human review); defaults unchanged until a 150-question comparison ([ADR 0022](docs/adr/0022-answer-rules-and-agent-model-screening.md)) |
-| Docling table-page comparison (code in tag `experiment/docling-2026-12-01`) | Docling 2.155.0 Markdown replaced pypdfium2 text on 1,037 table-like pages (fixed rule, 81 filings); offline exact vector search on 150 questions (2026-12-01): MRR 0.343 → 0.324, R@20 0.727 → 0.733; table-like evidence (91) R@20 0.747 → 0.791, MRR 0.338 → 0.314; all 95% intervals include 0; not adopted, pypdfium2 unchanged ([ADR 0023](docs/adr/0023-docling-table-pages-comparison.md)) |
 
 ## Setup
 
@@ -184,13 +181,14 @@ Top-50 reranking with `BAAI/bge-reranker-v2-m3-int8` (pool@50 `0.867`) improves 
 (`95% CI [+0.027, +0.207]`) and R@20 by `+0.113` (`[+0.060, +0.167]`), and is available opt-in via
 `RERANK_MODEL` ([ADR 0015](docs/adr/0015-cross-encoder-reranking.md)).
 
-**Negative results (tested and not adopted):**
-- **Qwen3-Embedding-0.6B** ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md), 39q): offline
-  retrieval MRR rose from `0.276` to `0.408`, but end-to-end answer accuracy stayed within
-  run-to-run variation (`0.885` vs `0.846` mean) while adding `91 ms` CPU latency and `2.3 GB` RSS.
-- **Contextual Retrieval pilot** ([ADR 0016](docs/adr/0016-contextual-retrieval-pilot.md), 39q / 17 filings / 8,717 chunks, `~$1.67`):
-  `parsed/vector` R@5 stayed `0.385 -> 0.385`, MRR CI crossed zero (`+0.047 [-0.009, +0.110]`), and
-  a 2×2 rerank check did not beat baseline.
+**Experiments not adopted.** The ADR and the result files stay in `main`; the code is removed
+and kept in a Git tag (`git checkout <tag>` to reproduce).
+
+| Experiment | Result | Code |
+|---|---|---|
+| Embedding models, Qwen3-Embedding-0.6B ([ADR 0013](docs/adr/0013-qwen3-answer-evaluation.md), 39q) | Offline MRR `0.276 -> 0.408`, but answer accuracy within run-to-run variation (`0.885` vs `0.846` mean); `91 ms` more CPU latency per query | `experiment/embedding-comparison-2026-11-28` |
+| Contextual retrieval ([ADR 0016](docs/adr/0016-contextual-retrieval-pilot.md), 39q, 17 filings, `~$1.67`) | `parsed/vector` R@5 `0.385 -> 0.385`; MRR `+0.047 [-0.009, +0.110]`; a 2x2 rerank check did not beat the baseline | `experiment/contextual-retrieval-2026-11-29` |
+| Docling Markdown on table pages ([ADR 0023](docs/adr/0023-docling-table-pages-comparison.md), 150q) | MRR `0.343 -> 0.324`, R@20 `0.727 -> 0.733`; table-like evidence R@20 `0.747 -> 0.791`; all 95% intervals include 0 | `experiment/docling-2026-12-01` |
 
 ### 150-question end-to-end answers
 

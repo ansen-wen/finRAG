@@ -64,3 +64,4 @@ Add new entries at the bottom. Do not edit old entries; add a new entry that rep
 | 2026-11-30 | The 150-question comparison of answer rules and Terra is deferred until the Docling comparison | Project owner's decision | feat/answer-rules |
 | 2026-12-01 | Table-like page rule: at least 20 numeric tokens, numeric share at least 0.25, at least 6 lines with two or more numeric tokens (pypdfium2 text) | Fixed before reading any question, so the Docling subset does not depend on labels | feat/docling-pilot |
 | 2026-12-01 | The Docling comparison uses vector retrieval only, without reranking | Isolates the parser effect; reranking left for a later test if needed | feat/docling-pilot |
+| 2026-12-01 | Code of experiments that are not adopted is removed from `main` and kept in a tag `experiment/<name>-<date>`; the ADR and result files stay | Keep the code base small while results stay reproducible | chore/remove-unadopted-experiments |
