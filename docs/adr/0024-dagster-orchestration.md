@@ -21,14 +21,14 @@ Step 10 asks for orchestrated, incremental loads with a record of each scheduled
   Schedules and the sensor start stopped; they are turned on in the Dagster UI.
 - **The committed SEC manifest stays the evaluation baseline.** The weekly snapshot writes its own manifest under `data/`, never `manifests/sec_companyfacts.json`. `sec_facts` loads the newest dated snapshot.
 - **Valet series:** `FXUSDCAD`, `V39079` (target for the overnight rate), `BD.CDN.10YR.DQ.YLD`, from 2015-01-01 (the Valet FX series begin in 2017). Raw responses are kept under `data/valet/`. New table `rate_observations`.
-- **N-PORT scope:** only the series in `manifests/nport_series.json` (Vanguard 500 Index, Value Index and Growth Index; series ids checked on SEC EDGAR). Tables are streamed from the ZIP and filtered, so only a few thousand rows per quarter reach Neon. New tables `nport_funds` and `nport_holdings`; amendments are kept as separate reports with their submission type.
+- **N-PORT scope:** the fund reports of the series in `manifests/nport_series.json` (Vanguard 500 Index, Value Index and Growth Index; series ids checked on SEC EDGAR), and only their holdings of FinanceBench companies. A holding matches a company by its full 9-character `ISSUER_CUSIP`, listed in `manifests/nport_company_cusips.json` (30 companies; Activision Blizzard and Foot Locker were delisted before 2026q3 and have none). Tables are streamed from the ZIP and filtered. New tables `nport_funds` (with `report_date`, the date the holdings are reported as of, and `fiscal_year_end`) and `nport_holdings` (with `company`); amendments are kept as separate reports with their submission type.
 - **Asset checks (warnings):** `sec_facts/no_conflicts`, `rate_observations/recent_observations` (newest value at most 10 days old), `nport_holdings/holdings_present`.
 
 ## Results (development, 2026-12-01)
 - `financebench_filings`: 0 loaded, 84 skipped.
 - `rate_observations`, first run: FXUSDCAD 2,472, V39079 3,094, 10-year yield 2,972 observations, latest 2026-11-30; second run: 0 new, 0 changed. Check passed.
 - `sec_companyfacts_snapshot` → `sec_facts`: 32 files (134.6 MB). The files of JPMorgan and Walmart differ from the 2026-11-29 baseline, so their 34 filings (456 facts) were reloaded and 469 were unchanged. Their selected current-period facts are identical to the baseline; only the file hash changed. Check passed.
-- `nport_holdings`: tested with a synthetic data set only; the first real quarter (about 440 MB download) has not been run.
+- `nport_holdings`, 2026q3 (462 MB ZIP): 3 fund reports as of 2026-06-30 and 58 holdings of 30 FinanceBench companies (500 Index 30, Value 19, Growth 9). Check passed. Example: the 500 Index held Microsoft at 4.30% of net assets and 3M at 0.13%.
 - No scheduled run yet; the step is complete when schedules have run and the runs are visible in the Dagster run history.
 
 ## Alternatives considered
@@ -36,7 +36,9 @@ Step 10 asks for orchestrated, incremental loads with a record of each scheduled
 - **GitHub Actions schedules.** Deferred: runs would not depend on the Mac, but would need `DATABASE_URL` and `SEC_USER_AGENT` as repository secrets and a place for the downloaded files.
 - **Schedule the PDF corpus.** Rejected: the FinanceBench file set is fixed, so every run would skip all 84 files.
 - **Weekly snapshot rewrites the committed manifest.** Rejected: the repository would change by itself and the evaluation baseline would move.
-- **N-PORT holdings matched to the FinanceBench companies by issuer name.** Rejected: name matching gave wrong matches before (ADR 0014); holdings carry no CIK.
+- **N-PORT holdings matched by issuer name.** Rejected: name matching gave wrong matches before (ADR 0014); holdings carry no CIK. The keyword "JOHNSON" also matches Johnson Controls.
+- **N-PORT holdings matched by ticker.** Tried first and rejected: in 2026q3 Vanguard reports an ISIN and no ticker in the `IDENTIFIERS` table, so no holding matched.
+- **All holdings of the chosen funds.** Rejected by the project owner: most of the 998 holdings are companies outside the corpus.
 - **A run table in PostgreSQL.** Deferred: Dagster's run storage already records inputs, metadata and check results.
 
 ## Consequences

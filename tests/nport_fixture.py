@@ -4,15 +4,16 @@ import zipfile
 from pathlib import Path
 
 CHOSEN_SERIES = "S999999901"
+MATCHER_ENTRY = {"000000001": "SampleCo"}
 OTHER_SERIES = "S999999902"
 CHOSEN_ACCESSION = "TEST-NPORT-0001"
 OTHER_ACCESSION = "TEST-NPORT-0002"
 
 TABLES = {
     "SUBMISSION": [
-        ["ACCESSION_NUMBER", "FILING_DATE", "SUB_TYPE", "REPORT_ENDING_PERIOD"],
-        [CHOSEN_ACCESSION, "28-FEB-2099", "NPORT-P", "31-DEC-2098"],
-        [OTHER_ACCESSION, "2099-02-27", "NPORT-P", "2098-12-31"],
+        ["ACCESSION_NUMBER", "FILING_DATE", "SUB_TYPE", "REPORT_ENDING_PERIOD", "REPORT_DATE"],
+        [CHOSEN_ACCESSION, "28-AUG-2098", "NPORT-P", "31-DEC-2098", "30-JUN-2098"],
+        [OTHER_ACCESSION, "2098-08-27", "NPORT-P", "2098-12-31", "2098-06-30"],
     ],
     "REGISTRANT": [
         ["ACCESSION_NUMBER", "CIK", "REGISTRANT_NAME"],
@@ -37,9 +38,21 @@ TABLES = {
             "PERCENTAGE",
             "ASSET_CAT",
         ],
-        [CHOSEN_ACCESSION, "2", "SampleCo B", "000000002", "10", "NS", "USD", "20.5", "2.1", "EC"],
-        [CHOSEN_ACCESSION, "1", "SampleCo A", "000000001", "5", "NS", "USD", "N/A", "", "EC"],
-        [OTHER_ACCESSION, "1", "Other Issuer", "000000009", "1", "NS", "USD", "1", "1", "EC"],
+        [
+            CHOSEN_ACCESSION,
+            "2",
+            "SampleCo Other Class",
+            "000000002",
+            "10",
+            "NS",
+            "USD",
+            "20.5",
+            "2.1",
+            "EC",
+        ],
+        [CHOSEN_ACCESSION, "1", "SampleCo Inc", "000000001", "5", "NS", "USD", "N/A", "", "EC"],
+        [CHOSEN_ACCESSION, "3", "Unlisted Corp", "000000003", "1", "NS", "USD", "1", "1", "EC"],
+        [OTHER_ACCESSION, "9", "SampleCo Inc", "000000009", "1", "NS", "USD", "1", "1", "EC"],
     ],
 }
 

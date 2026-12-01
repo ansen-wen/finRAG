@@ -10,14 +10,14 @@ from finrag.nport_select import Holding
 
 FUND_SQL = (
     "insert into nport_funds (accession_number, series_id, series_name, registrant_name, "
-    "submission_type, report_period_end, filing_date, total_assets, net_assets, quarter) "
-    "values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+    "submission_type, report_date, fiscal_year_end, filing_date, total_assets, net_assets, "
+    "quarter) values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
 )
 HOLDING_SQL = (
-    "insert into nport_holdings (accession_number, holding_id, issuer_name, issuer_lei, "
-    "issuer_cusip, issuer_title, balance, unit, currency_code, value_usd, pct_net_assets, "
-    "asset_category, investment_country) "
-    "values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
+    "insert into nport_holdings (accession_number, holding_id, company, issuer_name, "
+    "issuer_lei, issuer_cusip, issuer_title, balance, unit, currency_code, value_usd, "
+    "pct_net_assets, asset_category, investment_country) "
+    "values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)"
 )
 
 

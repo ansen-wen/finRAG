@@ -6,11 +6,12 @@ from datetime import date
 import dagster as dg
 import pytest
 
+from finrag.nport_select import CompanyMatcher
 from finrag.orchestration import assets_nport, assets_rates, assets_sec, definitions, schedules
 from finrag.orchestration.resources import FinragDatabase
 from finrag.sec_facts_pipeline import SecLoadReport
 from finrag.valet import SeriesReport
-from tests.nport_fixture import CHOSEN_ACCESSION, CHOSEN_SERIES, write_dataset
+from tests.nport_fixture import CHOSEN_ACCESSION, CHOSEN_SERIES, MATCHER_ENTRY, write_dataset
 
 DEV = "postgresql://u:p@ep-fake-dev.us-east-2.aws.neon.tech/neondb"
 
@@ -81,6 +82,7 @@ def test_nport_holdings_loads_one_partition(dev_target, monkeypatch, tmp_path):
     monkeypatch.setattr(assets_nport, "connect", fake_connect)
     monkeypatch.setattr(assets_nport, "dataset_file", lambda key, folder: zip_path)
     monkeypatch.setattr(assets_nport, "load_series_ids", lambda path: {CHOSEN_SERIES})
+    monkeypatch.setattr(assets_nport, "load_matcher", lambda path: CompanyMatcher(MATCHER_ENTRY))
     monkeypatch.setattr(
         assets_nport,
         "write_quarter",
@@ -90,7 +92,9 @@ def test_nport_holdings_loads_one_partition(dev_target, monkeypatch, tmp_path):
     instance.add_dynamic_partitions("nport_quarters", ["2099q1"])
     result = run(assets_nport.nport_holdings, partition_key="2099q1", instance=instance)
     assert written["key"] == "2099q1" and list(written["funds"]) == [CHOSEN_ACCESSION]
-    assert written["n"] == 2
+    assert written["n"] == 1
+    metadata = result.asset_materializations_for_node("nport_holdings")[0].metadata
+    assert metadata["companies_matched"].value == 1
     assert check_passed(result, "nport_holdings") is True
 
 

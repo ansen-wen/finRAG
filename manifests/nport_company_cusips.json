@@ -1,0 +1,194 @@
+{
+  "source": "Common-stock CUSIPs read from the ISSUER_CUSIP field of the Vanguard 500, Value and Growth Index holdings in the SEC N-PORT 2026q3 data set, matched to each company by its entity keyword and checked by issuer name and title (2026-12-01). Johnson Controls was excluded from the Johnson & Johnson match.",
+  "note": "Activision Blizzard and Foot Locker were delisted before 2026q3 and have no CUSIP here; add their CUSIPs before loading quarters in which they were held. A holding matches only by its full 9-character CUSIP.",
+  "companies": [
+    {
+      "company": "3M",
+      "cusips": [
+        "88579Y101"
+      ]
+    },
+    {
+      "company": "American Express",
+      "cusips": [
+        "025816109"
+      ]
+    },
+    {
+      "company": "Best Buy",
+      "cusips": [
+        "086516101"
+      ]
+    },
+    {
+      "company": "JPMorgan",
+      "cusips": [
+        "46625H100"
+      ]
+    },
+    {
+      "company": "PepsiCo",
+      "cusips": [
+        "713448108"
+      ]
+    },
+    {
+      "company": "Activision Blizzard",
+      "cusips": []
+    },
+    {
+      "company": "Adobe",
+      "cusips": [
+        "00724F101"
+      ]
+    },
+    {
+      "company": "AES Corporation",
+      "cusips": [
+        "00130H105"
+      ]
+    },
+    {
+      "company": "Amazon",
+      "cusips": [
+        "023135106"
+      ]
+    },
+    {
+      "company": "Amcor",
+      "cusips": [
+        "G0250X107"
+      ]
+    },
+    {
+      "company": "American Water Works",
+      "cusips": [
+        "030420103"
+      ]
+    },
+    {
+      "company": "AMD",
+      "cusips": [
+        "007903107"
+      ]
+    },
+    {
+      "company": "Block",
+      "cusips": [
+        "852234103"
+      ]
+    },
+    {
+      "company": "Boeing",
+      "cusips": [
+        "097023105"
+      ]
+    },
+    {
+      "company": "Coca-Cola",
+      "cusips": [
+        "191216100"
+      ]
+    },
+    {
+      "company": "Corning",
+      "cusips": [
+        "219350105"
+      ]
+    },
+    {
+      "company": "Costco",
+      "cusips": [
+        "22160K105"
+      ]
+    },
+    {
+      "company": "CVS Health",
+      "cusips": [
+        "126650100"
+      ]
+    },
+    {
+      "company": "Foot Locker",
+      "cusips": []
+    },
+    {
+      "company": "General Mills",
+      "cusips": [
+        "370334104"
+      ]
+    },
+    {
+      "company": "Johnson & Johnson",
+      "cusips": [
+        "478160104"
+      ]
+    },
+    {
+      "company": "Kraft Heinz",
+      "cusips": [
+        "500754106"
+      ]
+    },
+    {
+      "company": "Lockheed Martin",
+      "cusips": [
+        "539830109"
+      ]
+    },
+    {
+      "company": "MGM Resorts",
+      "cusips": [
+        "552953101"
+      ]
+    },
+    {
+      "company": "Microsoft",
+      "cusips": [
+        "594918104"
+      ]
+    },
+    {
+      "company": "Netflix",
+      "cusips": [
+        "64110L106"
+      ]
+    },
+    {
+      "company": "Nike",
+      "cusips": [
+        "654106103"
+      ]
+    },
+    {
+      "company": "Paypal",
+      "cusips": [
+        "70450Y103"
+      ]
+    },
+    {
+      "company": "Pfizer",
+      "cusips": [
+        "717081103"
+      ]
+    },
+    {
+      "company": "Ulta Beauty",
+      "cusips": [
+        "90384S303"
+      ]
+    },
+    {
+      "company": "Verizon",
+      "cusips": [
+        "92343V104"
+      ]
+    },
+    {
+      "company": "Walmart",
+      "cusips": [
+        "931142103"
+      ]
+    }
+  ]
+}

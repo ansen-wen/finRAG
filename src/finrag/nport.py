@@ -38,7 +38,8 @@ class FundReport:
     series_name: str
     registrant_name: str
     submission_type: str
-    report_period_end: date | None
+    report_date: date | None
+    fiscal_year_end: date | None
     filing_date: date | None
     total_assets: Decimal | None
     net_assets: Decimal | None

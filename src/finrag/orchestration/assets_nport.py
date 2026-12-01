@@ -1,4 +1,4 @@
-"""Asset for SEC N-PORT holdings, one dynamic partition per quarterly data set."""
+"""Asset for SEC N-PORT holdings of FinanceBench companies, one partition per quarterly data set."""
 
 import zipfile
 from pathlib import Path
@@ -10,8 +10,8 @@ from finrag.fileio import write_atomic
 from finrag.financebench import fetch_url
 from finrag.nport import check_quarter, dataset_url, load_series_ids
 from finrag.nport_db import write_quarter
-from finrag.nport_select import select_funds, select_holdings
-from finrag.orchestration.paths import NPORT_DIR, NPORT_SERIES_MANIFEST
+from finrag.nport_select import load_matcher, select_funds, select_holdings
+from finrag.orchestration.paths import NPORT_COMPANIES_MANIFEST, NPORT_DIR, NPORT_SERIES_MANIFEST
 from finrag.orchestration.resources import FinragDatabase
 from finrag.sec_facts import sec_user_agent
 
@@ -37,7 +37,7 @@ def dataset_file(key: str, folder: Path) -> Path:
 def nport_holdings(
     context: dg.AssetExecutionContext, database: FinragDatabase
 ) -> dg.MaterializeResult:  # type: ignore[type-arg]  # bare class: Dagster rule for checks
-    """Load the chosen funds' reports and holdings from one quarterly data set."""
+    """Load the chosen funds' reports and their FinanceBench-company holdings for one quarter."""
     key = check_quarter(context.partition_key)
     target = database.check_target()
     context.log.info(f"Target: {target}; data set {key}")
@@ -45,12 +45,21 @@ def nport_holdings(
     path = dataset_file(key, NPORT_DIR)
     with zipfile.ZipFile(path) as archive:
         funds = select_funds(archive, load_series_ids(NPORT_SERIES_MANIFEST))
-        holdings = select_holdings(archive, set(funds))
+        matcher = load_matcher(NPORT_COMPANIES_MANIFEST)
+        holdings = select_holdings(archive, set(funds), matcher)
     with connect() as conn:
         write_quarter(conn, key, funds, holdings)
     empty = sorted(set(funds) - {str(h[0]) for h in holdings})
+    matched = sorted({str(h[2]) for h in holdings})
+    missing = sorted(matcher.companies() - set(matched))
     return dg.MaterializeResult(
-        metadata={"target": target, "fund_reports": len(funds), "holdings": len(holdings)},
+        metadata={
+            "target": target,
+            "fund_reports": len(funds),
+            "holdings": len(holdings),
+            "companies_matched": len(matched),
+            "companies_not_held": ", ".join(missing) or "none",
+        },
         check_results=[
             dg.AssetCheckResult(
                 check_name=HOLDINGS_PRESENT,

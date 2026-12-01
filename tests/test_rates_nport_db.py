@@ -60,6 +60,7 @@ def test_write_quarter_replaces_the_quarter(clean):
         "Synthetic Fund",
         "SampleCo Funds",
         "NPORT-P",
+        date(2098, 6, 30),
         date(2098, 12, 31),
         date(2099, 2, 28),
         Decimal("10"),
@@ -68,7 +69,8 @@ def test_write_quarter_replaces_the_quarter(clean):
     holding = (
         "TEST-NPORT-DB-1",
         "1",
-        "SampleCo A",
+        "SampleCo",
+        "SampleCo Inc",
         "",
         "",
         "",

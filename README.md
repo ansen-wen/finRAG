@@ -52,7 +52,7 @@ flowchart LR
 | Year fallback and exact vector search (`src/finrag/year_fallback.py`, `retrieval.EXACT_SCAN`, `--year-fallback`, `--page-window`) | `fiscal_year=0` means no filter; a missing filing year falls back up to 2 years later; vector search never uses the HNSW index, so results reproduce exactly (2026-11-30). Exact `parsed`/`vector` R@5 0.467, R@20 0.720; v2-m3 R@5 0.567, R@20 0.827. On the 15 previously failed questions, 4 correct and 7 correct or partial after the fix (one run; only `00702` attributable to it); `PAGE_WINDOW=1` gave 4 correct or partial ([ADR 0020](docs/adr/0020-year-fallback-and-exact-vector-search.md)) |
 | Answer-evaluation reporting (`src/finrag/answer_stats.py`, `scripts/answer_report.py`) | Wilson intervals by stratum, exact McNemar paired test, audit sample of agreed answers, owner-confirmed error categories (2026-11-30). 150 `pdf_only`: `vector` 0.873 [0.811, 0.917], v2-m3 0.900 [0.842, 0.939], McNemar p = 0.125; audit 20 of 20 agree with both judges; most remaining errors are definition choices (6 of 15 with rerank) ([ADR 0021](docs/adr/0021-answer-evaluation-reporting.md)) |
 | Answer rules and agent-model screening (`src/finrag/answer_rules.py`, `ANSWER_RULES`, `JUDGE_MODEL`) | Opt-in definition rules (v1, frozen) and a separate first-judge setting. Screening on the 15 previously failed questions, one run each (2026-11-30): gpt-6-luna 4 correct, + rules 5, `gpt-6.1-terra` 7, Terra + rules 9 (after human review); defaults unchanged until a 150-question comparison ([ADR 0022](docs/adr/0022-answer-rules-and-agent-model-screening.md)) |
-| Orchestration (`src/finrag/orchestration/`, Dagster 1.13) | Assets for the PDF corpus (manual), SEC companyfacts (weekly snapshot + load), Valet rates (weekdays, incremental) and N-PORT holdings (quarterly partitions, sensor); writes only to `development`. First runs on `development` (2026-12-01): Valet 8,538 observations, rerun 0 new; SEC 32 files, 34 filings reloaded, 469 unchanged. N-PORT tested on synthetic data only; schedules not yet run ([ADR 0024](docs/adr/0024-dagster-orchestration.md)) |
+| Orchestration (`src/finrag/orchestration/`, Dagster 1.13) | Assets for the PDF corpus (manual), SEC companyfacts (weekly snapshot + load), Valet rates (weekdays, incremental) and N-PORT holdings (quarterly partitions, sensor); writes only to `development`. First runs on `development` (2026-12-01): Valet 8,538 observations, rerun 0 new; SEC 32 files, 34 filings reloaded, 469 unchanged. N-PORT 2026q3: 3 Vanguard fund reports and 58 holdings of 30 FinanceBench companies (matched by CUSIP); schedules not yet run ([ADR 0024](docs/adr/0024-dagster-orchestration.md)) |
 
 ## Setup
 
@@ -275,7 +275,7 @@ is the production or test branch.
 | `financebench_filings` | FinanceBench PDFs (fixed set) | manual |
 | `sec_companyfacts_snapshot`, `sec_facts` | SEC XBRL company facts | `sec_weekly`, Saturday 07:17 Toronto |
 | `rate_observations` | Bank of Canada Valet: USD/CAD, overnight target rate, 10-year yield | `valet_daily`, weekdays 18:13 Toronto |
-| `nport_holdings` | SEC N-PORT quarterly data sets, series in `manifests/nport_series.json` | sensor on newly published quarters |
+| `nport_holdings` | SEC N-PORT quarterly data sets: funds in `manifests/nport_series.json`, holdings of the companies in `manifests/nport_company_cusips.json` | sensor on newly published quarters |
 
 One asset from the command line: `PYTHONPATH=src dagster asset materialize -m finrag.orchestration.definitions --select rate_observations`.
 
@@ -305,7 +305,7 @@ Design decisions are recorded in `docs/adr/`.
 | `audit_log` | One row per tool call or blocked input: `principal`, `role`, input, output summary, and time taken |
 | `review_queue` | Flagged or refused answers awaiting human review (`pending`, `approved`, `rejected`, `edited`) |
 | `rate_observations` | Bank of Canada Valet values, one row per series and date |
-| `nport_funds`, `nport_holdings` | Selected N-PORT fund reports per quarterly data set, and their holdings |
+| `nport_funds`, `nport_holdings` | Selected N-PORT fund reports per quarterly data set, and their holdings of FinanceBench companies |
 
 ## Design notes
 

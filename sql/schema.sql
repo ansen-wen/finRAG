@@ -122,7 +122,8 @@ create table if not exists rate_observations (
   primary key (series_id, obs_date)
 );
 
--- SEC Form N-PORT: one row per fund report in a quarterly data set, then its holdings.
+-- SEC Form N-PORT: one row per fund report in a quarterly data set, then its holdings of
+-- FinanceBench companies only.
 create table if not exists nport_funds (
   accession_number  text primary key,
   quarter           text not null,       -- data set key, for example 2026q3
@@ -130,17 +131,19 @@ create table if not exists nport_funds (
   series_name       text,
   registrant_name   text,
   submission_type   text,
-  report_period_end date,
+  report_date       date,                -- date the holdings are reported as of
+  fiscal_year_end   date,
   filing_date       date,
   total_assets      numeric,
   net_assets        numeric,
   loaded_at         timestamptz not null default now()
 );
-create index if not exists nport_funds_series on nport_funds (series_id, report_period_end);
+create index if not exists nport_funds_series on nport_funds (series_id, report_date);
 
 create table if not exists nport_holdings (
   accession_number   text not null references nport_funds (accession_number) on delete cascade,
   holding_id         text not null,
+  company            text not null,      -- FinanceBench company, matched by CUSIP
   issuer_name        text,
   issuer_lei         text,
   issuer_cusip       text,
@@ -154,6 +157,7 @@ create table if not exists nport_holdings (
   investment_country text,
   primary key (accession_number, holding_id)
 );
+create index if not exists nport_holdings_company on nport_holdings (company);
 
 alter table filings enable row level security;
 alter table chunks enable row level security;
