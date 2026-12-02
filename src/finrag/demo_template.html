@@ -78,7 +78,7 @@ footer .wrap{padding:20px 24px;font-size:13px;color:#52525b;display:flex;justify
 <span class="logo"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg></span>finRAG</span>
 <span style="flex:1"></span>
 <a href="#replay">Replay</a><a href="#architecture">Architecture</a><a href="#results">Results</a><a href="#cases">Cases</a><a href="#limits">Limitations</a>
-<a class="btn dark" href="https://github.com/jianhong-wen/finRAG">GitHub</a>
+<a class="btn dark" href="https://github.com/ansen-wen/finRAG">GitHub</a>
 </nav></header>
 
 <main class="wrap">
@@ -87,7 +87,7 @@ footer .wrap{padding:20px 24px;font-size:13px;color:#52525b;display:flex;justify
 <div class="kicker">Retrieval-augmented question answering on SEC filings</div>
 <h1>Answers about company filings, with every number traced to its source.</h1>
 <p class="lead" style="font-size:17px">One PostgreSQL database holds filing text and reported XBRL values. An agent answers through two fixed-SQL tools, guardrails check each answer, and every tool call is written to an audit log.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn blue" href="#video">Watch the demo (4:10)</a><a class="btn line" href="https://github.com/jianhong-wen/finRAG">Source code</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn blue" href="#video">Watch the demo (4:10)</a><a class="btn line" href="https://github.com/ansen-wen/finRAG">Source code</a></div>
 </div>
 <div id="video" class="video"></div>
 </section>
@@ -230,7 +230,7 @@ $("scene-tabs").innerHTML = DATA.replay.map((s, i) => `<button type="button" rol
 $("scene-tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showScene(+b.dataset.i); });
 $("case-filters").innerHTML = CATS.map(([k, l]) => `<button type="button" class="tab" data-cat="${k}">${l}</button>`).join("");
 $("case-filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showCases(b.dataset.cat); });
-$("not-adopted").innerHTML = DATA.not_adopted.map((r) => `<tr><td>${esc(r.change)}</td><td style="color:#3f3f46">${esc(r.result)}</td><td><a href="https://github.com/jianhong-wen/finRAG/tree/main/docs/adr">ADR ${esc(r.adr)}</a></td></tr>`).join("");
+$("not-adopted").innerHTML = DATA.not_adopted.map((r) => `<tr><td>${esc(r.change)}</td><td style="color:#3f3f46">${esc(r.result)}</td><td><a href="https://github.com/ansen-wen/finRAG/tree/main/docs/adr">ADR ${esc(r.adr)}</a></td></tr>`).join("");
 const vid = DATA.meta.video_id;
 $("video").innerHTML = vid ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0" title="finRAG demo video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>` : "Demo video coming soon";
 arrows(); recallChart(); accuracyChart(); showScene(0); showCases("all");

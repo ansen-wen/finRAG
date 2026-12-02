@@ -1,6 +1,6 @@
 # finRAG: question answering over company filings
 
-[![CI](https://github.com/jianhong-wen/finRAG/actions/workflows/ci.yml/badge.svg)](https://github.com/jianhong-wen/finRAG/actions/workflows/ci.yml)
+[![CI](https://github.com/ansen-wen/finRAG/actions/workflows/ci.yml/badge.svg)](https://github.com/ansen-wen/finRAG/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
 [![PostgreSQL 16 + pgvector](https://img.shields.io/badge/PostgreSQL_16-pgvector-4169E1?logo=postgresql&logoColor=white)](sql/schema.sql)
 [![FinanceBench 150q](https://img.shields.io/badge/FinanceBench_150q-90.0%25_acc-16a34a)](#results)
@@ -16,7 +16,7 @@ role-based access control and an audit log decide what each user can see and rec
 tool call. On the 150 questions of the FinanceBench open sample, the agent answers 90.0% of
 the questions correctly after human review.
 
-**Project page:** <https://jianhong-wen.github.io/finRAG/> · **Demo video (4:10):** <https://youtu.be/W5nHVC8j-BQ>
+**Project page:** <https://ansen-wen.github.io/finRAG/> · **Demo video (4:10):** <https://youtu.be/W5nHVC8j-BQ>
 
 ## Highlights
 
