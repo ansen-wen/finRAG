@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Any
 
 SNIPPET_CHARS = 220
 MAX_SOURCES = 4
+PAGE_REFERENCE = re.compile(r"\b(?:pages?|pp?\.)\s*(\d+)", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
@@ -63,6 +65,18 @@ def source_line(source: dict[str, Any]) -> dict[str, Any]:
     return {"n": source.get("n"), "title": title, "text": text}
 
 
+def cited_pages(text: str) -> set[int]:
+    """Return the page numbers an answer cites, such as "page 123" or "p. 95"."""
+    return {int(m) for m in PAGE_REFERENCE.findall(text)}
+
+
+def check_page_is_cited(text: str, page: int) -> None:
+    """Raise ValueError when the answer cites pages and the shown page is not one of them."""
+    cited = cited_pages(text)
+    if cited and page not in cited:
+        raise ValueError(f"The replay shows page {page}, but the answer cites {sorted(cited)}")
+
+
 def scene_record(
     scene: Scene, reply: dict[str, Any], page: dict[str, Any] | None, image: str | None
 ) -> dict[str, Any]:
@@ -86,6 +100,7 @@ def scene_record(
         "page": None,
     }
     if page and image:
+        check_page_is_cited(record["text"], int(page["page"]))
         record["page"] = {
             "filing_id": page["filing_id"],
             "page": page["page"],
