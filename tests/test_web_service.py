@@ -32,7 +32,7 @@ def test_ask_uses_the_profile_model_and_reranker(monkeypatch):
         "role": "admin",
         "rerank": "BAAI/bge-reranker-v2-m3-int8",
     }
-    assert reply["status"] == "grounded" and tools.active_rerank_model() == ""
+    assert reply["status"] == "no_evidence" and tools.active_rerank_model() == ""
 
 
 def _sample_chunk(conn):

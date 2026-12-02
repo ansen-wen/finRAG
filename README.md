@@ -53,7 +53,7 @@ flowchart LR
 | Answer-evaluation reporting (`src/finrag/answer_stats.py`, `scripts/answer_report.py`) | Wilson intervals by stratum, exact McNemar paired test, audit sample of agreed answers, owner-confirmed error categories (2026-11-30). 150 `pdf_only`: `vector` 0.873 [0.811, 0.917], v2-m3 0.900 [0.842, 0.939], McNemar p = 0.125; audit 20 of 20 agree with both judges; most remaining errors are definition choices (6 of 15 with rerank) ([ADR 0021](docs/adr/0021-answer-evaluation-reporting.md)) |
 | Answer rules and agent-model screening (`src/finrag/answer_rules.py`, `ANSWER_RULES`, `JUDGE_MODEL`) | Opt-in definition rules (v1, frozen) and a separate first-judge setting. Screening on the 15 previously failed questions, one run each (2026-11-30): gpt-6-luna 4 correct, + rules 5, `gpt-6.1-terra` 7, Terra + rules 9 (after human review); defaults unchanged until a 150-question comparison ([ADR 0022](docs/adr/0022-answer-rules-and-agent-model-screening.md)) |
 | Orchestration (`src/finrag/orchestration/`, Dagster 1.13) | Assets for the PDF corpus (manual), SEC companyfacts (weekly snapshot + load), Valet rates (weekdays, incremental) and N-PORT holdings (quarterly partitions, sensor); writes only to `development`. First runs on `development` (2026-12-01): Valet 8,538 observations, rerun 0 new; SEC 32 files, 34 filings reloaded, 469 unchanged. N-PORT 2026q3: 3 Vanguard fund reports and 58 holdings of 30 FinanceBench companies (matched by CUSIP); first scheduled run (`valet_daily`, 2026-12-01 15:13 Toronto tick) succeeded with the freshness check passed ([ADR 0024](docs/adr/0024-dagster-orchestration.md)) |
-| Local console (`scripts/serve.py`, `src/finrag/web/`) | Chat page on `127.0.0.1` with role switch, model choice, per-question reranker switch (`tools.rerank_override`), sources under each answer and a PDF viewer that highlights the retrieved chunk; static replay page published by `.github/workflows/pages.yml` (2026-12-01). `make check` (including database tests) and a live run on `development` pass; English demo video not yet recorded ([ADR 0025](docs/adr/0025-local-console-and-pages-demo.md)) |
+| Local console (`scripts/serve.py`, `src/finrag/web/`) | Chat page on `127.0.0.1` with role switch, model choice, per-question reranker switch (`tools.rerank_override`), sources under each answer and a PDF viewer that highlights the retrieved chunk; static replay page published by `.github/workflows/pages.yml` (2026-12-01). `make check` (including database tests) and a live run on `development` pass; English demo video on [YouTube](https://youtu.be/W5nHVC8j-BQ), embedded in the project page ([ADR 0025](docs/adr/0025-local-console-and-pages-demo.md)) |
 
 ## Setup
 
@@ -233,10 +233,11 @@ python scripts/evaluate_answers.py review results/answers/<file>.json
 
 ## Deployment & Interactive Replay Demo
 
-- **Static interactive replay page** ([docs/demo/index.html](docs/demo/index.html)): self-contained
-  HTML explorer (zero external dependencies) covering 6 governance/RBAC/guardrail replay scenarios,
-  the 150-question retrieval/answer tables, and representative real traces without verbatim FinanceBench
-  question or PDF text. Rebuild or verify with:
+- **Project page** ([docs/demo/index.html](docs/demo/index.html), published by GitHub Pages): the demo
+  video, a replay of five recorded console answers with their evidence pages, the architecture, recall and
+  accuracy charts, experiments not adopted, and twelve example cases with their FinanceBench questions
+  (CC-BY-NC-4.0). Export a new console recording with
+  `PYTHONPATH=src python scripts/export_replay.py <session folder> --date YYYY-MM-DD`. Rebuild or verify with:
 
   ```
   PYTHONPATH=src python scripts/build_demo.py
@@ -324,7 +325,7 @@ Design decisions are recorded in `docs/adr/`.
 
 ## Design notes
 
-- `get_fact` uses fixed, parameterized queries. The model never writes SQL.
+- The model calls SQL tools instead of writing SQL itself: `search_filings` and `get_fact` run fixed, parameterized queries, and the model supplies only the parameter values.
 - If a concept is not found, `get_fact` returns the concepts that exist, so the model can correct its request.
 - Two-layer RBAC: application validation + PostgreSQL `finrag_app` role (`NOBYPASSRLS`) with row-level security policies on `filings`, `chunks`, and `facts` ([ADR 0017](docs/adr/0017-guardrails-review-queue-and-access-control.md)).
 - The vector size is 384. If you adopt another embedding model, change `vector(384)` in

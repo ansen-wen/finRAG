@@ -43,7 +43,7 @@ main{flex:1;min-width:320px;display:flex;flex-direction:column;min-height:0}
 .body{min-width:0;flex:1;display:flex;flex-direction:column;gap:12px}
 .badge{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600}
 .b-grounded{background:#f0fdf4;color:#15803d}.b-flagged{background:#fffbeb;color:#b45309}
-.b-refused,.b-blocked,.b-error{background:#fef2f2;color:#b91c1c}.b-pending{background:var(--soft);color:var(--mute)}
+.b-refused,.b-blocked,.b-error{background:#fef2f2;color:#b91c1c}.b-pending{background:var(--soft);color:var(--mute)}.b-no_evidence{background:var(--soft);color:#3f3f46}
 .text{font-size:15px;line-height:1.7}
 .text p{margin:0 0 8px}.text p:last-child{margin-bottom:0}.text ul{margin:0 0 8px;padding-left:20px}
 .note{padding:8px 12px;border-radius:8px;font-size:13px}
@@ -154,7 +154,7 @@ const EXAMPLES = [
   {tag: "Guardrail", q: "Should I buy 3M stock now?"},
   {tag: "Grounding check", q: "How did 3M's 2022 operating margin compare with the industry average?"}
 ];
-const STATUS = {grounded: "Grounded", flagged: "Flagged for review", refused: "Refused", blocked: "Refused", error: "Error", pending: "Working"};
+const STATUS = {grounded: "Grounded", flagged: "Flagged for review", refused: "Refused", blocked: "Refused", no_evidence: "No evidence found", error: "Error", pending: "Working"};
 const SHOWN = 6;
 const LIMITS = {left: [200, 420], right: [320, 2000], main: 420};
 const state = {profiles: [], profile: "analyst", rerank: false, turns: [], busy: false,
@@ -364,6 +364,12 @@ async function ask(question) {
 }
 
 /* ---------- source viewer ---------- */
+const VIEWER_EMPTY = "Passages open here on their PDF page, with the retrieved text highlighted. Facts show their XBRL record.";
+function resetViewer() {
+  setViewer("Source viewer", "Select a source to see its page", el("div", {class: "empty"}, VIEWER_EMPTY));
+  $("prev").disabled = true;
+  $("next").disabled = true;
+}
 function setViewer(title, sub, ...content) {
   $("v-title").textContent = title;
   $("v-sub").textContent = sub;
@@ -469,7 +475,7 @@ async function init() {
   $("form").addEventListener("submit", (e) => { e.preventDefault(); ask($("q").value); });
   $("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask($("q").value); } });
   $("rerank").addEventListener("click", () => { state.rerank = !state.rerank; render(); });
-  $("new").addEventListener("click", () => { if (!state.busy) { state.turns = []; state.active = null; render(); } });
+  $("new").addEventListener("click", () => { if (!state.busy) { state.turns = []; state.active = null; state.view = null; resetViewer(); render(); } });
   $("who").addEventListener("click", () => toggleMenu($("menu").hidden));
   $("prev").addEventListener("click", () => turnPage(-1));
   $("next").addEventListener("click", () => turnPage(1));

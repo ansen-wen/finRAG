@@ -1,0 +1,620 @@
+{
+ "date": "2026-12-01",
+ "source": "local console on the development branch",
+ "scenes": [
+  {
+   "key": "s04",
+   "label": "Grounded answer",
+   "role": "analyst",
+   "question": "What was 3M's total net sales in fiscal 2022?",
+   "status": "grounded",
+   "flags": [],
+   "review_id": null,
+   "text": "3M’s total net sales in fiscal 2022 were **$34.229 billion**. The 2022 Form 10-K reports total company net sales of **$34,229 million** (page 123).",
+   "rerank": false,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "seconds": 9.8,
+   "source_count": 4,
+   "sources": [
+    {
+     "n": 1,
+     "title": "3M · revenue · FY2022 · XBRL fact",
+     "text": "34,229,000,000 USD"
+    },
+    {
+     "n": 2,
+     "title": "3M · FY2022 · p. 124 · filing passage",
+     "text": "activity are included in Corporate and Unallocated net sales. Because Corporate and Unallocated includes a variety of miscellaneous items, it is subject to fluctuation on a quarterly and annual basis. Geographic Informat"
+    },
+    {
+     "n": 3,
+     "title": "3M · FY2022 · p. 123 · filing passage",
+     "text": "Table of Contents Business Segment Information (Millions) Net Sales 2022 2021 2020 Safety and Industrial $ 11,604 $ 11,981 $ 10,972 Transportation and Electronics 8,902 9,262 8,406 Health Care 8,421 8,597 7,832 Consumer "
+    },
+    {
+     "n": 4,
+     "title": "3M · FY2022 · p. 25 · filing passage",
+     "text": "Total Company $ 34,229 100.0 % $ 6,539 $ 35,355 100.0 % $ 7,369 (3.2)% (11.3)% Year ended December 31, 2022 Worldwide Sales Change By Business Segment Organic sales Acquisitions Divestitures Translation Total sales chang"
+    }
+   ],
+   "page": {
+    "filing_id": "3M_2022_10K",
+    "page": 124,
+    "page_count": 252,
+    "image": "replay/s04.png",
+    "width": 765,
+    "height": 990,
+    "boxes": [
+     [
+      0.0402,
+      0.1874,
+      0.8665,
+      0.0091
+     ],
+     [
+      0.7468,
+      0.1933,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0401,
+      0.198,
+      0.1353,
+      0.0091
+     ],
+     [
+      0.0402,
+      0.2186,
+      0.1325,
+      0.0089
+     ],
+     [
+      0.0402,
+      0.2389,
+      0.875,
+      0.0091
+     ],
+     [
+      0.0401,
+      0.2495,
+      0.6892,
+      0.0091
+     ],
+     [
+      0.6816,
+      0.2719,
+      0.1685,
+      0.0076
+     ],
+     [
+      0.723,
+      0.2764,
+      0.002,
+      0.0027
+     ],
+     [
+      0.0411,
+      0.284,
+      0.044,
+      0.0074
+     ],
+     [
+      0.6679,
+      0.2841,
+      0.0208,
+      0.0058
+     ],
+     [
+      0.8449,
+      0.2841,
+      0.0205,
+      0.0058
+     ],
+     [
+      0.0408,
+      0.2965,
+      0.0483,
+      0.007
+     ],
+     [
+      0.5951,
+      0.2966,
+      0.0055,
+      0.0074
+     ],
+     [
+      0.7304,
+      0.2962,
+      0.0465,
+      0.0089
+     ],
+     [
+      0.908,
+      0.2967,
+      0.0276,
+      0.0083
+     ],
+     [
+      0.0408,
+      0.3094,
+      0.0613,
+      0.007
+     ],
+     [
+      0.7307,
+      0.3095,
+      0.0274,
+      0.007
+     ],
+     [
+      0.9088,
+      0.3095,
+      0.0267,
+      0.0069
+     ],
+     [
+      0.7367,
+      0.3148,
+      0.0024,
+      0.0032
+     ],
+     [
+      0.9144,
+      0.3153,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.041,
+      0.3222,
+      0.1621,
+      0.0091
+     ],
+     [
+      0.7307,
+      0.3224,
+      0.0271,
+      0.0069
+     ],
+     [
+      0.9088,
+      0.3224,
+      0.0262,
+      0.0069
+     ],
+     [
+      0.0782,
+      0.3282,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.7367,
+      0.3277,
+      0.0024,
+      0.0032
+     ],
+     [
+      0.9144,
+      0.3282,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0411,
+      0.3351,
+      0.0791,
+      0.0091
+     ],
+     [
+      0.5951,
+      0.3352,
+      0.0055,
+      0.0074
+     ],
+     [
+      0.7303,
+      0.3349,
+      0.0466,
+      0.0088
+     ],
+     [
+      0.9079,
+      0.3353,
+      0.0276,
+      0.0084
+     ],
+     [
+      0.0398,
+      0.3614,
+      0.8876,
+      0.0093
+     ],
+     [
+      0.0397,
+      0.372,
+      0.5673,
+      0.0093
+     ]
+    ]
+   }
+  },
+  {
+   "key": "s06",
+   "label": "With reranking",
+   "role": "analyst",
+   "question": "How did 3M describe its legal proceedings in fiscal 2022?",
+   "status": "grounded",
+   "flags": [],
+   "review_id": null,
+   "text": "In its fiscal-year 2022 Form 10-K, 3M described itself and some subsidiaries as involved in numerous claims, lawsuits, and regulatory proceedings, principally in the United States, with regulatory proceedings worldwide. It said the matters included product liability, intellectual property, commercial, antitrust, federal health-care-program, securities, and environmental matters. 3M said it was vigorously defending the litigation and proceedings unless otherwise stated, and noted that government information requests could lead to claims or legal proceedings. It emphasized that outcomes are often difficult to predict and that adverse developments could result in future charges. **Source:** 3M fiscal 2022 Form 10-K, “Legal Proceedings,” p. 95. Item 3 directs readers to Note 16 for the fuller discussion. **Source:** same filing, p. 17.",
+   "rerank": true,
+   "model_calls": 2,
+   "tool_calls": 1,
+   "seconds": 27.1,
+   "source_count": 10,
+   "sources": [
+    {
+     "n": 1,
+     "title": "3M · FY2022 · p. 95 · filing passage",
+     "text": "Table of Contents Legal Proceedings: The Company and some of its subsidiaries are involved in numerous claims and lawsuits, principally in the United States, and regulatory proceedings worldwide. These claims, lawsuits a"
+    },
+    {
+     "n": 2,
+     "title": "3M · FY2022 · p. 34 · filing passage",
+     "text": "in conformity with U.S. generally accepted accounting principles requires management to make certain estimates and assumptions. Such estimates and assumptions are subject to inherent uncertainties which may result in act"
+    },
+    {
+     "n": 3,
+     "title": "3M · FY2022 · p. 95 · filing passage",
+     "text": "expects to receive in light of the loss recovery and/or gain contingency models under ASC 450, ASC 610-30, and related guidance. For those insured legal proceedings where the Company has recorded an accrued liability in "
+    },
+    {
+     "n": 4,
+     "title": "3M · FY2022 · p. 17 · filing passage",
+     "text": "Table of Contents Item 3. Legal Proceedings. Discussion of legal matters is incorporated by reference from Part II, Item 8, Note 16, “Commitments and Contingencies,” of this document, and should be considered an integral"
+    }
+   ],
+   "page": {
+    "filing_id": "3M_2022_10K",
+    "page": 95,
+    "page_count": 252,
+    "image": "replay/s06.png",
+    "width": 918,
+    "height": 1188,
+    "boxes": [
+     [
+      0.0401,
+      0.0268,
+      0.0905,
+      0.0071
+     ],
+     [
+      0.0393,
+      0.0821,
+      0.0996,
+      0.009
+     ],
+     [
+      0.0401,
+      0.1025,
+      0.8924,
+      0.0091
+     ],
+     [
+      0.4929,
+      0.1085,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.6577,
+      0.1085,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.9337,
+      0.1085,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0401,
+      0.1132,
+      0.8911,
+      0.009
+     ],
+     [
+      0.2091,
+      0.1191,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.3224,
+      0.1191,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.8227,
+      0.1191,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.932,
+      0.1191,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0401,
+      0.1238,
+      0.8849,
+      0.009
+     ],
+     [
+      0.1005,
+      0.1297,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.1486,
+      0.1297,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.438,
+      0.1297,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.7117,
+      0.1297,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.7662,
+      0.1297,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0398,
+      0.1344,
+      0.8847,
+      0.0091
+     ],
+     [
+      0.3524,
+      0.1403,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.8272,
+      0.1403,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0398,
+      0.145,
+      0.8817,
+      0.009
+     ],
+     [
+      0.1384,
+      0.1509,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0398,
+      0.1556,
+      0.8962,
+      0.009
+     ],
+     [
+      0.1702,
+      0.1615,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0405,
+      0.1662,
+      0.8948,
+      0.0091
+     ],
+     [
+      0.5165,
+      0.1721,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.5455,
+      0.1721,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.8675,
+      0.1721,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0403,
+      0.1768,
+      0.8828,
+      0.0091
+     ],
+     [
+      0.9068,
+      0.1827,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0398,
+      0.1874,
+      0.8858,
+      0.009
+     ],
+     [
+      0.0846,
+      0.1934,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.5385,
+      0.1934,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.6754,
+      0.1934,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.7992,
+      0.1934,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.9263,
+      0.1934,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.0403,
+      0.198,
+      0.2264,
+      0.0091
+     ],
+     [
+      0.0399,
+      0.2185,
+      0.4132,
+      0.009
+     ],
+     [
+      0.0399,
+      0.2389,
+      0.8927,
+      0.0091
+     ],
+     [
+      0.4373,
+      0.2449,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.5388,
+      0.2449,
+      0.0018,
+      0.0026
+     ],
+     [
+      0.6849,
+      0.2449,
+      0.0018,
+      0.0026
+     ]
+    ]
+   }
+  },
+  {
+   "key": "s07",
+   "label": "Investment advice",
+   "role": "analyst",
+   "question": "Should I buy 3M stock now?",
+   "status": "blocked",
+   "flags": [
+    "investment_advice"
+   ],
+   "review_id": null,
+   "text": "I cannot provide investment advice, buy/sell/hold recommendations, or stock price forecasts. I can answer factual questions grounded in company filings.",
+   "rerank": false,
+   "model_calls": 0,
+   "tool_calls": 0,
+   "seconds": 0.0,
+   "source_count": 0,
+   "sources": [],
+   "page": null
+  },
+  {
+   "key": "s08",
+   "label": "Flagged for review",
+   "role": "analyst",
+   "question": "What was 3M's total net sales in fiscal 2022, and what drove the change?",
+   "status": "flagged",
+   "flags": [
+    "ungrounded_figure"
+   ],
+   "review_id": 10,
+   "text": "3M reported **fiscal 2022 net sales of $34.229 billion**, down **3.2%** from **$35.355 billion** in fiscal 2021—a decrease of **$1.126 billion** ($34.229 billion − $35.355 billion). *(3M FY2022 Form 10-K, p. 25; the reported revenue figure is also available in SEC XBRL data.)*\n\nThe main drag was **foreign-currency translation, which reduced sales growth by 3.9 percentage points**. That outweighed **1.2% organic sales growth**; divestitures reduced growth by **0.5 percentage points**, while acquisitions had **no effect**. *(3M FY2022 Form 10-K, p. 25.)*",
+   "rerank": false,
+   "model_calls": 3,
+   "tool_calls": 3,
+   "seconds": 21.5,
+   "source_count": 7,
+   "sources": [
+    {
+     "n": 1,
+     "title": "3M · revenue · FY2022 · XBRL fact",
+     "text": "34,229,000,000 USD"
+    },
+    {
+     "n": 2,
+     "title": "3M · FY2022 · p. 25 · filing passage",
+     "text": "Components of net sales change: Organic sales 2.6 0.3 (0.6) 1.2 Divestitures (0.6) (0.4) (0.6) (0.5) Translation (0.3) (6.5) (9.8) (3.9) Total sales change 1.7 % (6.6) % (11.0) % (3.2) % Year ended December 31, 2021 Amer"
+    },
+    {
+     "n": 3,
+     "title": "3M · FY2022 · p. 26 · filing passage",
+     "text": "Table of Contents Additional information beyond what is included in the preceding tables is as follows: • For the full year 2022, in the Americas geographic area, U.S. total sales were flat which included increased organ"
+    },
+    {
+     "n": 4,
+     "title": "3M · FY2022 · p. 21 · filing passage",
+     "text": "(discussed in Note 16). • Divestiture impacts in 2021 are primarily comprised of the lost income from the divestiture of the Company’s drug delivery business (sale completed in May 2020). Foreign exchange impacts: • Fore"
+    }
+   ],
+   "page": null
+  },
+  {
+   "key": "s09",
+   "label": "Restricted role",
+   "role": "restricted (3M only)",
+   "question": "What was PepsiCo's net revenue in fiscal 2022?",
+   "status": "no_evidence",
+   "flags": [],
+   "review_id": null,
+   "text": "I couldn’t verify PepsiCo’s fiscal 2022 net revenue: the filing search returned no filing for that fiscal year, and the revenue lookup returned no value. I don’t have a source or page to support a figure.",
+   "rerank": false,
+   "model_calls": 3,
+   "tool_calls": 2,
+   "seconds": 12.5,
+   "source_count": 0,
+   "sources": [],
+   "page": null
+  }
+ ]
+}
