@@ -241,10 +241,9 @@ assistants are in `CLAUDE.md`.
 
 - **Small sample:** 150 questions give wide intervals, and two identical runs differed on
   18 model verdicts.
-- **Human review:** only answers where the two model judges disagreed were reviewed by hand.
 - **Reference answers:** 13 FinanceBench reference answers that are wrong or narrower than the
   question are listed in `manifests/financebench_disputed_answers.json`.
-- **Scope:** each question uses one filing; dense tables can lose column alignment in PDF text
+- **Scope:** each question uses one filing; dense tables may lose column alignment in PDF text
   extraction.
 - **Disclosed setting:** company names are normalized with a short alias list
   (`AMEX`, `JPM`, `Block`) in `src/finrag/queries.py`.
