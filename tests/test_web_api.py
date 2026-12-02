@@ -14,6 +14,7 @@ from finrag.web.api import (
     answer_status,
     build_reply,
     collect_sources,
+    display_text,
     parse_ask,
     summarize_call,
 )
@@ -58,13 +59,19 @@ def test_rerank_off_gives_an_empty_model_name():
     assert AskRequest("q", "analyst", "azure:gpt-6-luna", False).rerank_model == ""
 
 
+FACT_EVIDENCE = {"tool": "get_fact", "input": {}, "output": {"rows": [{"company": "SampleCo"}]}}
+EMPTY_EVIDENCE = {"tool": "search_filings", "input": {}, "output": {"chunks": []}}
+
+
 @pytest.mark.parametrize(
     ("kwargs", "status"),
     [
         ({"refused": True, "model_calls": 0}, "blocked"),
         ({"refused": True, "model_calls": 2}, "refused"),
         ({"guardrail_flags": ["ungrounded_numbers"], "model_calls": 2}, "flagged"),
-        ({"model_calls": 2}, "grounded"),
+        ({"model_calls": 2, "evidence": [FACT_EVIDENCE]}, "grounded"),
+        ({"model_calls": 2}, "no_evidence"),
+        ({"model_calls": 2, "evidence": [EMPTY_EVIDENCE]}, "no_evidence"),
     ],
 )
 def test_answer_status(kwargs, status):
@@ -121,3 +128,9 @@ def test_build_reply_is_json_ready_and_carries_run_figures():
     assert reply["calls"] == [
         {"tool": "get_fact", "input": {"company": "SampleCo"}, "result": "1 row(s)"}
     ]
+
+
+def test_display_text_removes_model_citation_markers():
+    raw = "Net sales were $34,229 million (page 123). \ue200cite\ue2023M_2022_10K\ue201"
+    assert display_text(raw) == "Net sales were $34,229 million (page 123)."
+    assert display_text("plain \ue202text") == "plain text"

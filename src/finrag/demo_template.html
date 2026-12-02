@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>finRAG: answers about company filings, traced to their sources</title>
+<meta name="description" content="Retrieval-augmented question answering on SEC filings with PostgreSQL, pgvector, fixed-SQL tools, guardrails and an audit log.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#09090b;font-size:15px;line-height:1.6;background:#fff}
+a{color:#1d4ed8}a:hover{color:#1e3a8a}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #18181b;outline-offset:2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e4e4e7}
+nav{height:60px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav a{color:#3f3f46;text-decoration:none;font-size:14px}
+.logo{display:flex;align-items:center;gap:10px;color:#09090b;font-weight:600;font-size:15px}
+.logo span{width:28px;height:28px;border-radius:7px;background:#18181b;display:flex;align-items:center;justify-content:center}
+.btn{height:44px;padding:0 18px;border-radius:8px;font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.dark{background:#18181b;color:#fff;height:36px;padding:0 14px;font-size:14px}
+.btn.blue{background:#1d4ed8;color:#fff}.btn.line{border:1px solid #d4d4d8;color:#09090b}
+section{padding:72px 0 24px}
+h1{margin:0 0 16px;font-size:44px;line-height:1.12;letter-spacing:-.02em}
+h2{margin:0 0 8px;font-size:30px;letter-spacing:-.01em}
+.lead{margin:0 0 24px;color:#3f3f46;max-width:740px}
+.kicker{font-size:13px;font-weight:600;color:#1d4ed8;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center}
+.hero>div{flex:1 1 460px;min-width:0}
+.video{aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#18181b;color:#a1a1aa;display:flex;align-items:center;justify-content:center}.video iframe{width:100%;height:100%;border:0}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{min-height:40px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;border:1px solid #d4d4d8;background:#fff;color:#27272a}
+.tab[aria-selected=true],.tab[aria-pressed=true]{background:#18181b;border-color:#18181b;color:#fff}
+.replay{border:1px solid #e4e4e7;border-radius:12px;overflow:hidden;display:flex;flex-wrap:wrap}
+.chat{flex:999 1 480px;min-width:0;padding:24px;display:flex;flex-direction:column;gap:14px}
+.q{align-self:flex-end;max-width:85%;background:#f4f4f5;border-radius:12px;padding:10px 14px}
+.badge{font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px}
+.b-grounded{background:#f0fdf4;color:#15803d}.b-flagged{background:#fffbeb;color:#b45309}
+.b-refused,.b-blocked{background:#fef2f2;color:#b91c1c}.b-no_evidence{background:#f4f4f5;color:#3f3f46}
+.meta{font-size:12px;color:#52525b}
+.answer p{margin:0 0 8px}.answer ul{margin:0 0 8px;padding-left:20px}
+.note{font-size:13px;padding:8px 12px;border-radius:8px}
+.n-flagged{background:#fffbeb;color:#78350f}.n-blocked{background:#fef2f2;color:#991b1b}.n-no_evidence{background:#f4f4f5;color:#3f3f46}
+.srcs{border:1px solid #e4e4e7;border-radius:10px;background:#fafafa}
+.srcs>div:first-child{padding:8px 12px;border-bottom:1px solid #e4e4e7;background:#fff;border-radius:10px 10px 0 0;font-size:13px}
+.src{display:flex;gap:10px;background:#fff;border:1px solid #e4e4e7;border-radius:8px;padding:8px 10px;margin:8px;font-size:13px}
+.src i{flex:none;width:20px;height:20px;border-radius:5px;background:#18181b;color:#fff;font-size:11px;font-weight:600;font-style:normal;display:flex;align-items:center;justify-content:center}
+.viewer{flex:1 1 400px;min-width:0;background:#f4f4f5;border-left:1px solid #e4e4e7;padding:20px;display:flex;flex-direction:column;gap:10px}
+.page{position:relative;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.page img{width:100%;display:block}
+.hl{position:absolute;background:rgba(250,204,21,.32);mix-blend-mode:multiply;border-radius:2px}
+.bar{position:absolute;left:1.2%;width:4px;border-radius:2px;background:#f59e0b}
+.empty{color:#52525b;font-size:14px;padding:40px 8px;text-align:center}
+.diagram{overflow-x:auto}
+.node{position:absolute;width:200px;box-sizing:border-box;padding:8px 12px;display:flex;align-items:center;justify-content:center;text-align:center;background:#fff;border:1px solid #d4d4d8;border-radius:10px;font-size:14px;line-height:20px;color:#27272a}
+.node.db{border:2px solid #18181b}
+.ar{position:absolute;overflow:visible}
+.arlabel{position:absolute;font-size:13px;line-height:16px;color:#52525b;text-align:center}
+figure{margin:0 0 24px;border:1px solid #e4e4e7;border-radius:12px;padding:20px}
+figcaption{font-weight:600;margin-bottom:4px}
+.small{font-size:12px;color:#52525b;margin-top:6px}
+.key{font-size:13px;color:#52525b;margin-bottom:8px}
+.key b{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid #f4f4f5}
+th{color:#52525b;font-size:13px;border-bottom-color:#e4e4e7}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
+.case{border:1px solid #e4e4e7;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.chip{display:inline-block;padding:2px 8px;border-radius:999px;background:#f4f4f5;color:#3f3f46;font-size:12px;margin-right:6px}
+footer{border-top:1px solid #e4e4e7;background:#fafafa;margin-top:48px}
+footer .wrap{padding:20px 24px;font-size:13px;color:#52525b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){h1{font-size:32px}.cases{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><nav class="wrap">
+<span class="logo"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"></path></svg></span>finRAG</span>
+<span style="flex:1"></span>
+<a href="#replay">Replay</a><a href="#architecture">Architecture</a><a href="#results">Results</a><a href="#cases">Cases</a><a href="#limits">Limitations</a>
+<a class="btn dark" href="https://github.com/jianhong-wen/finRAG">GitHub</a>
+</nav></header>
+
+<main class="wrap">
+<section class="hero" id="top">
+<div>
+<div class="kicker">Retrieval-augmented question answering on SEC filings</div>
+<h1>Answers about company filings, with every number traced to its source.</h1>
+<p class="lead" style="font-size:17px">One PostgreSQL database holds filing text and reported XBRL values. An agent answers through two fixed-SQL tools, guardrails check each answer, and every tool call is written to an audit log.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn blue" href="#video">Watch the demo (4:10)</a><a class="btn line" href="https://github.com/jianhong-wen/finRAG">Source code</a></div>
+</div>
+<div id="video" class="video"></div>
+</section>
+
+<section id="replay">
+<h2>Recorded console runs</h2>
+<p class="lead">Each scene is a real answer saved from the local console on the development database: the question, the tool results, the guardrail status and the evidence page with the retrieved text highlighted.</p>
+<div class="tabs" role="tablist" aria-label="Scenes" id="scene-tabs"></div>
+<div class="replay"><div class="chat" id="chat"></div><div class="viewer" id="viewer"></div></div>
+</section>
+
+<section id="architecture">
+<h2>Architecture</h2>
+<p class="lead">Dagster loads the data incrementally into one PostgreSQL database. The model calls two SQL tools instead of writing SQL itself: each tool runs a fixed, parameterised query, and access rules apply both in the tools and in PostgreSQL row-level security.</p>
+<div class="diagram"><div style="position:relative;width:1112px;height:448px" id="diagram">
+<div class="node" style="left:0;top:40px;height:72px"><span><b>FinanceBench PDFs</b><br>SEC XBRL companyfacts</span></div>
+<div class="node" style="left:0;top:200px;height:72px"><span><b>Bank of Canada Valet</b><br>SEC N-PORT holdings</span></div>
+<div class="node" style="left:304px;top:40px;height:232px"><span><b>Dagster</b><br>Incremental loads<br>SEC weekly · rates on weekdays · holdings quarterly<br>Asset checks</span></div>
+<div class="node db" style="left:912px;top:40px;height:232px"><span><b>PostgreSQL + pgvector</b><br>filings · chunks · facts<br>audit_log · review_queue<br>Row-level security per role</span></div>
+<div class="node" style="left:608px;top:200px;height:72px"><span><b>Tools, fixed SQL</b><br>search_filings · get_fact</span></div>
+<div class="node" style="left:0;top:360px;height:72px"><span><b>Local console</b><br>question and role</span></div>
+<div class="node" style="left:304px;top:360px;height:72px"><span><b>Pre-flight check</b><br>before any model call</span></div>
+<div class="node" style="left:608px;top:360px;height:72px"><span><b>Agent</b><br>gpt-6-luna</span></div>
+<div class="node" style="left:912px;top:360px;height:72px"><span><b>Grounding check</b><br>numbers against tool results</span></div>
+<div class="arlabel" style="left:720px;top:308px;width:72px">tool calls</div>
+<div class="arlabel" style="left:888px;top:308px;width:112px">if flagged</div>
+</div></div>
+<p class="small">Valet rates and N-PORT holdings are loaded and checked, but they are not agent tools.</p>
+</section>
+
+<section id="results">
+<h2>Evaluation on 150 questions</h2>
+<p class="lead">Reranking finds the evidence page more often, but the gain in answer accuracy is within the uncertainty of a 150-question sample. Filters are parsed from the question text; labels are used only for scoring.</p>
+<figure><figcaption>Evidence-page recall by retrieval method</figcaption>
+<div class="key"><b style="background:#18181b;margin-left:0"></b>R@5<b style="background:#d4d4d8"></b>R@20</div>
+<div id="recall-chart"></div>
+<div class="small">Reranking runs on the top 50 vector results.</div></figure>
+<figure><figcaption>Answer accuracy, gpt-6-luna agent</figcaption>
+<div class="key">Human-reviewed accuracy with 95% Wilson interval</div>
+<div id="accuracy-chart"></div>
+<div class="small" id="accuracy-note"></div></figure>
+<div style="border:1px solid #e4e4e7;border-radius:12px;overflow-x:auto"><table>
+<caption style="text-align:left;padding:14px 16px 0;font-weight:600">Tried and not adopted</caption>
+<thead><tr><th>Change</th><th>Result</th><th>Record</th></tr></thead><tbody id="not-adopted"></tbody></table></div>
+</section>
+
+<section id="cases">
+<h2>Cases from the 150-question run</h2>
+<p class="lead">FinanceBench questions with the real answers and tool calls from the evaluation run with reranking.</p>
+<div class="tabs" id="case-filters"></div>
+<div class="cases" id="case-list"></div>
+</section>
+
+<section id="limits">
+<h2>Limitations and licence</h2>
+<p style="margin:0 0 10px;color:#3f3f46">150 questions is a small sample, so differences of a few questions are within normal variation.</p>
+<p style="margin:0;color:#3f3f46">The questions in the cases above come from <a href="https://huggingface.co/datasets/PatronusAI/financebench">FinanceBench</a> (Patronus AI), licensed CC-BY-NC-4.0: non-commercial use only.</p>
+</section>
+</main>
+<footer><div class="wrap"><span>finRAG · portfolio project by Jianhong Wen</span><span>Built from committed result files by scripts/build_demo.py</span></div></footer>
+
+<script>
+const DATA = __PAYLOAD__;
+const STATUS = {grounded: "Grounded", flagged: "Flagged for review", refused: "Refused", blocked: "Refused", no_evidence: "No evidence found"};
+const CATS = [["all", "All"], ["rerank-rescue", "Rerank rescues"], ["disputed-reference", "Disputed references"], ["refusal-or-error", "Refusals and errors"], ["verified-correct", "Verified correct"]];
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+function md(text) {
+  const inline = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>");
+  return String(text).split(/\n{2,}/).map((block) => {
+    const lines = block.split("\n");
+    if (lines.every((l) => /^\s*[-*] /.test(l))) return "<ul>" + lines.map((l) => "<li>" + inline(l.replace(/^\s*[-*] /, "")) + "</li>").join("") + "</ul>";
+    return "<p>" + lines.map(inline).join("<br>") + "</p>";
+  }).join("");
+}
+function note(s) {
+  if (s.status === "flagged") return `Guardrail flags: ${s.flags.join(", ")}. Added to review_queue as #${s.review_id}.`;
+  if (s.status === "blocked") return `Guardrail: ${s.flags.join(", ")}.`;
+  if (s.status === "no_evidence") return "The tools returned no rows for this role.";
+  return "";
+}
+function showScene(k) {
+  const s = DATA.replay[k];
+  $("scene-tabs").querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-selected", String(i === k)));
+  const calls = s.model_calls === 0 ? "0 model calls" : `${s.tool_calls} tool call${s.tool_calls === 1 ? "" : "s"}${s.rerank ? " · rerank on" : ""}`;
+  const n = note(s);
+  const srcs = s.sources.length ? `<div class="srcs"><div><b>Sources · ${s.source_count}</b> <span class="meta">returned by the tools${s.source_count > s.sources.length ? `, first ${s.sources.length} shown` : ""}</span></div>` +
+    s.sources.map((x) => `<div class="src"><i>${x.n}</i><span><b>${esc(x.title)}</b><br><span class="meta">${esc(x.text)}</span></span></div>`).join("") + "</div>" : "";
+  $("chat").innerHTML = `<div class="q">${esc(s.question)}</div><div><span class="badge b-${s.status}">${STATUS[s.status]}</span> <span class="meta">Role <span class="mono">${esc(s.role)}</span> · ${calls}</span></div>` +
+    `<div class="answer">${md(s.text)}</div>${n ? `<div class="note n-${s.status}">${esc(n)}</div>` : ""}${srcs}`;
+  const p = s.page;
+  if (!p) { $("viewer").innerHTML = `<div class="meta">Source viewer</div><div class="empty">${s.status === "blocked" ? "No tool was called, so there is no page." : s.status === "no_evidence" ? "No rows were visible to this role, so there is no page." : "No source page was opened in this scene."}</div>`; return; }
+  const boxes = p.boxes.map(([x0, y0, x1, y1]) => `<span class="hl" style="left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%"></span>`).join("");
+  const top = Math.min(...p.boxes.map((b) => b[1])), bottom = Math.max(...p.boxes.map((b) => b[3]));
+  const bar = p.boxes.length ? `<span class="bar" style="top:${top * 100}%;height:${(bottom - top) * 100}%"></span>` : "";
+  $("viewer").innerHTML = `<div class="meta"><span class="mono">${esc(p.filing_id)}</span> · page ${p.page} of ${p.page_count} · evidence highlighted</div>` +
+    `<div class="page"><img src="${esc(p.image)}" width="${p.width}" height="${p.height}" alt="Page ${p.page} of ${esc(p.filing_id)} with the retrieved passage highlighted">${boxes}${bar}</div>`;
+}
+function recallChart() {
+  const rows = DATA.retrieval, h = 30 + rows.length * 40, x0 = 240, w = 360;
+  const g = rows.map((r, i) => {
+    const y = 30 + i * 40, c5 = r.best ? "#1d4ed8" : "#18181b", c20 = r.best ? "#bfdbfe" : "#d4d4d8";
+    return `<text x="0" y="${y + 14}"${r.best || r.label.startsWith("Vector") ? ' font-weight="600"' : ""}>${esc(r.label)}</text>` +
+      `<rect x="${x0}" y="${y}" width="${(r.r20 * w).toFixed(1)}" height="20" fill="${c20}"></rect><rect x="${x0}" y="${y}" width="${(r.r5 * w).toFixed(1)}" height="20" fill="${c5}"></rect>` +
+      `<text x="${(x0 + r.r20 * w + 8).toFixed(1)}" y="${y + 14}" fill="${r.best ? "#1d4ed8" : "#52525b"}"${r.best ? ' font-weight="600"' : ""}>${r.r5.toFixed(3)} · ${r.r20.toFixed(3)}</text>`;
+  }).join("");
+  $("recall-chart").innerHTML = `<svg viewBox="0 0 640 ${h}" style="width:100%;max-width:760px;height:auto" role="img" aria-label="Recall at 5 and at 20 for ${rows.length} retrieval methods"><g font-family="inherit" font-size="13" fill="#27272a">${g}</g></svg>`;
+}
+function accuracyChart() {
+  const a = DATA.accuracy, x = (v) => 240 + (v - 0.7) * 1200;
+  const g = a.rows.map((r, i) => {
+    const y = 30 + i * 40, c = r.best ? "#1d4ed8" : "#18181b";
+    return `<text x="0" y="${y + 4}" font-weight="600">${esc(r.label)}</text><line x1="${x(r.low).toFixed(1)}" y1="${y}" x2="${x(r.high).toFixed(1)}" y2="${y}" stroke="${c}" stroke-width="2"></line>` +
+      `<circle cx="${x(r.accuracy).toFixed(1)}" cy="${y}" r="6" fill="${c}"></circle><text x="612" y="${y + 4}" fill="${c}" font-weight="600">${r.accuracy.toFixed(3)}</text>`;
+  }).join("");
+  const ticks = [0.7, 0.8, 0.9, 1.0].map((t) => `<text x="${x(t)}" y="120" text-anchor="middle" fill="#71717a" font-size="12">${t.toFixed(1)}</text>`).join("");
+  $("accuracy-chart").innerHTML = `<svg viewBox="0 0 660 130" style="width:100%;max-width:760px;height:auto" role="img" aria-label="Human-reviewed accuracy with 95% intervals"><g font-family="inherit" font-size="13" fill="#27272a"><line x1="240" y1="100" x2="600" y2="100" stroke="#d4d4d8"></line>${ticks}${g}</g></svg>`;
+  const [rr, base] = a.rows;
+  $("accuracy-note").textContent = `The difference is not statistically significant (McNemar p = ${a.mcnemar_p}). Reranking raises the median answer time from ${base.median_s} s to ${rr.median_s} s.`;
+}
+function showCases(cat) {
+  $("case-filters").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cat)));
+  const verdict = (v) => String(v || "–").replace(/_/g, " ");
+  $("case-list").innerHTML = DATA.cases.filter((c) => cat === "all" || c.category === cat).map((c) => {
+    const label = CATS.find((x) => x[0] === c.category)[1];
+    const tools = c.tools.length ? c.tools.join(", ") : "no tool calls";
+    return `<article class="case"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(c.company)}</b><span class="meta mono">${esc(c.question_id)}</span></div>` +
+      `<div style="font-weight:600;font-size:14px">${esc(c.question)}</div><div><span class="chip">${esc(label)}</span><span class="chip">text only: ${verdict(c.baseline_verdict)} → reranked: ${verdict(c.rerank_verdict)}</span></div>` +
+      `<div class="answer" style="font-size:14px">${md(c.answer)}</div>${c.disputed_reason ? `<div class="note n-flagged">Disputed reference: ${esc(c.disputed_reason)}</div>` : ""}` +
+      `<div class="meta" style="border-top:1px solid #f4f4f5;padding-top:8px">${esc(tools)} · ${c.model_calls ?? "–"} model calls${c.seconds ? ` · ${Number(c.seconds).toFixed(1)} s` : ""}</div></article>`;
+  }).join("");
+}
+function arrows() {
+  const A = [[200, 76, 103, "h"], [200, 236, 103, "h"], [504, 76, 407, "h"], [808, 236, 103, "h"], [200, 396, 103, "h"], [504, 396, 103, "h"], [808, 396, 103, "h"], [708, 273, 87, "up"], [1012, 273, 87, "up"]];
+  $("diagram").insertAdjacentHTML("afterbegin", A.map(([x, y, n, d]) => d === "h"
+    ? `<svg class="ar" aria-hidden="true" style="left:${x}px;top:${y - 6}px" width="${n}" height="12"><path d="M0 6 H${n - 9}" stroke="#71717a" stroke-width="2"></path><path d="M${n - 10} 1 L${n} 6 L${n - 10} 11 Z" fill="#71717a"></path></svg>`
+    : `<svg class="ar" aria-hidden="true" style="left:${x - 6}px;top:${y}px" width="12" height="${n}"><path d="M6 ${n} V9" stroke="#71717a" stroke-width="2"></path><path d="M1 10 L6 0 L11 10 Z" fill="#71717a"></path></svg>`).join(""));
+}
+$("scene-tabs").innerHTML = DATA.replay.map((s, i) => `<button type="button" role="tab" class="tab" data-i="${i}">${esc(s.label)}</button>`).join("");
+$("scene-tabs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showScene(+b.dataset.i); });
+$("case-filters").innerHTML = CATS.map(([k, l]) => `<button type="button" class="tab" data-cat="${k}">${l}</button>`).join("");
+$("case-filters").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) showCases(b.dataset.cat); });
+$("not-adopted").innerHTML = DATA.not_adopted.map((r) => `<tr><td>${esc(r.change)}</td><td style="color:#3f3f46">${esc(r.result)}</td><td><a href="https://github.com/jianhong-wen/finRAG/tree/main/docs/adr">ADR ${esc(r.adr)}</a></td></tr>`).join("");
+const vid = DATA.meta.video_id;
+$("video").innerHTML = vid ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(vid)}?rel=0" title="finRAG demo video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>` : "Demo video coming soon";
+arrows(); recallChart(); accuracyChart(); showScene(0); showCases("all");
+</script>
+</body>
+</html>

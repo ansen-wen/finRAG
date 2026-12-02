@@ -1,8 +1,8 @@
-"""Build the JSON payload for the static interactive finRAG replay demo.
+"""Build the JSON payload for the finRAG project page (GitHub Pages).
 
-Reads only committed evaluation artifacts (`results/` and `manifests/`) and curated
-synthetic governance scenarios. Never reads `data/` or FinanceBench verbatim
-question/gold-answer/PDF text.
+Reads only committed files: evaluation results (`results/`), the recorded console replay
+(`results/console/`), and manifests, including the FinanceBench question text of the example
+cases (`manifests/demo_questions.json`, CC-BY-NC-4.0, attributed on the page). Never reads `data/`.
 """
 
 from __future__ import annotations
@@ -12,17 +12,27 @@ import statistics
 from pathlib import Path
 from typing import Any
 
-from finrag.demo_scenarios import CURATED_SCENARIOS, NEGATIVE_RESULTS_AND_LIMITATIONS
+from finrag.answer_stats import is_correct, paired_comparison, wilson_interval
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-RUN_COSTS_USD: dict[str, tuple[float, float]] = {
-    "pdf_only": (0.2156, 0.0154),
-    "pdf_only_rerank": (0.1988, 0.0138),
-    "both_r1": (0.2857, 0.0147),
-    "both_r2": (0.2515, 0.0145),
-    "facts_only": (0.0581, 0.0085),
-}
+REPLAY_FILE = "results/console/2026-12-01-replay.json"
+QUESTIONS_FILE = "manifests/demo_questions.json"
+VIDEO_ID = "W5nHVC8j-BQ"  # YouTube id of the demo video (unlisted)
+BASE_RUN = "results/answers/2026-11-29-azure-gpt-6-luna-150-pdf_only.json"
+RERANK_RUN = "results/answers/2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.json"
+BOOTSTRAP_SEED = 20261130
+
+NOT_ADOPTED = (
+    (
+        "Qwen3-Embedding-0.6B",
+        "MRR 0.276 → 0.408 on 39 questions; answer accuracy within run-to-run variation",
+        "0013",
+    ),
+    ("Contextual retrieval", "R@5 0.385 → 0.385; MRR interval includes zero", "0016"),
+    ("Docling tables", "MRR 0.343 → 0.324, R@20 0.727 → 0.733; all intervals include zero", "0023"),
+    ("Neighbouring pages", "+1 question of 39, 2.1 times the input tokens; off by default", "0019"),
+)
 
 RESCUE_IDS = (
     "financebench_id_00566",
@@ -39,49 +49,59 @@ def _read_json(path: Path) -> dict[str, Any]:
     return data
 
 
-def _format_retrieval_row(
-    label: str, pages: dict[str, Any], docs: dict[str, Any], cpu_s: float
-) -> dict[str, Any]:
+def _load_retrieval_rows(root: Path) -> list[dict[str, Any]]:
+    """Page recall at 5 and 20 for the methods shown in the chart (parsed filters only)."""
+    parsed = _read_json(root / "results/retrieval/2026-11-29.json")["summary"]["parsed"]
+    rerank = _read_json(root / "results/rerank/2026-11-29.json")["summary"]
+    specs = [
+        ("Keyword OR", parsed["keyword_or"], False),
+        ("Hybrid OR", parsed["hybrid_or"], False),
+        ("Vector (default)", parsed["vector"], False),
+        ("+ MiniLM-L-6 rerank", rerank["Xenova/ms-marco-MiniLM-L-6-v2"], False),
+        ("+ bge-reranker-base", rerank["BAAI/bge-reranker-base"], False),
+        ("+ bge-reranker-v2-m3-int8", rerank["BAAI/bge-reranker-v2-m3-int8"], True),
+    ]
+    return [
+        {
+            "label": label,
+            "r5": round(summary["pages"]["all"]["recall@5"], 3),
+            "r20": round(summary["pages"]["all"]["recall@20"], 3),
+            "best": best,
+        }
+        for label, summary, best in specs
+    ]
+
+
+def _accuracy_row(label: str, records: list[dict[str, Any]], best: bool) -> dict[str, Any]:
+    correct = sum(is_correct(r) for r in records)
+    low, high = wilson_interval(correct, len(records))
+    seconds = [float(r["seconds"]) for r in records if r.get("seconds") is not None]
     return {
         "label": label,
-        "r1": round(pages["recall@1"], 3),
-        "r5": round(pages["recall@5"], 3),
-        "r20": round(pages["recall@20"], 3),
-        "mrr": round(pages["mrr"], 3),
-        "doc_r5": round(docs["recall@5"], 3),
-        "cpu_s": cpu_s,
+        "n": len(records),
+        "correct": correct,
+        "accuracy": round(correct / len(records), 3),
+        "low": round(low, 3),
+        "high": round(high, 3),
+        "median_s": round(statistics.median(seconds), 1),
+        "best": best,
     }
 
 
-def _load_retrieval_rows(root: Path) -> list[dict[str, Any]]:
-    ret = _read_json(root / "results/retrieval/2026-11-29.json")["summary"]
-    rerank = _read_json(root / "results/rerank/2026-11-29.json")["summary"]
-    mode_labels = [
-        ("parsed", "keyword_and", "Keyword AND (parsed)"),
-        ("parsed", "keyword_or", "Keyword OR (parsed)"),
-        ("parsed", "vector", "Vector baseline (parsed)"),
-        ("parsed", "hybrid_and", "Hybrid AND (parsed)"),
-        ("parsed", "hybrid_or", "Hybrid OR (parsed)"),
-        ("corpus", "vector", "Vector unfiltered (corpus)"),
-        ("oracle", "vector", "Vector oracle upper bound"),
-    ]
-    rows = [
-        _format_retrieval_row(lbl, ret[sc][m]["pages"]["all"], ret[sc][m]["documents"], 0.02)
-        for sc, m, lbl in mode_labels
-    ]
-    rerank_labels = [
-        ("Xenova/ms-marco-MiniLM-L-6-v2", "Rerank: MiniLM-L-6 (top-50)"),
-        ("BAAI/bge-reranker-base", "Rerank: bge-reranker-base (top-50)"),
-        ("BAAI/bge-reranker-v2-m3-int8", "Rerank: bge-reranker-v2-m3-int8 (top-50)"),
-    ]
-    for key, label in rerank_labels:
-        cpu_s = round(float(rerank[key]["median_seconds_per_question"]), 2)
-        rows.append(
-            _format_retrieval_row(
-                label, rerank[key]["pages"]["all"], rerank[key]["documents"], cpu_s
-            )
-        )
-    return rows
+def _load_accuracy(root: Path) -> dict[str, Any]:
+    """Human-reviewed accuracy of the two filing-text runs and their paired comparison."""
+    base = _read_json(root / BASE_RUN)["records"]
+    rerank = _read_json(root / RERANK_RUN)["records"]
+    paired = paired_comparison(base, rerank, seed=BOOTSTRAP_SEED)
+    return {
+        "rows": [
+            _accuracy_row("Text + reranking", rerank, True),
+            _accuracy_row("Filing text only", base, False),
+        ],
+        "only_rerank": paired["only_b"],
+        "only_base": paired["only_a"],
+        "mcnemar_p": round(paired["mcnemar_p"], 3),
+    }
 
 
 def _effective_verdict(rec: dict[str, Any]) -> str:
@@ -93,74 +113,11 @@ def _effective_verdict(rec: dict[str, Any]) -> str:
     return str(verdict) if verdict else "error"
 
 
-def _summarize_answer_run(key: str, label: str, path: Path) -> dict[str, Any]:
-    records: list[dict[str, Any]] = _read_json(path)["records"]
-    n = len(records)
-    judge_ok = sum(1 for r in records if (r.get("judge") or {}).get("verdict") == "correct")
-    human_ok = sum(1 for r in records if _effective_verdict(r) == "correct")
-    partial_ok = sum(
-        1 for r in records if _effective_verdict(r) in ("correct", "partially_correct")
-    )
-    refused = sum(1 for r in records if (r.get("judge") or {}).get("verdict") == "refused")
-    ev_recs = [r for r in records if r.get("evidence_hit") is not None]
-    ev_hits = sum(1 for r in ev_recs if r.get("evidence_hit"))
-    ev_rate = round(ev_hits / len(ev_recs), 3) if ev_recs else 0.0
-    latencies = [float(r["seconds"]) for r in records if r.get("seconds") is not None]
-    agent_usd, judge_usd = RUN_COSTS_USD[key]
-    has_human = any(r.get("human_verdict") for r in records)
-    return {
-        "key": key,
-        "label": label,
-        "n": n,
-        "judge_acc": round(judge_ok / n, 3),
-        "human_acc": round(human_ok / n, 3) if has_human else None,
-        "correct_or_partial": round(partial_ok / n, 3),
-        "refusal": round(refused / n, 3),
-        "evidence_hit": ev_rate,
-        "median_s": round(statistics.median(latencies), 1),
-        "agent_usd": agent_usd,
-        "judge_usd": judge_usd,
-    }
-
-
-def _load_answer_rows(root: Path) -> list[dict[str, Any]]:
-    base = root / "results/answers"
-    specs = [
-        ("pdf_only", "pdf_only (baseline)", "2026-11-29-azure-gpt-6-luna-150-pdf_only.json"),
-        (
-            "pdf_only_rerank",
-            "pdf_only + v2-m3-int8 rerank",
-            "2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.json",
-        ),
-        ("both_r1", "both (run 1, judge-only)", "2026-11-29-azure-gpt-6-luna-150-both-r1.json"),
-        ("both_r2", "both (run 2, judge-only)", "2026-11-29-azure-gpt-6-luna-150-both-r2.json"),
-        (
-            "facts_only",
-            "facts_only (judge-only)",
-            "2026-11-29-azure-gpt-6-luna-150-facts_only.json",
-        ),
-    ]
-    return [_summarize_answer_run(k, lbl, base / fn) for k, lbl, fn in specs]
-
-
 def _truncate(text: str, limit: int = 420) -> str:
     clean = " ".join(text.split())
     if len(clean) <= limit:
         return clean
     return clean[: limit - 3].rstrip() + "..."
-
-
-def _compact_tool_calls(calls: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    out: list[dict[str, Any]] = []
-    for call in calls[:4]:
-        out.append(
-            {
-                "tool": call.get("tool", ""),
-                "input": call.get("input", {}),
-                "hits": call.get("result", [])[:5],
-            }
-        )
-    return out
 
 
 def _select_trace_ids(
@@ -190,61 +147,72 @@ def _select_trace_ids(
     return selected
 
 
-def _load_representative_traces(root: Path) -> list[dict[str, Any]]:
-    base_recs = _read_json(root / "results/answers/2026-11-29-azure-gpt-6-luna-150-pdf_only.json")[
-        "records"
+def selected_case_ids(root: Path | None = None) -> list[str]:
+    """Question ids of the example cases, in page order."""
+    base = root or REPO_ROOT
+    rerank_by_id = {r["question_id"]: r for r in _read_json(base / RERANK_RUN)["records"]}
+    disputed = _read_json(base / "manifests/financebench_disputed_answers.json")["questions"]
+    return [
+        qid
+        for qid, _ in _select_trace_ids(rerank_by_id, {d["financebench_id"]: d for d in disputed})
     ]
-    rerank_recs = _read_json(
-        root / "results/answers/2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.json"
-    )["records"]
+
+
+def _trace(
+    rec: dict[str, Any], base_rec: dict[str, Any], category: str, question: str
+) -> dict[str, Any]:
+    calls = rec.get("tool_calls") or []
+    return {
+        "question_id": rec["question_id"],
+        "question": question,
+        "company": rec.get("company", ""),
+        "category": category,
+        "answer": _truncate(str(rec.get("answer") or rec.get("error") or "")),
+        "tools": [str(c.get("tool", "")) for c in calls],
+        "evidence_hit": rec.get("evidence_hit"),
+        "seconds": rec.get("seconds"),
+        "model_calls": rec.get("model_calls"),
+        "baseline_verdict": _effective_verdict(base_rec) if base_rec else None,
+        "rerank_verdict": _effective_verdict(rec),
+    }
+
+
+def _load_cases(root: Path) -> list[dict[str, Any]]:
+    """Example cases with their FinanceBench question; every case needs its question text."""
+    base_by_id = {r["question_id"]: r for r in _read_json(root / BASE_RUN)["records"]}
+    rerank_by_id = {r["question_id"]: r for r in _read_json(root / RERANK_RUN)["records"]}
     disputed = _read_json(root / "manifests/financebench_disputed_answers.json")["questions"]
-    base_by_id = {r["question_id"]: r for r in base_recs}
-    rerank_by_id = {r["question_id"]: r for r in rerank_recs}
     disputed_map = {d["financebench_id"]: d for d in disputed}
-    traces: list[dict[str, Any]] = []
+    questions = {
+        q["financebench_id"]: q["question"] for q in _read_json(root / QUESTIONS_FILE)["questions"]
+    }
+    cases = []
     for qid, category in _select_trace_ids(rerank_by_id, disputed_map):
-        rec = rerank_by_id[qid]
-        base_rec = base_by_id.get(qid, {})
-        disp = disputed_map.get(qid)
-        traces.append(
-            {
-                "question_id": qid,
-                "company": rec.get("company", ""),
-                "question_type": rec.get("question_type", ""),
-                "category": category,
-                "answer": _truncate(str(rec.get("answer") or rec.get("error") or "")),
-                "tool_calls": _compact_tool_calls(rec.get("tool_calls") or []),
-                "evidence_hit": rec.get("evidence_hit"),
-                "seconds": rec.get("seconds"),
-                "model_calls": rec.get("model_calls"),
-                "baseline_verdict": _effective_verdict(base_rec) if base_rec else None,
-                "rerank_verdict": _effective_verdict(rec),
-                "judge_reason": _truncate(str((rec.get("judge") or {}).get("reason", "")), 220),
-                "disputed_reason": disp["reason"] if disp else None,
-            }
-        )
-    return traces
+        if qid not in questions:
+            raise KeyError(f"{QUESTIONS_FILE} has no question text for {qid}")
+        case = _trace(rerank_by_id[qid], base_by_id.get(qid, {}), category, questions[qid])
+        case["disputed_reason"] = disputed_map[qid]["reason"] if qid in disputed_map else None
+        cases.append(case)
+    return cases
 
 
 def build_demo_payload(root: Path | None = None) -> dict[str, Any]:
-    """Build the complete JSON-serializable payload for the static replay page."""
+    """Build the complete JSON-serializable payload for the project page."""
     base = root or REPO_ROOT
     disputed = _read_json(base / "manifests/financebench_disputed_answers.json")["questions"]
     return {
         "meta": {
-            "project": "finRAG",
             "questions": 150,
             "filings": 84,
             "companies": 32,
             "chunks": 33236,
             "xbrl_facts": 7473,
             "disputed_count": len(disputed),
-            "model": "azure:gpt-6-luna",
-            "second_judge": "gemini-4-neon-medium",
+            "video_id": VIDEO_ID,
         },
-        "scenarios": list(CURATED_SCENARIOS),
-        "retrieval_rows": _load_retrieval_rows(base),
-        "answer_rows": _load_answer_rows(base),
-        "traces": _load_representative_traces(base),
-        "notes": NEGATIVE_RESULTS_AND_LIMITATIONS,
+        "replay": _read_json(base / REPLAY_FILE)["scenes"],
+        "retrieval": _load_retrieval_rows(base),
+        "accuracy": _load_accuracy(base),
+        "not_adopted": [{"change": c, "result": r, "adr": a} for c, r, a in NOT_ADOPTED],
+        "cases": _load_cases(base),
     }

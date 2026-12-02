@@ -5,6 +5,7 @@ AnswerResult into the JSON the page shows: status, sources, tool calls and run f
 """
 
 import json
+import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, cast
@@ -57,13 +58,18 @@ def parse_ask(body: Mapping[str, Any], profiles: Mapping[str, object]) -> AskReq
 
 
 def answer_status(result: AnswerResult) -> str:
-    """Classify an answer: blocked (pre-flight), refused, flagged or grounded."""
+    """Classify an answer: blocked (pre-flight), refused, flagged, no_evidence or grounded.
+
+    no_evidence: the tools returned no fact or passage, so nothing in the answer is grounded.
+    """
     if result.refused and result.model_calls == 0:
         return "blocked"
     if result.refused:
         return "refused"
     if result.guardrail_flags:
         return "flagged"
+    if not collect_sources(result.evidence):
+        return "no_evidence"
     return "grounded"
 
 
@@ -112,11 +118,20 @@ def summarize_call(item: Mapping[str, Any]) -> dict[str, Any]:
     return {"tool": item.get("tool"), "input": item.get("input"), "result": result}
 
 
+CITATION_MARKER = re.compile("\ue200[^\ue201]*\ue201")
+PRIVATE_USE = re.compile("[\ue000-\uf8ff]")
+
+
+def display_text(text: str) -> str:
+    """Remove model citation markers (private-use characters) that the page cannot show."""
+    return PRIVATE_USE.sub("", CITATION_MARKER.sub("", text)).rstrip()
+
+
 def build_reply(result: AnswerResult, request: AskRequest) -> dict[str, Any]:
     """Return the JSON-ready reply for one answered question."""
     reply = {
         "status": answer_status(result),
-        "text": result.text,
+        "text": display_text(result.text),
         "flags": list(result.guardrail_flags),
         "review_id": result.review_id,
         "sources": collect_sources(result.evidence),

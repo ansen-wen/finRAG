@@ -1,0 +1,55 @@
+{
+ "description": "FinanceBench question text of the example cases on the project page (docs/demo). Selected by finrag.demo_data.selected_case_ids.",
+ "source": "FinanceBench open-source sample, Patronus AI (https://huggingface.co/datasets/PatronusAI/financebench)",
+ "license": "CC-BY-NC-4.0",
+ "questions": [
+  {
+   "financebench_id": "financebench_id_00566",
+   "question": "Has Verizon increased its debt on balance sheet between 2022 and the 2021 fiscal period?"
+  },
+  {
+   "financebench_id": "financebench_id_00735",
+   "question": "Has Pepsico reported any materially important ongoing legal battles from FY2022 and FY2021?"
+  },
+  {
+   "financebench_id": "financebench_id_01911",
+   "question": "What was MGM's interest coverage ratio using FY2022 Adjusted EBIT as the numerator and annual Interest Expense as the denominator?"
+  },
+  {
+   "financebench_id": "financebench_id_01981",
+   "question": "Was American Express able to retain card members during 2022?"
+  },
+  {
+   "financebench_id": "financebench_id_00005",
+   "question": "Does Corning have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why."
+  },
+  {
+   "financebench_id": "financebench_id_00080",
+   "question": "Does Paypal have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why."
+  },
+  {
+   "financebench_id": "financebench_id_00460",
+   "question": "Was there any change in the number of Best Buy stores between Q2 of FY2024 and FY2023?"
+  },
+  {
+   "financebench_id": "financebench_id_00540",
+   "question": "Roughly how many times has AES Corporation sold its inventory in FY2022? Calculate inventory turnover ratio for the FY2022; if conventional inventory management is not meaningful for the company then state that and explain why."
+  },
+  {
+   "financebench_id": "financebench_id_00702",
+   "question": "Were there any potential events that are not in Pfizer's standard business operations that substantially increased net income in 2019?"
+  },
+  {
+   "financebench_id": "financebench_id_00283",
+   "question": "How much does Pfizer expect to pay to spin off Upjohn in the future in USD million?"
+  },
+  {
+   "financebench_id": "financebench_id_00070",
+   "question": "Does American Water Works have positive working capital based on FY2022 data? If working capital is not a useful or relevant metric for this company, then please state that and explain why."
+  },
+  {
+   "financebench_id": "financebench_id_00206",
+   "question": "Are JPM's gross margins historically consistent (not fluctuating more than roughly 2% each year)? If gross margins are not a relevant metric for a company like this, then please state that and explain why."
+  }
+ ]
+}

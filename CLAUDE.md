@@ -99,7 +99,7 @@ Not checked by tools:
 
 ## Rules
 - SQL uses parameters (`%s` or `%(name)s`). Never build SQL by string formatting with input values.
-- The model never writes SQL. New queries become new tool functions with fixed SQL.
+- The model calls SQL tools; it does not write SQL itself. New queries become new tool functions with fixed SQL.
 - Every number in an agent answer must come from a tool result. Keep this rule in the system prompt.
 - Every tool call is written to `audit_log`. Do not remove this.
 - If you change the embedding model, change `vector(384)` in `sql/schema.sql` and `EMBED_DIM`
