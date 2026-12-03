@@ -2,9 +2,11 @@
 
 from pathlib import Path
 
+import pytest
+
 from finrag.demo_data import REPO_ROOT, build_demo_payload
 from finrag.demo_page import render_demo_html
-from finrag.demo_replay import SCENES, scene_record, source_line
+from finrag.demo_replay import SCENES, cited_pages, scene_record, source_line
 
 
 def test_payload_reads_committed_results() -> None:
@@ -36,6 +38,31 @@ def test_replay_images_exist_for_scenes_with_a_page() -> None:
             assert (REPO_ROOT / "docs/demo" / scene["page"]["image"]).is_file()
 
 
+def test_replay_page_is_a_page_the_answer_cites() -> None:
+    for scene in build_demo_payload()["replay"]:
+        if scene["page"]:
+            assert scene["page"]["page"] in cited_pages(scene["text"]), scene["key"]
+
+
+def test_template_reads_boxes_as_x_y_width_height() -> None:
+    template = (REPO_ROOT / "src/finrag/demo_template.html").read_text(encoding="utf-8")
+    assert "p.boxes.map(([x, y, w, h])" in template
+    assert "b[1] + b[3]" in template
+
+
+def test_cited_pages_reads_page_references() -> None:
+    text = "Net sales were $1 (page 123). See p. 95 and pp. 17; 2022 is not a page."
+    assert cited_pages(text) == {123, 95, 17}
+    assert cited_pages("No page reference.") == set()
+
+
+def test_scene_record_rejects_a_page_the_answer_does_not_cite() -> None:
+    reply = {"status": "grounded", "text": "Revenue was $5 (page 7).", "sources": []}
+    page = {"filing_id": "X", "page": 8, "page_count": 9, "width": 1, "height": 1}
+    with pytest.raises(ValueError, match="page 8"):
+        scene_record(SCENES[0], reply, page, "replay/s04.png")
+
+
 def test_source_line_formats_facts_and_passages() -> None:
     fact = {
         "kind": "fact",
@@ -65,7 +92,7 @@ def test_source_line_formats_facts_and_passages() -> None:
 def test_scene_record_keeps_four_sources_and_the_page_path() -> None:
     reply = {
         "status": "grounded",
-        "text": "t",
+        "text": "t (page 3)",
         "sources": [{"kind": "passage", "n": i} for i in range(6)],
         "calls": [{}],
     }

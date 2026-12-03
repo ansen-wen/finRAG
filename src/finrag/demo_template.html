@@ -180,8 +180,8 @@ function showScene(k) {
     `<div class="answer">${md(s.text)}</div>${n ? `<div class="note n-${s.status}">${esc(n)}</div>` : ""}${srcs}`;
   const p = s.page;
   if (!p) { $("viewer").innerHTML = `<div class="meta">Source viewer</div><div class="empty">${s.status === "blocked" ? "No tool was called, so there is no page." : s.status === "no_evidence" ? "No rows were visible to this role, so there is no page." : "No source page was opened in this scene."}</div>`; return; }
-  const boxes = p.boxes.map(([x0, y0, x1, y1]) => `<span class="hl" style="left:${x0 * 100}%;top:${y0 * 100}%;width:${(x1 - x0) * 100}%;height:${(y1 - y0) * 100}%"></span>`).join("");
-  const top = Math.min(...p.boxes.map((b) => b[1])), bottom = Math.max(...p.boxes.map((b) => b[3]));
+  const boxes = p.boxes.map(([x, y, w, h]) => `<span class="hl" style="left:${x * 100}%;top:${(y - 0.002) * 100}%;width:${w * 100}%;height:${(h + 0.004) * 100}%"></span>`).join("");
+  const top = Math.min(...p.boxes.map((b) => b[1])), bottom = Math.max(...p.boxes.map((b) => b[1] + b[3]));
   const bar = p.boxes.length ? `<span class="bar" style="top:${top * 100}%;height:${(bottom - top) * 100}%"></span>` : "";
   $("viewer").innerHTML = `<div class="meta"><span class="mono">${esc(p.filing_id)}</span> · page ${p.page} of ${p.page_count} · evidence highlighted</div>` +
     `<div class="page"><img src="${esc(p.image)}" width="${p.width}" height="${p.height}" alt="Page ${p.page} of ${esc(p.filing_id)} with the retrieved passage highlighted">${boxes}${bar}</div>`;
