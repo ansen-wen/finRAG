@@ -61,7 +61,7 @@ def test_system_prompt_appends_the_rules_after_the_existing_ones():
 
 
 def test_run_data_records_the_answer_rules():
-    args = ("both", "azure:gpt-6-luna", 0.2, "2026-11-30T00:00:00Z", None)
+    args = ("both", "azure:gpt-6-luna", "2026-11-30T00:00:00Z")
     assert new_run_data(*args)["run"]["answer_rules"] is None
     assert new_run_data(*args, answer_rules="v1")["run"]["answer_rules"] == "v1"
 
@@ -77,13 +77,13 @@ def test_target_line_names_the_options_that_are_on():
 
 def test_judge_model_defaults_to_the_agent_model(monkeypatch):
     monkeypatch.setattr(answer_records, "JUDGE_MODEL", "")
-    run = new_run_data("both", "azure:gpt-6.1-terra", 0.2, "t", None)["run"]
+    run = new_run_data("both", "azure:gpt-6.1-terra", "t")["run"]
     assert run["model"] == run["judge_model"] == "azure:gpt-6.1-terra"
 
 
 def test_judge_model_setting_is_recorded(monkeypatch):
     monkeypatch.setattr(answer_records, "JUDGE_MODEL", "azure:gpt-6-luna")
-    run = new_run_data("both", "azure:gpt-6.1-terra", 0.2, "t", None)["run"]
+    run = new_run_data("both", "azure:gpt-6.1-terra", "t")["run"]
     assert (run["model"], run["judge_model"]) == ("azure:gpt-6.1-terra", "azure:gpt-6-luna")
 
 
@@ -108,7 +108,6 @@ def test_run_grades_with_the_judge_model_and_prices_each_model(tmp_path, monkeyp
     script = _load_script()
     monkeypatch.setattr(answer_records, "JUDGE_MODEL", "azure:gpt-6-luna")
     monkeypatch.setattr(script, "AGENT_MODEL", "azure:gpt-6.1-terra")
-    monkeypatch.setattr(script, "used_today_usd", lambda: None)
     monkeypatch.setattr(script, "subset_questions", lambda manifest=None: [QUESTION])
     made: list[str] = []
     monkeypatch.setattr(script, "make_client", lambda model: made.append(model) or model)

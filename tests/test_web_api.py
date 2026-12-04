@@ -46,7 +46,7 @@ def test_parse_ask_accepts_a_valid_request():
         ({"question": 5, "profile": "analyst"}, "Enter a question"),
         ({"question": "x" * (MAX_QUESTION_CHARS + 1), "profile": "analyst"}, "limited"),
         ({"question": "q", "profile": "root"}, "Unknown profile"),
-        ({"question": "q", "profile": "analyst", "model": "amd:x"}, "Unknown model"),
+        ({"question": "q", "profile": "analyst", "model": "other:x"}, "Unknown model"),
         ({"question": "q", "profile": "analyst", "rerank": "yes"}, "true or false"),
     ],
 )

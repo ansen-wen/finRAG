@@ -15,7 +15,7 @@ from .answer_eval import (
     retrieved_pages,
     ungrounded_figures,
 )
-from .config import EMBED_MODEL, JUDGE_MODEL, describe_database, provider_of
+from .config import EMBED_MODEL, JUDGE_MODEL, describe_database
 from .evaluation import evidence_pages
 
 __all__ = [
@@ -29,7 +29,6 @@ __all__ = [
     "page_texts",
     "parse_agy_reply",
     "pending_questions",
-    "record_quota_after",
     "rescore_record",
     "review_rows",
     "score_answer_result",
@@ -183,9 +182,7 @@ def target_line(
 def new_run_data(
     config: str,
     model: str,
-    amd_temperature: float,
     started: str,
-    before_usd: float | None,
     embedding_model: str | None = None,
     database: str | None = None,
     rerank_model: str | None = None,
@@ -197,18 +194,13 @@ def new_run_data(
     embedding_model, database, rerank_model, page_window and answer_rules (None when off)
     record the setup. The judge is JUDGE_MODEL, or the agent model when that is empty.
     """
-    temperature: dict[str, float] | str = (
-        {"agent": amd_temperature, "judge": amd_temperature}
-        if provider_of(model) == "amd"
-        else "provider default"
-    )
     return {
         "run": {
             "model": model,
             "judge_model": JUDGE_MODEL or model,
             "config": config,
             "tools": list(CONFIGS[config]),
-            "temperature": temperature,
+            "temperature": "provider default",
             "started": started,
             "label_use": LABEL_USE,
             **({"embedding_model": embedding_model} if embedding_model else {}),
@@ -217,7 +209,6 @@ def new_run_data(
             **({"page_window": page_window} if page_window is not None else {}),
             "answer_rules": answer_rules,
         },
-        "used_today_usd": {"before": before_usd},
         "records": [],
     }
 
@@ -230,15 +221,6 @@ def pending_questions(
     data["records"] = [r for r in data["records"] if not r.get("error") and r.get("answer")]
     done = {r["question_id"] for r in data["records"]}
     return [q for q in questions if q["financebench_id"] not in done][:limit]
-
-
-def record_quota_after(data: dict[str, Any], after_usd: float | None) -> None:
-    """Store the post-run daily quota reading and estimate the run cost when valid."""
-    used = data["continued_runs"][-1] if data.get("continued_runs") else data["used_today_usd"]
-    used["after"] = after_usd
-    if used.get("before") is not None and used["after"] is not None:
-        # Valid only when the run did not cross the daily reset and nothing else ran.
-        used["run_cost_estimate"] = round(used["after"] - used["before"], 4)
 
 
 def review_rows(

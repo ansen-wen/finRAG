@@ -50,7 +50,7 @@ def test_rerank_of_no_chunks_calls_no_scorer():
 def test_unknown_model_is_rejected_before_loading():
     with pytest.raises(ValueError, match="Unknown rerank model"):
         model_scorer("OtherModel")
-    assert len(RERANK_MODELS) == len(set(RERANK_MODELS))
+    assert RERANK_MODELS == ("BAAI/bge-reranker-v2-m3-int8",)
 
 
 def test_candidate_sql_is_fixed_and_parameterized():

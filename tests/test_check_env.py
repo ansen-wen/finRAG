@@ -22,13 +22,13 @@ def test_parse_env_names_separates_set_and_commented_names() -> None:
         'DATABASE_URL="postgresql://x"\n'
         "export TEST_DATABASE_URL=\n"
         "# RERANK_MODEL=BAAI/x   # optional\n"
-        "#   AMD_API_KEY=\n"
+        "#   JUDGE_MODEL=\n"
         "# DATABASE_URL=old value\n"
         "lowercase=1\n"
     )
     names = parse_env_names(text)
     assert names.set == {"DATABASE_URL", "TEST_DATABASE_URL"}
-    assert names.commented == {"RERANK_MODEL", "AMD_API_KEY"}
+    assert names.commented == {"RERANK_MODEL", "JUDGE_MODEL"}
 
 
 def test_code_env_names_finds_each_way_of_reading_a_variable() -> None:

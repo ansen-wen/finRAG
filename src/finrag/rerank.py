@@ -9,13 +9,9 @@ model.
 from collections.abc import Callable, Sequence
 from typing import Any
 
-# Candidate models, fixed before the first evaluation run: a small, a base-size and a
-# large quantized model, all with permissive licenses and supported by fastembed 0.9.1.
-RERANK_MODELS = (
-    "Xenova/ms-marco-MiniLM-L-6-v2",
-    "BAAI/bge-reranker-base",
-    "BAAI/bge-reranker-v2-m3-int8",
-)
+# Supported cross-encoders (ADR 0015). Two smaller candidates were evaluated and not adopted;
+# their results stay in results/rerank/.
+RERANK_MODELS = ("BAAI/bge-reranker-v2-m3-int8",)
 BATCH_SIZE = 16
 
 Scorer = Callable[[str, list[str]], list[float]]

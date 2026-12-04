@@ -60,3 +60,6 @@ questions, which at 39 questions is close to the run-to-run variation.
 - Azure returns no cost in the response. Results record tokens; the cost is read from
   Azure Cost Management or computed from the published price of the deployment.
 - The AMD results of 2026-11-28 are kept as the record of the fault.
+
+## Note (2026-12-03)
+The AMD provider was removed from `main`: the Anthropic Messages backend, the `amd:` prefix, `AMD_API_KEY`, `AMD_ANTHROPIC_BASE_URL`, the AMD quota reading and price, and the `anthropic` dependency. The agent loop is unchanged and runs only on Azure OpenAI (ADR 0012). The code is kept in tag `experiment/unadopted-models-2026-12-03`. AMD result files stay in `results/`.

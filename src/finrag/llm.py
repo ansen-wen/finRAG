@@ -1,9 +1,7 @@
-"""Model backends for the agent loop and the judge (ADR 0012).
+"""Model backend for the agent loop and the judge (ADR 0012).
 
-Two message formats are supported behind one small interface:
-- the OpenAI Responses API of an Azure OpenAI resource ("azure:" models);
-- the Anthropic Messages API, used at AMD Radeon Cloud ("amd:" models).
-The agent loop sees only Turn objects: text, tool calls and token counts.
+Models are called through the OpenAI Responses API of an Azure OpenAI resource ("azure:"
+models). The agent loop sees only Turn objects: text, tool calls and token counts.
 """
 
 import json
@@ -11,11 +9,9 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-import anthropic
 import openai
 
 from .config import (
-    AMD_TEMPERATURE,
     MODEL_MAX_RETRIES,
     MODEL_TIMEOUT_SECONDS,
     api_model_id,
@@ -23,11 +19,10 @@ from .config import (
     provider_settings,
 )
 
-MAX_OUTPUT_TOKENS = 1500
-# Reasoning tokens count as output in the Responses API, so the limit there is higher.
+# Reasoning tokens count as output in the Responses API.
 MAX_OUTPUT_TOKENS_RESPONSES = 6000
 # Characters of Chinese, Japanese and Korean scripts. Answers to English questions must not
-# contain them; DeepSeek-V4.1-Flash at AMD inserted such words inside numbers (ADR 0012).
+# contain them (ADR 0012).
 _CJK = re.compile(r"[぀-ヿ㐀-鿿가-힯豈-﫿]")
 
 
@@ -70,17 +65,12 @@ class Conversation(Protocol):
 
 def make_client(model: str) -> Any:
     """Return an SDK client for the provider of model."""
-    provider = provider_of(model)
-    base_url, key = provider_settings(provider)
-    if provider == "azure":
-        return openai.OpenAI(
-            base_url=base_url,
-            api_key=key,
-            timeout=MODEL_TIMEOUT_SECONDS,
-            max_retries=MODEL_MAX_RETRIES,
-        )
-    return anthropic.Anthropic(
-        base_url=base_url, api_key=key, timeout=MODEL_TIMEOUT_SECONDS, max_retries=MODEL_MAX_RETRIES
+    base_url, key = provider_settings(provider_of(model))
+    return openai.OpenAI(
+        base_url=base_url,
+        api_key=key,
+        timeout=MODEL_TIMEOUT_SECONDS,
+        max_retries=MODEL_MAX_RETRIES,
     )
 
 
@@ -147,62 +137,12 @@ class ResponsesConversation:
         self.items.append({"role": "user", "content": text})
 
 
-class MessagesConversation:
-    """Anthropic Messages API (used at AMD)."""
-
-    def __init__(
-        self, client: Any, model: str, system: str, tools: list[dict[str, Any]], user: str
-    ):
-        self.client = client
-        self.model = api_model_id(model)
-        self.system = system
-        self.tools = tools
-        self.messages: list[dict[str, Any]] = [{"role": "user", "content": user}]
-
-    def send(self) -> Turn:
-        """Send the conversation so far and return the model's reply."""
-        kwargs: dict[str, Any] = {
-            "model": self.model,
-            "max_tokens": MAX_OUTPUT_TOKENS,
-            "system": self.system,
-            "messages": self.messages,
-            "extra_body": {"temperature": AMD_TEMPERATURE},
-        }
-        if self.tools:
-            kwargs["tools"] = self.tools
-        reply = self.client.messages.create(**kwargs)
-        self.messages.append({"role": "assistant", "content": reply.content})
-        calls = [
-            ToolCall(b.id, b.name, dict(b.input)) for b in reply.content if b.type == "tool_use"
-        ]
-        text = "".join(getattr(b, "text", "") for b in reply.content if b.type == "text")
-        usage = getattr(reply, "usage", None)
-        return Turn(text, calls, _count(usage, "input_tokens"), _count(usage, "output_tokens"))
-
-    def add_tool_results(self, results: list[tuple[ToolCall, str]]) -> None:
-        """Append the outputs (JSON text) of the tool calls of the last turn."""
-        self.messages.append(
-            {
-                "role": "user",
-                "content": [
-                    {"type": "tool_result", "tool_use_id": call.call_id, "content": output}
-                    for call, output in results
-                ],
-            }
-        )
-
-    def add_user_text(self, text: str) -> None:
-        """Append a user message after the last turn."""
-        self.messages.append({"role": "user", "content": text})
-
-
 def start_conversation(
     client: Any, model: str, system: str, tools: list[dict[str, Any]], user: str
 ) -> Conversation:
-    """Start a conversation in the format of the model's provider."""
-    if provider_of(model) == "azure":
-        return ResponsesConversation(client, model, system, tools, user)
-    return MessagesConversation(client, model, system, tools, user)
+    """Start a conversation with the model; raise ValueError for an unknown provider."""
+    provider_of(model)
+    return ResponsesConversation(client, model, system, tools, user)
 
 
 def complete(client: Any, model: str, system: str, user: str) -> Turn:
