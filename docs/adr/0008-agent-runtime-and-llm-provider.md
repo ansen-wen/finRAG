@@ -88,3 +88,6 @@ needs a new ADR that supersedes the interface part of this one.
   fake client; real calls run on the Mac.
 - Implementation happens at the start of step 6, together with the timeout and retry
   settings.
+
+## Note (2026-12-03)
+The AMD provider was removed from `main`: the Anthropic Messages backend, the `amd:` prefix, `AMD_API_KEY`, `AMD_ANTHROPIC_BASE_URL`, the AMD quota reading and price, and the `anthropic` dependency. The agent loop is unchanged and runs only on Azure OpenAI (ADR 0012). The code is kept in tag `experiment/unadopted-models-2026-12-03`. AMD result files stay in `results/`.

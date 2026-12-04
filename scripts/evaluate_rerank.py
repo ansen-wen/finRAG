@@ -2,7 +2,7 @@
 
 Usage:
     python scripts/evaluate_rerank.py
-    python scripts/evaluate_rerank.py --models Xenova/ms-marco-MiniLM-L-6-v2 --scope corpus
+    python scripts/evaluate_rerank.py --scope corpus
 
 For each question, vector search returns up to 50 candidates (filters from the question
 text in scope "parsed"; none in "corpus"). Each model reorders the same candidates. The

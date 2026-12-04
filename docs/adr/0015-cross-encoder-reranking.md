@@ -57,3 +57,6 @@ Comparing `results/answers/2026-11-29-azure-gpt-6-luna-150-rerank-v2m3-pdf_only.
 
 ## Note (2026-11-30)
 ADR 0020 found that the candidate pool could come from the approximate HNSW index (`hnsw.ef_search = 40` for a pool of 50). With exact search, `BAAI/bge-reranker-v2-m3-int8` gives R@5 0.567, R@20 0.827, MRR 0.379 against vector 0.467, 0.720, 0.341 (`results/rerank/2026-11-30-no-fallback.json`), so the R@5 gain is +0.100 rather than +0.120. The answer accuracy of 0.900 was measured with the retrieval of 2026-11-29 and was not rerun.
+
+## Note (2026-12-03)
+`RERANK_MODELS` now holds only `BAAI/bge-reranker-v2-m3-int8`. The two candidates that were not adopted, `Xenova/ms-marco-MiniLM-L-6-v2` and `BAAI/bge-reranker-base`, were removed from the code; their results stay in `results/rerank/`, and the code that ran them is kept in tag `experiment/unadopted-models-2026-12-03`.

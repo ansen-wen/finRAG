@@ -249,13 +249,11 @@ def judge_answer(
 
 # --- Summary -------------------------------------------------------------------------
 
-# USD per million tokens (input, output), by model. Azure prices are the Azure Global
-# prices given by the project owner (gpt-6.1-terra: short context); the AMD price is read
-# from a response. Cached-input pricing is not modelled.
+# USD per million tokens (input, output), by model: the Azure Global prices given by the
+# project owner (gpt-6.1-terra: short context). Cached-input pricing is not modelled.
 PRICES: dict[str, tuple[Decimal, Decimal]] = {
     "azure:gpt-6-luna": (Decimal("0.10"), Decimal("0.50")),
     "azure:gpt-6.1-terra": (Decimal("1.00"), Decimal("5.00")),
-    "amd:DeepSeek-V4.1-Flash": (Decimal("0.28"), Decimal("0.56")),
 }
 
 

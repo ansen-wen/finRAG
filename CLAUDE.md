@@ -90,7 +90,7 @@ Not checked by tools:
 - Keep pure logic apart from database, file, network and model calls, so it can be tested.
 - Fail loudly: validate inputs at module boundaries, raise specific errors, never swallow an
   exception. Missing data is reported as missing, never treated as success.
-- Network and model calls (SEC EDGAR, Anthropic) have a timeout and a bounded number of retries.
+- Network and model calls (SEC EDGAR, Azure OpenAI) have a timeout and a bounded number of retries.
 - Evaluation output is deterministic: sorted results, fixed random seeds.
 - Files under `data/` are written to a temporary file first, then moved into place.
 - Pin new dependencies to an exact version in `requirements*.txt`.

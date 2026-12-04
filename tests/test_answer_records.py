@@ -11,7 +11,6 @@ from finrag.answer_records import (
     new_run_data,
     parse_agy_reply,
     pending_questions,
-    record_quota_after,
     rescore_record,
     review_rows,
     score_answer_result,
@@ -112,31 +111,19 @@ def test_parse_agy_reply_structured_and_fallback():
         parse_agy_reply('{"response": "not json"}', "m")
 
 
-def test_run_state_helpers_and_quota_estimate():
-    azure_data = new_run_data("both", "azure:gpt-6-luna", 0.2, "2026-11-28T00:00:00Z", None)
-    assert azure_data["run"]["temperature"] == "provider default"
-    record_quota_after(azure_data, None)
-    assert "run_cost_estimate" not in azure_data["used_today_usd"]
-
-    amd_data = new_run_data(
-        "pdf_only",
-        "amd:DeepSeek-V4.1-Flash",
-        0.2,
-        "2026-11-28T00:00:00Z",
-        1.0,
-    )
-    assert amd_data["run"]["temperature"] == {"agent": 0.2, "judge": 0.2}
-    amd_data["records"] = [
+def test_run_state_helpers():
+    data = new_run_data("pdf_only", "azure:gpt-6-luna", "2026-11-28T00:00:00Z")
+    assert data["run"]["temperature"] == "provider default"
+    assert "used_today_usd" not in data
+    data["records"] = [
         {"question_id": "q1", "answer": "done"},
         {"question_id": "q2", "error": "HTTP 429"},
         {"question_id": "q3", "answer": ""},
     ]
     questions = [{"financebench_id": qid} for qid in ("q1", "q2", "q3")]
-    todo = pending_questions(amd_data, questions, limit=1)
-    assert [r["question_id"] for r in amd_data["records"]] == ["q1"]
+    todo = pending_questions(data, questions, limit=1)
+    assert [r["question_id"] for r in data["records"]] == ["q1"]
     assert todo == [{"financebench_id": "q2"}]
-    record_quota_after(amd_data, 1.125)
-    assert amd_data["used_today_usd"]["run_cost_estimate"] == 0.125
 
 
 def test_review_rows_and_apply_human_verdicts():
@@ -165,16 +152,14 @@ def test_review_rows_and_apply_human_verdicts():
 
 
 def test_run_data_records_the_retrieval_setup_only_when_given():
-    plain = new_run_data("both", "azure:gpt-6-luna", 0.2, "2026-11-28T00:00:00Z", None)
+    plain = new_run_data("both", "azure:gpt-6-luna", "2026-11-28T00:00:00Z")
     assert "embedding_model" not in plain["run"]
     assert "database" not in plain["run"]
     assert "rerank_model" not in plain["run"]
     recorded = new_run_data(
         "both",
         "azure:gpt-6-luna",
-        0.2,
         "2026-11-28T00:00:00Z",
-        None,
         "Qwen/Qwen3-Embedding-0.6B",
         "ep-example, database neondb",
         "BAAI/bge-reranker-v2-m3-int8",

@@ -3,6 +3,7 @@
 Uses synthetic data only (SampleCo (synthetic), OtherCo (synthetic), FY2099).
 """
 
+import json
 from types import SimpleNamespace
 
 import psycopg
@@ -167,13 +168,27 @@ class _FakeSequence:
         return self._responses.pop(0)
 
 
+def _tool_call(call_id, name, arguments):
+    """A Responses API reply that requests one tool call."""
+    call = SimpleNamespace(
+        type="function_call", call_id=call_id, name=name, arguments=json.dumps(arguments)
+    )
+    return SimpleNamespace(output=[call], output_text="", usage=None)
+
+
+def _final(text):
+    """A Responses API reply with the final answer text."""
+    usage = SimpleNamespace(input_tokens=5, output_tokens=5)
+    return SimpleNamespace(output=[SimpleNamespace(type="message")], output_text=text, usage=usage)
+
+
 def test_agent_preflight_and_principal_spoof_protection(gov_db):
     q = "GOVTEST: Should I buy SampleCo stock?"
     fake = _FakeSequence([])
     res = agent.answer(
         q,
-        model="amd:DeepSeek-V4.1-Flash",
-        client=SimpleNamespace(messages=fake),
+        model="azure:gpt-6-luna",
+        client=SimpleNamespace(responses=fake),
         principal=Principal("alice", "analyst"),
     )
     assert res.refused is True
@@ -197,27 +212,13 @@ def test_agent_post_guardrails_and_review_queue_workflow(gov_db, tmp_path, monke
     # 1. Empty-evidence numeric answer -> hard refusal + enqueued
     q_empty = "GOVTEST: What was OtherCo revenue?"
     empty_resp = [
-        SimpleNamespace(
-            stop_reason="tool_use",
-            content=[
-                SimpleNamespace(
-                    type="tool_use",
-                    id="c1",
-                    name="search_filings",
-                    input={"query": "nonexistent", "company": "NoSuchCo"},
-                )
-            ],
-        ),
-        SimpleNamespace(
-            stop_reason="end_turn",
-            content=[SimpleNamespace(type="text", text="Revenue was $999 million (10-K p. 2).")],
-            usage=SimpleNamespace(input_tokens=5, output_tokens=5),
-        ),
+        _tool_call("c1", "search_filings", {"query": "nonexistent", "company": "NoSuchCo"}),
+        _final("Revenue was $999 million (10-K p. 2)."),
     ]
     res_hard = agent.answer(
         q_empty,
-        model="amd:DeepSeek-V4.1-Flash",
-        client=SimpleNamespace(messages=_FakeSequence(empty_resp)),
+        model="azure:gpt-6-luna",
+        client=SimpleNamespace(responses=_FakeSequence(empty_resp)),
     )
     assert res_hard.refused is True
     assert res_hard.text == UNGROUNDED_REFUSAL
@@ -226,32 +227,15 @@ def test_agent_post_guardrails_and_review_queue_workflow(gov_db, tmp_path, monke
     # 2. Computed ratio soft flag -> preserved + enqueued
     q_ratio = "GOVTEST: Compute ratio from SampleCo revenue?"
     ratio_resp = [
-        SimpleNamespace(
-            stop_reason="tool_use",
-            content=[
-                SimpleNamespace(
-                    type="tool_use",
-                    id="c2",
-                    name="get_fact",
-                    input={"company": "SampleCo", "concept": "revenue", "fiscal_year": 2099},
-                )
-            ],
+        _tool_call(
+            "c2", "get_fact", {"company": "SampleCo", "concept": "revenue", "fiscal_year": 2099}
         ),
-        SimpleNamespace(
-            stop_reason="end_turn",
-            content=[
-                SimpleNamespace(
-                    type="text",
-                    text="SampleCo FY2099 revenue was $1,000,000 (XBRL); margin ratio is 42.5%.",
-                )
-            ],
-            usage=SimpleNamespace(input_tokens=5, output_tokens=5),
-        ),
+        _final("SampleCo FY2099 revenue was $1,000,000 (XBRL); margin ratio is 42.5%."),
     ]
     res_soft = agent.answer(
         q_ratio,
-        model="amd:DeepSeek-V4.1-Flash",
-        client=SimpleNamespace(messages=_FakeSequence(ratio_resp)),
+        model="azure:gpt-6-luna",
+        client=SimpleNamespace(responses=_FakeSequence(ratio_resp)),
         principal=Principal("alice", "analyst"),
     )
     assert res_soft.refused is False

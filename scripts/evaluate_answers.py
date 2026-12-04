@@ -29,7 +29,6 @@ import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
-from urllib.request import Request, urlopen
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -45,7 +44,6 @@ from finrag.answer_records import (  # noqa: E402
     page_texts,
     parse_agy_reply,
     pending_questions,
-    record_quota_after,
     rescore_record,
     review_rows,
     score_answer_result,
@@ -53,18 +51,13 @@ from finrag.answer_records import (  # noqa: E402
 )
 from finrag.config import (  # noqa: E402
     AGENT_MODEL,
-    AMD_BASE_URL,
-    AMD_TEMPERATURE,
     ANSWER_RULES,
     EMBED_MODEL,
     JUDGE_MODEL,
     PAGE_WINDOW,
     RERANK_MODEL,
-    api_model_id,
     database_url,
     describe_database,
-    provider_of,
-    provider_settings,
 )
 from finrag.fileio import write_atomic  # noqa: E402
 from finrag.financebench import parse_jsonl  # noqa: E402
@@ -75,7 +68,6 @@ MANIFEST = ROOT / "manifests" / "financebench_subset.json"
 QUESTIONS = ROOT / "data" / "financebench" / "data" / "financebench_open_source.jsonl"
 RESULTS = ROOT / "results" / "answers"
 REVIEW = ROOT / "data" / "review"
-QUOTA_HEADER = "x-ratelimit-used-user-daily-usd"
 
 
 def subset_questions(manifest: Path = MANIFEST) -> list[dict[str, Any]]:
@@ -83,41 +75,6 @@ def subset_questions(manifest: Path = MANIFEST) -> list[dict[str, Any]]:
     ids = [q["financebench_id"] for q in json.loads(manifest.read_text())["questions"]]
     by_id = {q["financebench_id"]: q for q in parse_jsonl(QUESTIONS.read_text())}
     return [by_id[i] for i in ids]
-
-
-def used_today_usd() -> float | None:
-    """Return the credit used today in USD, read from a one-token request.
-
-    The Anthropic-compatible endpoint sends no quota headers; the OpenAI-compatible
-    endpoint of the same account does. The request costs about USD 0.000002.
-    """
-    body = json.dumps(
-        {
-            "model": api_model_id(AGENT_MODEL),
-            "max_tokens": 1,
-            "messages": [{"role": "user", "content": "ping"}],
-        }
-    ).encode("utf-8")
-    if provider_of(AGENT_MODEL) != "amd":
-        return None  # only AMD reports the credit used; Azure cost comes from tokens
-    url = AMD_BASE_URL.rstrip("/") + "/v1/chat/completions"
-    if not url.startswith("https://"):
-        return None
-    request = Request(  # noqa: S310 (https only, checked above)
-        url,
-        data=body,
-        headers={
-            "Authorization": f"Bearer {provider_settings('amd')[1]}",
-            "Content-Type": "application/json",
-        },
-    )
-    try:
-        with urlopen(request, timeout=60) as response:  # noqa: S310
-            value = response.headers.get(QUOTA_HEADER)
-    except OSError as exc:
-        print(f"quota check failed: {exc}")
-        return None
-    return float(value) if value is not None else None
 
 
 def evaluate_one(
@@ -284,14 +241,10 @@ def run(config: str, limit: int | None, out: Path | None, manifest: Path = MANIF
     client = make_client(AGENT_MODEL)
     if path.is_file():
         data = json.loads(path.read_text(encoding="utf-8"))
-        # A continued run records its own spending; the first run's figures are kept.
-        data.setdefault("continued_runs", []).append({"before": used_today_usd()})
     else:
         started = datetime.now(UTC).isoformat(timespec="seconds")
         setup = (EMBED_MODEL, describe_database(database_url()), RERANK_MODEL, PAGE_WINDOW)
-        data = new_run_data(
-            config, AGENT_MODEL, AMD_TEMPERATURE, started, used_today_usd(), *setup, ANSWER_RULES
-        )
+        data = new_run_data(config, AGENT_MODEL, started, *setup, ANSWER_RULES)
     judge_model = data["run"]["judge_model"]
     judge = (client if judge_model == AGENT_MODEL else make_client(judge_model), judge_model)
     rejudge(data, judge, path)
@@ -307,7 +260,6 @@ def run(config: str, limit: int | None, out: Path | None, manifest: Path = MANIF
             f"{time.perf_counter() - start:.0f}s",
             flush=True,
         )
-    record_quota_after(data, used_today_usd())
     save(path, data)
     print(json.dumps(data["summary"], indent=2))
     return path

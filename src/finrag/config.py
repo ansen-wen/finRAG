@@ -18,7 +18,7 @@ if EMBED_MODEL not in EMBED_MODEL_DIMS:
     raise ValueError(f"Unknown EMBED_MODEL {EMBED_MODEL!r}; known: {sorted(EMBED_MODEL_DIMS)}")
 EMBED_DIM = EMBED_MODEL_DIMS[EMBED_MODEL]
 # Optional cross-encoder that reorders vector candidates in search_filings (step 8).
-# Empty means no reranking; the evaluated models are listed in finrag.rerank.RERANK_MODELS.
+# Empty means no reranking; the supported models are listed in finrag.rerank.RERANK_MODELS.
 RERANK_MODEL = os.environ.get("RERANK_MODEL", "")
 
 
@@ -41,18 +41,15 @@ PAGE_WINDOW = parse_page_window(os.environ.get("PAGE_WINDOW", ""))
 # Optional answer rules appended to the agent system prompt: None (off) or a version ("v1").
 ANSWER_RULES = parse_answer_rules(os.environ.get("ANSWER_RULES", ""))
 EMBED_BACKEND = os.environ.get("EMBED_BACKEND", "fastembed")  # "hash" is for offline tests only
-# Model providers (ADR 0012). The model name carries the provider as a prefix:
-#   azure:<deployment>  OpenAI Responses API of an Azure OpenAI resource (default)
-#   amd:<model>         Anthropic Messages API at AMD Radeon Cloud (ADR 0008)
+# Model provider (ADR 0012). The model name carries the provider as a prefix:
+#   azure:<deployment>  OpenAI Responses API of an Azure OpenAI resource
 # The prefix is kept in logs and results and removed before the API call.
 AGENT_MODEL = os.environ.get("AGENT_MODEL", "azure:gpt-6-luna")
 # Model that grades the answers of a run; empty means the agent model.
 JUDGE_MODEL = os.environ.get("JUDGE_MODEL", "")
-AMD_BASE_URL = os.environ.get("AMD_ANTHROPIC_BASE_URL", "https://developer.amd.com.cn/radeon/api")
-PROVIDERS = ("azure", "amd")
+PROVIDERS = ("azure",)
 MODEL_TIMEOUT_SECONDS = 120.0
 MODEL_MAX_RETRIES = 4  # the SDKs retry 429 and 5xx with backoff and honor Retry-After
-AMD_TEMPERATURE = 0.2  # AMD only; sent in the request body (the SDK has no argument)
 MAX_TOOL_ROUNDS = 8
 
 
@@ -81,8 +78,6 @@ def provider_settings(provider: str) -> tuple[str, str]:
     """Return (base URL, API key) of a provider. Raise RuntimeError if one is missing."""
     if provider == "azure":
         return _required("AZURE_OPENAI_ENDPOINT"), _required("AZURE_OPENAI_API_KEY")
-    if provider == "amd":
-        return AMD_BASE_URL, _required("AMD_API_KEY")
     raise ValueError(f"Unknown provider {provider!r}")
 
 
