@@ -111,6 +111,25 @@ Not checked by tools:
   adopted, or kept as an opt-in setting with tests. Otherwise merge only the ADR, the result
   files and the documentation, and tag the branch as `experiment/<name>-<date>`.
 
+## Local model files
+Applies to model files downloaded to this computer: embedding models, rerankers, local LLMs,
+and layout or OCR models.
+- When a candidate model fails its test or evaluation and is not adopted, delete its
+  downloaded files in the same session, so that they do not keep using disk space.
+- Delete only that model's own directory, found by the model name. Never delete a whole cache
+  folder (`fastembed_cache`, `~/.cache/huggingface`, `~/.ollama`). For an Ollama model, use
+  `ollama rm <name>`.
+- Never delete a model that a current setting uses: the `EMBED_MODEL` default, a
+  `RERANK_MODEL` set in `.env`, or a model named in an adopted ADR.
+- Delete without asking only files downloaded in the same session for that candidate. Files
+  that existed before the session, or that another project may use, are deleted only after
+  the user agrees.
+- Report the model name, the path deleted and the disk space freed. In the experiment's
+  result file or decision-log entry, note that the files were removed.
+- Where model files are kept: fastembed uses `FASTEMBED_CACHE_PATH`, or `fastembed_cache` in
+  the system temporary directory (`python -c "import tempfile; print(tempfile.gettempdir())"`);
+  Hugging Face uses `HF_HOME`, or `~/.cache/huggingface/hub`; Ollama uses `~/.ollama/models`.
+
 ## Never
 - Commit `.env`, connection strings, API keys, or downloaded filings (`data/`).
 - Print connection strings or keys in logs or chat.
