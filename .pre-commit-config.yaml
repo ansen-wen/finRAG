@@ -19,3 +19,11 @@ repos:
     rev: v8.30.1
     hooks:
       - id: gitleaks
+  - repo: local
+    hooks:
+      - id: check-env
+        name: check .env and .env.example variable names
+        entry: python scripts/check_env.py --if-present
+        language: python
+        pass_filenames: false
+        always_run: true

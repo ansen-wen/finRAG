@@ -19,6 +19,7 @@ in one PostgreSQL + pgvector database. See README.md for setup.
 - Lint: `ruff check . && ruff format --check .`
 - Type check: `mypy` (strict mode)
 - Test: `pytest --cov` (database tests need TEST_DATABASE_URL; they are skipped without it)
+- Env names: `make env-check` (names only). A new environment variable goes into `.env.example` in the same change.
 
 ## Environments (ADR 0005)
 Three Neon branches in one project. CI uses its own PostgreSQL container.

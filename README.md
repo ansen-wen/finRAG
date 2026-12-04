@@ -122,7 +122,7 @@ is needed only for the Neon CLI.
    | `test` | Database tests with synthetic data | `TEST_DATABASE_URL` |
 
    Other settings (Azure OpenAI key, SEC user agent, reranker) are described in `.env.example`.
-   Never commit `.env`.
+   `make env-check` checks that `.env` uses the same variable names. Never commit `.env`.
 
 2. Install the dependencies, create the tables and run the self-check:
 
